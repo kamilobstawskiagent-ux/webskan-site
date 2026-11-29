@@ -8,7 +8,7 @@
 <url><loc>https://webskan.com/regulamin/</loc></url>
 <url><loc>https://webskan.com/prywatnosc/</loc></url>
 <url><loc>https://webskan.com/bezpieczenstwo/</loc><lastmod>2026-11-21</lastmod></url>
-<url><loc>https://webskan.com/badania/</loc><lastmod>2026-11-27</lastmod></url>
+<url><loc>https://webskan.com/badania/</loc><lastmod>2026-11-30</lastmod></url>
 <url><loc>https://webskan.com/en/research/</loc><lastmod>2026-11-29</lastmod></url>
 <url><loc>https://webskan.com/en/research/freemius-sdk-versions/</loc><lastmod>2026-11-29</lastmod></url>
 <url><loc>https://webskan.com/zaleznosci/</loc><lastmod>2026-11-21</lastmod></url>
@@ -61,7 +61,7 @@
 <url><loc>https://webskan.com/blog/strona-po-zmianie-wykonawcy-lista-dostepow/</loc><lastmod>2026-11-07</lastmod></url>
 <url><loc>https://webskan.com/en/blog/website-backup-what-you-really-have/</loc><lastmod>2026-11-07</lastmod></url>
 <url><loc>https://webskan.com/en/blog/exposed-env-git-on-live-sites/</loc><lastmod>2026-11-07</lastmod></url>
-<url><loc>https://webskan.com/en/blog/wordpress-plugin-vulnerabilities-12-months/</loc><lastmod>2026-11-28</lastmod></url>
+<url><loc>https://webskan.com/en/blog/wordpress-plugin-vulnerabilities-12-months/</loc><lastmod>2026-11-30</lastmod></url>
 <url><loc>https://webskan.com/en/blog/missing-page-returns-200/</loc><lastmod>2026-11-22</lastmod></url>
 <url><loc>https://webskan.com/en/blog/php-end-of-life-on-live-shops/</loc><lastmod>2026-11-18</lastmod></url>
 <url><loc>https://webskan.com/en/blog/we-reported-exposed-files-to-17-shops/</loc><lastmod>2026-11-17</lastmod></url>
@@ -69,5 +69,6 @@
 <url><loc>https://webskan.com/developers/findings/</loc><lastmod>2026-11-09</lastmod></url>
 <url><loc>https://webskan.com/blog/dmarc-spf-565-sklepow/</loc><lastmod>2026-11-27</lastmod></url>
 <url><loc>https://webskan.com/blog/pomiar-526-sklepow-internetowych/</loc><lastmod>2026-11-27</lastmod></url>
+<url><loc>https://webskan.com/blog/kto-wie-ze-ogladasz-sklep-internetowy/</loc><lastmod>2026-11-30</lastmod></url>
 <url><loc>https://webskan.com/blog/analityka-przed-kliknieciem-526-sklepow/</loc><lastmod>2026-11-27</lastmod></url>
 </urlset>

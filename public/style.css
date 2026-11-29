@@ -345,3 +345,10 @@ dialog.lightbox button{position:fixed;top:12px;right:12px;z-index:2;width:48px;h
 @media (max-width:900px){.res .owner .cols{grid-template-columns:1fr;gap:16px}.res .owner{padding:18px 16px 14px}}
 .res .sum.lab td[data-l]{white-space:nowrap}
 @media (max-width:640px){.res .sum.lab td[data-l]{white-space:normal;font:400 14.5px/1.5 var(--text);color:var(--ink)}.res .sum.lab td[data-l]::before{color:var(--mute)}.res .sum.lab tbody th{font-size:17px}}
+/* wpisy „dla zwykłych ludzi”: jeden obrazek z liczbą + zwinięta metoda (30.11) */
+.post figure.viz{margin:4px 0 40px;display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:30px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:26px 28px}
+.post figure.viz svg{display:block;width:100%;height:auto}
+.post figure.viz figcaption{font-size:17px;line-height:1.5;color:var(--soft)}
+.post figure.viz figcaption b{display:block;font:800 clamp(30px,4.4vw,42px)/1.05 var(--disp);letter-spacing:-.02em;color:var(--brand2);margin:0 0 10px}
+.post details.method{margin-top:52px;max-width:none}.post details.method p{font-size:16px;line-height:1.6;max-width:none}
+@media (max-width:640px){.post figure.viz{grid-template-columns:1fr;gap:18px;padding:20px}.post figure.viz svg{max-width:240px}}
