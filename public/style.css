@@ -329,3 +329,13 @@ dialog.lightbox button{position:fixed;top:12px;right:12px;z-index:2;width:48px;h
 @keyframes study-hit{0%,35%{background:#FBF1D3}100%{background:var(--paper)}}
 @media (prefers-reduced-motion:reduce){.res .study:target{animation:none}}
 @media print{.res .study:target{box-shadow:none;border-color:var(--line)}.res .study:target h3{text-decoration:none}}
+/* badanie: blok „co to znaczy dla właściciela strony” + tabela z etykietami (29.11.2026) */
+.res .owner{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--brand2);border-radius:14px;padding:22px 24px 18px;margin:0 0 20px;box-shadow:0 14px 30px -22px rgba(14,59,67,.55)}
+.res .owner h2{margin:0 0 14px;font-size:clamp(21px,2.2vw,26px)}
+.res .owner .cols{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:26px}
+.res .owner h3{margin:0 0 6px;font:500 11.5px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--brand2)}
+.res .owner .cols p{margin:0;font-size:16px;line-height:1.5;color:var(--ink)}
+.res .owner .fine{margin:16px 0 0;padding-top:12px;border-top:1px solid #E8EDEC;font-size:14px;line-height:1.5;color:var(--mute)}
+@media (max-width:900px){.res .owner .cols{grid-template-columns:1fr;gap:16px}.res .owner{padding:18px 16px 14px}}
+.res .sum.lab td[data-l]{white-space:nowrap}
+@media (max-width:640px){.res .sum.lab td[data-l]{white-space:normal;font:400 14.5px/1.5 var(--text);color:var(--ink)}.res .sum.lab td[data-l]::before{color:var(--mute)}.res .sum.lab tbody th{font-size:17px}}
