@@ -225,3 +225,14 @@ footer a{color:#EAF2F1;text-underline-offset:3px}footer .w{display:flex;flex-wra
 
 .pages figure:nth-child(3) figcaption{left:auto;right:8px}
 .rows li>span{min-width:0}
+/* stawka właściciela pod nagłówkiem strony głównej (30.11) */
+.stakes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.stakes .stake{background:var(--paper);border:1px solid var(--line);border-top:6px solid var(--bad);border-radius:16px;padding:22px 24px 22px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.stakes .stake.loss{border-top-color:var(--warn)}
+.stakes .stake .k{margin:0;font:500 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--bad)}.stakes .stake.loss .k{color:var(--warn)}
+.stakes .stake h3{margin:0;font:700 23px/1.18 var(--disp);letter-spacing:-.01em;color:var(--ink)}
+.stakes .stake .n{margin:6px 0 0;font:800 clamp(40px,4.4vw,54px)/1 var(--disp);letter-spacing:-.03em;color:var(--brand2)}
+.stakes .stake p{margin:0;font-size:16.5px;line-height:1.5;color:var(--mute)}
+.stakes .stake small{margin-top:auto;padding-top:8px;font:400 12.5px var(--mono);color:var(--mute)}
+.stakes-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin:28px 0 0}.stakes-cta a:not(.btn){color:var(--brand2);font-weight:600;text-underline-offset:3px}
+@media (max-width:900px){.stakes{grid-template-columns:1fr}}
