@@ -1,0 +1,76 @@
+// Obrazki do wpisów dla zwykłych ludzi – motyw „telefon” (wybrany przez Kamila 30.11.2026).
+// node tools/motyw.mjs <klucz|all> [katalog wyjściowy]  → <nazwa>-og.png (1200×630), <nazwa>-tel.png (800×1000, do wpisu na telefonie)
+import { chromium } from '/home/agent/projects/audit/node_modules/playwright/index.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const font = (f) => 'data:font/woff2;base64,' + fs.readFileSync(`${root}/public/fonts/${f}`).toString('base64');
+const base = `
+@font-face{font-family:Bricolage;src:url(${font('bricolage.woff2')});font-weight:500 800;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Bricolage;src:url(${font('bricolage-ext.woff2')});font-weight:500 800;unicode-range:U+0100-02BA}
+@font-face{font-family:Plex;src:url(${font('plexsans.woff2')});font-weight:400 600;unicode-range:U+0000-00FF,U+2000-206F,U+2192}
+@font-face{font-family:Plex;src:url(${font('plexsans-ext.woff2')});font-weight:400 600;unicode-range:U+0100-02BA}
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#0E3B43 radial-gradient(90% 110% at 100% 0,rgba(233,185,73,.22),transparent 60%);font-family:Plex,system-ui,sans-serif;color:#EAF2F1;position:relative}
+.logo{position:absolute;left:64px;top:44px;display:flex;align-items:center;gap:12px;font:700 34px/1 Bricolage;letter-spacing:-1px;color:#fff}.logo span{color:#E9B949}
+.logo i{width:38px;height:38px;border:5px solid #E9B949;border-radius:9px;background:linear-gradient(#fff,#fff) center/19px 5px no-repeat}
+.foot{position:absolute;left:64px;bottom:36px;font:500 20px Plex;color:#9DBDB9}
+h1{font:800 76px/0.98 Bricolage;letter-spacing:-2.5px;color:#E9B949;margin:0}
+p{font:500 30px/1.25 Plex;margin:18px 0 0;color:#fff}
+.txt{position:absolute;left:64px;top:150px;width:560px}
+.phone{position:absolute;right:70px;top:54px;width:430px;height:640px;border-radius:44px;background:#F6F3EC;border:10px solid #072B31;box-shadow:0 30px 60px rgba(0,0,0,.35);padding:34px 24px;color:#17323A;transform:rotate(3deg);transform-origin:50% 50%}
+.bar{font:600 17px Plex;color:#6A7F84;margin-bottom:16px}
+.mail{background:#fff;border-radius:18px;padding:20px 20px 22px;box-shadow:0 2px 0 rgba(0,0,0,.06)}
+.from{display:flex;gap:12px;align-items:center}.av{width:46px;height:46px;border-radius:50%;background:#0E3B43;color:#E9B949;font:700 20px Bricolage;display:grid;place-items:center;flex:none}
+.nm{font:600 20px Plex}.ad{font:500 15px Plex;color:#6A7F84}
+.sub{font:700 23px/1.2 Bricolage;margin:16px 0 8px}.body{font:400 17px/1.4 Plex;color:#3C555B}
+.btn{margin-top:14px;background:#E4573D;color:#fff;font:600 17px Plex;border-radius:10px;padding:11px 0;text-align:center}
+.btn.calm{background:#0E3B43}
+.stamp{position:absolute;right:-30px;top:318px;transform:rotate(-12deg);border:5px solid #E4573D;color:#E4573D;font:800 30px Bricolage;padding:6px 16px;border-radius:10px;background:rgba(246,243,236,.94);letter-spacing:1px;white-space:nowrap}
+.mail2{margin-top:14px;background:#fff;border-radius:18px;padding:16px 20px;opacity:.55}
+.prod{height:150px;border-radius:12px;background:#E7E1D3;display:grid;place-items:center;margin-bottom:14px}
+.price{font:700 22px Bricolage;margin-top:4px}
+.chip{position:absolute;left:-46px;display:flex;align-items:center;gap:10px;background:#fff;border:4px solid #E4573D;color:#B23A24;font:700 21px Bricolage;padding:9px 16px 9px 12px;border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.28);white-space:nowrap}
+.chip i{width:14px;height:14px;border-radius:50%;background:#E4573D;flex:none}
+/* wariant pionowy: sam telefon, większy, do wpisu oglądanego na telefonie */
+body.tel .logo,body.tel .txt{display:none}
+body.tel .phone{left:50%;right:auto;top:70px;margin-left:-215px;transform:scale(1.62) rotate(2deg);transform-origin:50% 0}
+body.tel .chip{left:2px!important}
+body.tel .foot{left:0;right:0;text-align:center;font-size:26px;bottom:30px}
+`;
+const logo = `<div class="logo"><i></i><div>web<span>skan</span></div></div>`;
+const mug = `<svg viewBox="0 0 120 100" width="120" height="100"><rect x="22" y="18" width="56" height="66" rx="8" fill="#0E3B43"/><path d="M78 34h10a14 14 0 0 1 0 28H78" fill="none" stroke="#0E3B43" stroke-width="9"/><rect x="34" y="38" width="32" height="6" rx="3" fill="#E9B949"/></svg>`;
+export const pages = {
+  // wpis /blog/czy-ktos-moze-wyslac-maila-udajac-twoj-urzad/
+  urzedy: { foot: 'webskan.com · 2 746 urzędów, 30.11.2026', html: `
+<div class="txt"><h1>Ten e‑mail nie jest z urzędu</h1><p>Adres nadawcy zgadza się co do litery. Co czwarty urząd w Polsce nie każe zatrzymywać takich podróbek.</p></div>
+<div class="phone"><div class="bar">Odebrane</div>
+<div class="mail"><div class="from"><div class="av">UG</div><div><div class="nm">Urząd Gminy</div><div class="ad">sekretariat@gmina-przykladowa.pl</div></div></div>
+<div class="sub">Niedopłata za odbiór odpadów</div><div class="body">Prosimy o dopłatę 38,40 zł do piątku. Po terminie naliczymy odsetki.</div><div class="btn">Zapłać teraz</div></div>
+<div class="mail2"><div class="nm">Biblioteka</div><div class="ad">Przypomnienie o zwrocie książek</div></div>
+<div class="stamp">PODRÓBKA</div></div>` },
+  // wpis /blog/kto-wie-ze-ogladasz-sklep-internetowy/
+  sklepy: { foot: 'webskan.com · 526 sklepów, 27.11.2026', html: `
+<div class="txt"><h1>Wchodzisz tylko popatrzeć</h1><p>W 6 sklepach na 10 informacja o wizycie idzie do Google albo Facebooka, zanim cokolwiek klikniesz.</p></div>
+<div class="phone"><div class="bar">Sklep internetowy</div>
+<div class="mail"><div class="prod">${mug}</div><div class="nm">Kubek ceramiczny</div><div class="price">49,00 zł</div><div class="btn calm">Do koszyka</div></div>
+<div class="mail2"><div class="nm">Podobne produkty</div><div class="ad">Filiżanka, dzbanek, podstawka</div></div>
+<div class="chip" style="top:118px"><i></i>Google już wie</div>
+<div class="chip" style="top:186px;left:-18px"><i></i>Facebook już wie</div>
+<div class="stamp" style="top:400px">0 KLIKNIĘĆ</div></div>` },
+};
+if (process.argv[1] && process.argv[1].endsWith('motyw.mjs')) {
+  const which = process.argv[2] || 'all', out = process.argv[3] || '.';
+  const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+  for (const [k, v] of Object.entries(pages)) {
+    if (which !== 'all' && which !== k) continue;
+    for (const [suf, w, h, cls] of [['og', 1200, 630, ''], ['tel', 800, 1000, 'tel']]) {
+      const pg = await b.newPage({ viewport: { width: w, height: h } });
+      await pg.setContent(`<!doctype html><html><head><meta charset="utf-8"><style>${base}body{width:${w}px;height:${h}px}</style></head><body class="${cls}">${logo}${v.html}<div class="foot">${v.foot}</div></body></html>`);
+      await pg.waitForTimeout(250);
+      await pg.screenshot({ path: path.join(out, `${k}-${suf}.png`) });
+      await pg.close();
+    }
+  }
+  await b.close();
+}
