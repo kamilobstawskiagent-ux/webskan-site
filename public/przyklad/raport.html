@@ -42,6 +42,7 @@
   .stepb{min-width:0}.step h3{font:700 21px/1.25 var(--disp);text-transform:none;letter-spacing:-.015em;color:var(--ink);margin:8px 0 10px}
   .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.pill{display:inline-block;font-size:12.5px;font-weight:500;padding:2px 10px;border-radius:999px;background:var(--soft);color:#33484C;border:1px solid var(--line)}
   .p-high .pill.prio{background:var(--poorbg);color:#8F1D14;border-color:#F3BDB6}.p-medium .pill.prio{background:var(--needsbg);color:#8A3A06;border-color:#F2D29B}
+  .stake{border-radius:10px;padding:12px 18px;margin:0 0 12px;border-left:5px solid #B42318;background:#FEF3F2}.stake .lbl{color:#912018}.stake p{margin:0;color:#55160C;font-size:16.5px;font-weight:500}.stake.loss{border-left-color:#B54708;background:#FFFAEB}.stake.loss .lbl{color:#93370D}.stake.loss p{color:#4E1D09}.gainline{color:#0B4A2F}
   .gain{background:var(--goodbg);border-left:5px solid var(--good);border-radius:10px;padding:12px 18px;margin:0 0 14px}.gain .lbl{color:#05603A}.gain p{margin:0;color:#0B4A2F;font-size:16.5px;font-weight:500}
   .fix{margin:10px 0 12px}.covers{margin-top:10px}.covers code{font-size:11.5px}
   .skiplist{list-style:none;padding:0;margin:14px 0 12px}.skiplist li{position:relative;padding:10px 0 10px 30px;border-top:1px solid var(--line);margin:0}.skiplist li:before{content:"";position:absolute;left:4px;top:19px;width:14px;height:2px;background:#9FB0AE;border-radius:2px}.skiplist b{color:var(--ink);font-weight:600}
@@ -49,7 +50,7 @@
   .obs{margin:0 0 14px;padding:16px 18px;border:1px solid var(--line);border-radius:14px}.obs h4{margin:8px 0 6px}.obs p:last-child{margin:0}.rhead{font-size:13px}
   .tw{overflow-x:auto;margin:8px 0 14px;-webkit-overflow-scrolling:touch}table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font:500 11.5px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);border-bottom:2px solid var(--line);white-space:nowrap}
   table.pages td,table.all td{font-size:13.5px}table.pages td:first-child{min-width:9.5em}table.journeys .badge{overflow-wrap:break-word}table.all td:first-child,table.all th:first-child{white-space:nowrap;width:1%;overflow-wrap:normal;word-break:normal}tr.own td{background:var(--soft)}td code{overflow-wrap:anywhere}
-  .badge{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12.5px;font-weight:600;color:#fff;background:var(--muted);overflow-wrap:anywhere}.badge.good{background:var(--goodbg);color:#05603A}.badge.needs{background:var(--needsbg);color:#8A3A06}.badge.poor{background:var(--poorbg);color:#8F1D14}.badge.low{background:var(--soft);color:#33484C}.badge.info{background:var(--soft);color:var(--muted)}
+  .badge{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12.5px;font-weight:600;color:#fff;background:var(--muted);overflow-wrap:break-word}.badge.good{background:var(--goodbg);color:#05603A}.badge.needs{background:var(--needsbg);color:#8A3A06}.badge.poor{background:var(--poorbg);color:#8F1D14}.badge.low{background:var(--soft);color:#33484C}.badge.info{background:var(--soft);color:var(--muted)}
   td.good{color:var(--good);font-weight:600}td.needs{color:var(--needs);font-weight:600}td.poor{color:var(--poor);font-weight:600}
   code{font:500 12.5px/1.45 var(--mono);background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}pre{font:500 13px/1.5 var(--mono);background:#0B2E35;color:#E3EEEC;padding:12px 14px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}
   .viol{margin:0 0 14px}.samples{margin:6px 0 0;padding-left:18px}.samples li{margin:0 0 6px}.samples pre{background:var(--bg);color:var(--text);padding:6px 8px;font-size:12px;border:1px solid var(--line)}
@@ -90,7 +91,7 @@
   <article class="step p-low"><div class="stepn">2</div><div class="stepb">
   <h3>Ogranicz dostęp do panelu /admin/</h3>
   <div class="tags"><span class="pill prio">Priorytet: niski</span><span class="pill">Nakład: programista, 1–3 h</span></div>
-  <div class="gain"><div class="lbl">Co zyskasz</div><p>Trudniej będzie obcym osobom zgadywać hasło do panelu, w którym zarządzasz stroną. To dodatkowa warstwa ochrony, bo samo hasło już działa.</p></div>
+  <div class="stake risk"><div class="lbl">Co Ci grozi</div><p>Ten ekran logowania widzi każdy, a automaty często próbują na takich adresach zgadywać hasła. Silne hasło chroni panel, ale przy słabym ktoś obcy może się do niego dostać.</p></div><p class="gainline"><b>Co zyskasz:</b> Trudniej będzie obcym osobom zgadywać hasło do panelu, w którym zarządzasz stroną. To dodatkowa warstwa ochrony, bo samo hasło już działa.</p>
   <p><b>Co jest nie tak:</b> Formularz logowania do panelu administracyjnego otwiera się publicznie pod domyślnym adresem /admin/, który automaty sprawdzają w pierwszej kolejności. Hasło nadal chroni panel, ale publiczny adres ułatwia próby zgadywania haseł.</p><p><b>Jak to zrobić:</b> Ogranicz dostęp do /admin/ do wybranych adresów IP lub przez VPN, regułą w Cloudflare albo w samej aplikacji (middleware). Dodaj logowanie dwuetapowe (pakiet django-otp) i limit nieudanych prób logowania (pakiet django-axes), konfigurując je według dokumentacji pakietów; za Cloudflare upewnij się, że pakiet odczytuje prawdziwy adres IP odwiedzającego. Jeśli ograniczenie robisz regułą w Cloudflare, chroni ona panel tylko wtedy, gdy serwer źródłowy nie jest osiągalny bezpośrednio z internetu. Opcjonalnie zmień adres panelu na niestandardowy.</p>
   
   <p class="small"><b>Jak sprawdzisz:</b> Ponowny test sprawdzi, czy /admin/ nadal otwiera się publicznie z dowolnego adresu.</p>
@@ -131,7 +132,7 @@
 <tr><td>Kompresja odpowiedzi HTML</td><td><span class="badge good">Brotli (br)</span></td></tr>
 <tr><td>Nagłówki zdradzające technologię</td><td><span class="badge good">OK</span></td></tr>
 <tr><td>Zasoby ładowane bez szyfrowania (http na stronie https)</td><td><span class="badge good">OK</span></td></tr>
-<tr><td>Publicznie dostępne pliki (kopie, .env, .git, logi, phpinfo)</td><td><span class="badge good">nie znaleziono (28 adresów)</span></td></tr><tr><td>Ochrona poczty przed podszywaniem (SPF, DMARC)</td><td><span class="muted">domena kamilobstawski.com nie przyjmuje poczty – nie oceniamy</span></td></tr><tr><td>Listowanie plików w katalogach</td><td><span class="badge good">wyłączone (3 katalogi)</span></td></tr><tr><td>Django: tryb DEBUG na produkcji</td><td><span class="badge good">wyłączony</span></td></tr><tr><td>Django: panel administracyjny pod domyślnym adresem</td><td><span class="badge needs">formularz logowania dostępny publicznie: /admin/</span></td></tr><tr><td>Panel bazy danych (phpMyAdmin) pod domeną</td><td><span class="badge good">nie znaleziono</span></td></tr>
+<tr><td>Publicznie dostępne pliki (kopie, .env, .git, logi, phpinfo)</td><td><span class="badge good">nie znaleziono (sprawdzono 28 adresów)</span></td></tr><tr><td>Ochrona poczty przed podszywaniem (SPF, DMARC)</td><td><span class="muted">domena kamilobstawski.com nie przyjmuje poczty – nie oceniamy</span></td></tr><tr><td>Listowanie plików w katalogach</td><td><span class="badge good">wyłączone (3 katalogi)</span></td></tr><tr><td>Django: tryb DEBUG na produkcji</td><td><span class="badge good">wyłączony</span></td></tr><tr><td>Django: panel administracyjny pod domyślnym adresem</td><td><span class="badge needs">formularz logowania dostępny publicznie: /admin/</span></td></tr><tr><td>Panel bazy danych (phpMyAdmin) pod domeną</td><td><span class="badge good">nie znaleziono</span></td></tr>
 </table></div>
 </section>
 
@@ -147,7 +148,7 @@
 <tr><td>Viewport (mobile)</td><td><span class="badge good">OK</span></td></tr>
 <tr><td>Favicon</td><td><span class="badge good">OK</span></td></tr>
 <tr><td>robots.txt</td><td><span class="badge good">OK</span></td></tr>
-<tr><td>Mapa strony (sitemap)</td><td><span class="badge good">https://kamilobstawski.com/sitemap.xml → 200 (72 adresów)</span></td></tr>
+<tr><td>Mapa strony (sitemap)</td><td><span class="badge good">https://kamilobstawski.com/sitemap.xml → 200 (72 adresy)</span></td></tr>
 </table></div></section>
 
 <section><h2>Podstrony (30)</h2><p class="muted small">Sprawdziliśmy 30 z 74 adresów znalezionych w nawigacji i mapie strony (zakres audytu); liczby poniżej i w ustaleniach dotyczą sprawdzonych podstron. Sprawdzone: kod odpowiedzi, czas odpowiedzi serwera, tytuł, opis, H1, indeksowanie. Platforma: <b>Django</b>.</p>
