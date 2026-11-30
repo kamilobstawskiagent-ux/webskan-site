@@ -29,18 +29,14 @@
 
 <h2 id="record">Published in the last 12 months</h2>
 <div class="studies">
-<article class="study" id="plugins">
-<p class="eyebrow">Plugins · 11,932 records · as of 23 November 2026</p>
-<h3>Vulnerabilities in WordPress plugins</h3>
+<article class="study" id="plugins"><details open><summary><span class="eyebrow">Plugins · 11,932 records · as of 23 November 2026</span><h3>Vulnerabilities in WordPress plugins</h3></summary>
 <ul class="bars"><li><span class="l">Exploitable with no account and no action by another person</span><small>5,225 of 11,932</small><span class="t" aria-hidden="true"><i style="width:44%"></i></span><b>44%</b></li><li><span class="l">Require a low-privilege account</span><small>4,898 of 11,932</small><span class="t" aria-hidden="true"><i style="width:41%"></i></span><b>41%</b></li><li><span class="l">No patched version</span><small>2,026 of 11,932</small><span class="t" aria-hidden="true"><i style="width:17%"></i></span><b>17%</b></li><li><span class="l">Require a high-privilege account</span><small>747 of 11,932</small><span class="t" aria-hidden="true"><i style="width:6%"></i></span><b>6%</b></li><li><span class="l">CVSS score 9.0 or higher (critical)</span><small>542 of 11,932</small><span class="t" aria-hidden="true"><i style="width:5%"></i></span><b>5%</b></li></ul><dl class="meta"><div><dt>Scope</dt><dd>records published from 23 Nov 2025 to 22 Nov 2026; 5,030 different plugins; the records with no patched version concern 1,750 plugins</dd></div><div><dt>Source</dt><dd>Wordfence Intelligence, copy of 23 November 2026; Copyright 2012-2026 Defiant Inc.; our own analysis</dd></div></dl>
 <p class="more"><a href="/en/blog/wordpress-plugin-vulnerabilities-12-months/">Full write-up and caveats →</a></p>
-</article>
-<article class="study" id="themes">
-<p class="eyebrow">Themes · 1,170 records · as of 23 November 2026</p>
-<h3>Vulnerabilities in WordPress themes</h3>
+</details></article>
+<article class="study" id="themes"><details open><summary><span class="eyebrow">Themes · 1,170 records · as of 23 November 2026</span><h3>Vulnerabilities in WordPress themes</h3></summary>
 <ul class="bars"><li><span class="l">Theme is not in the WordPress.org directory</span><small>1,025 of 1,170</small><span class="t" aria-hidden="true"><i style="width:88%"></i></span><b>88%</b></li><li><span class="l">Exploitable with no account and no action by another person</span><small>799 of 1,170</small><span class="t" aria-hidden="true"><i style="width:68%"></i></span><b>68%</b></li><li><span class="l">No patched version listed</span><small>767 of 1,170</small><span class="t" aria-hidden="true"><i style="width:66%"></i></span><b>66%</b></li><li><span class="l">Require a low-privilege account</span><small>232 of 1,170</small><span class="t" aria-hidden="true"><i style="width:20%"></i></span><b>20%</b></li><li><span class="l">CVSS score 9.0 or higher (critical)</span><small>24 of 1,170</small><span class="t" aria-hidden="true"><i style="width:2%"></i></span><b>2%</b></li></ul><dl class="meta"><div><dt>Scope</dt><dd>records published from 23 Nov 2025 to 22 Nov 2026; 938 different themes, of which 137 are in the WordPress.org directory</dd></div><div><dt>Source</dt><dd>Wordfence Intelligence, copy of 23 November 2026; Copyright 2012-2026 Defiant Inc.; directory presence checked at WordPress.org on the same day; our own analysis</dd></div><div><dt>Note</dt><dd>a theme sold outside the directory may have received a fix that was never reported to the database, so the real share without a fix may be lower; a theme removed from the directory is counted as outside it</dd></div></dl>
 <p class="more"><a href="/blog/luki-w-motywach-wordpressa-12-miesiecy/" hreflang="pl">Full write-up and caveats (in Polish) →</a></p>
-</article>
+</details></article>
 </div>
 
 <h2 id="exploited">Known to be used in attacks</h2>
@@ -57,12 +53,10 @@
 <h2 id="bundled">Libraries bundled inside plugins</h2>
 <p class="sub">Our own measurement: the current package of every WordPress.org plugin that bundles the Freemius SDK, downloaded on one day.</p>
 <div class="studies">
-<article class="study" id="freemius">
-<p class="eyebrow">Plugins · 1,865 packages · 29 November 2026</p>
-<h3>Freemius SDK versions bundled in WordPress.org plugins</h3>
+<article class="study" id="freemius"><details open><summary><span class="eyebrow">Plugins · 1,865 packages · 29 November 2026</span><h3>Freemius SDK versions bundled in WordPress.org plugins</h3></summary>
 <ul class="bars"><li><span class="l">Package has no copy as new as 2.13.5, the security release of 22 October 2026</span><small>1,146 of 1,865</small><span class="t" aria-hidden="true"><i style="width:61%"></i></span><b>61%</b></li><li><span class="l">Older copy; plugin last updated before 22 October</span><small>952 of 1,865</small><span class="t" aria-hidden="true"><i style="width:51%"></i></span><b>51%</b></li><li><span class="l">Plugins updated on or after 22 October that include 2.13.5</span><small>534 of 728</small><span class="t" aria-hidden="true"><i style="width:73%"></i></span><b>73%</b></li></ul><dl class="meta"><div><dt>Scope</dt><dd>every open plugin in the WordPress.org directory whose current package contains the Freemius SDK; packages downloaded on 29 November 2026</dd></div><div><dt>Source</dt><dd>WordPress.org plugin directory; Freemius SDK release notes for 2.13.5; our own measurement, with the full list as a CSV file</dd></div><div><dt>Note</dt><dd>counts of plugin packages, not of vulnerable websites; a site can run a newer copy of the SDK from another active plugin or its theme</dd></div></dl>
 <p class="more"><a href="/en/research/freemius-sdk-versions/">Full study, method and data →</a></p>
-</article>
+</details></article>
 </div>
 
 <h2 id="method">Method</h2>
@@ -80,4 +74,5 @@
 
 <div class="fullbox"><h2>Check one site against the same database</h2><p>The free quick scan reads the WordPress, plugin and theme versions visible from outside and compares them with the database of published vulnerabilities. It also checks mobile speed, HTTPS, security headers and SEO basics. No e-mail, no sign-up.</p><p><a class="btn" href="/en/#scan">Scan for free</a></p></div>
 </main>
+<script src="/badania.js"></script>
 <footer>© 2026 Webskan · <a href="/en/blog/">Blog</a> · <a href="/en/research/">Research</a> · <a href="/en/terms/">Terms</a> · <a href="/en/privacy/">Privacy policy</a> · <a href="/developers/">For developers</a> · contact: <a href="mailto:kontakt@webskan.com">kontakt@webskan.com</a></footer></div></body></html>
