@@ -378,3 +378,6 @@ dialog.lightbox button{position:fixed;top:12px;right:12px;z-index:2;width:48px;h
 .res details.fold p:not(.note){color:inherit;margin:0 0 16px;padding:0;max-width:820px}.res details.fold>:last-child{margin-bottom:24px}
 .res .next{margin-top:56px;padding:26px 28px;border:1px solid var(--line);border-radius:16px;background:var(--paper)}.res .next h2{margin:0 0 8px;font-size:clamp(22px,2.6vw,28px)}.res .next p{max-width:720px;margin:0}.res .next .cta{margin-top:18px}
 @media (max-width:640px){.res .next{padding:20px 18px}}
+/* bloki kodu na /developers/: cień przy krawędzi, gdy jest co przewijać w poziomie */
+.dev pre{background:linear-gradient(90deg,#0A2B31 40%,rgba(10,43,49,0)) 0 0/36px 100% no-repeat local,linear-gradient(270deg,#0A2B31 40%,rgba(10,43,49,0)) 100% 0/36px 100% no-repeat local,linear-gradient(90deg,rgba(234,242,241,.28),rgba(234,242,241,0)) 0 0/16px 100% no-repeat scroll,linear-gradient(270deg,rgba(234,242,241,.28),rgba(234,242,241,0)) 100% 0/16px 100% no-repeat scroll,#0A2B31}
+.wrap>.hero:first-of-type pre code,header+main>.hero:first-child pre code{background:none}
