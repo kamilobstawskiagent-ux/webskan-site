@@ -11,14 +11,14 @@ const variants = {
     title: 'Audyt strony WWW z listą konkretnych poprawek',
     sub: 'Szybkość · SEO · dostępność · bezpieczeństwo · linki',
     price: 'Audyt pogłębiony 249 zł · ponowne sprawdzenie po poprawkach · 30 dni Monitora w cenie',
-    badge: 'Przykładowy raport · kamilobstawski.com',
+    badge: 'Przykładowy raport · sklep Papier i Kadr',
   },
   en: {
     out: 'public/og-en.png', preview: 'https://webskan.com/en/sample/report.html',
     title: 'Website audit with a prioritised list of fixes',
     sub: 'Speed · SEO · accessibility · security · links',
     price: 'In-depth audit $69 · re-check after your fixes · 30 days of monitoring included',
-    badge: 'Sample report · kamilobstawski.com',
+    badge: 'Sample report · Papier i Kadr shop',
   },
   dev: {
     out: 'public/og-dev.png', previewFile: 'docs/launch/ph-2-loop.png',
