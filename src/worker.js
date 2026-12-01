@@ -9,7 +9,8 @@ import { trackEntry, refsApi } from "./refs.js";
 import { agencyTrial, agencyReportPut, agencyReportGet, agencyViews, agencyProspectPut, agencyClient } from "./agency.js";
 import { depsCheck, depsProject, depsPush, depsExport, depsAccount, depsOrder, depsThanks } from "./depsweb.js";
 import { mailCheckApi } from "./mailcheck.js";
-export { ScanQueue, MonitorHub };
+import { WalkHub, startWalk, walkStatus, walkPoller, walkPage } from "./walk.js";
+export { ScanQueue, MonitorHub, WalkHub };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -153,6 +154,12 @@ async function route(request, env, pathname, ctx) {
       try { return await handleOrder(request, env); }
       catch (e) { return page("pl", "Błąd", `<p>${String(e.message || e)}</p>`); }
     }
+    // „Tajemniczy klient” (src/walk.js) – na razie tylko podgląd z kluczem
+    if (pathname === "/api/walk" && request.method === "POST") return startWalk(request, env, normalizeUrl);
+    if (pathname === "/api/walk/status") return walkStatus(request, env);
+    if (pathname.startsWith("/api/walk/")) return walkPoller(request, env, pathname);
+    { const m = pathname.match(/^\/klient\/([0-9a-f]{16})\/(step-\d{2}\.jpg)?$/); if (m) return walkPage(request, env, m[1], m[2]); }
+    { const m = pathname.match(/^\/klient\/([0-9a-f]{16})$/); if (m) return Response.redirect(new URL(`/klient/${m[1]}/`, request.url).toString(), 301); }
     if (pathname === "/api/scan" && request.method === "POST") return startScan(request, env, normalizeUrl);
     if (pathname === "/api/scan/next") return nextScans(request, env);
     if (pathname === "/api/scan/result" && request.method === "POST") return scanResult(request, env);
