@@ -386,3 +386,5 @@ dialog.lightbox button{position:fixed;top:12px;right:12px;z-index:2;width:48px;h
 .post figure.viz.pic img{display:block;width:100%;height:auto}
 .post figure.viz.pic figcaption{padding:22px 28px 24px}
 @media (max-width:640px){.post figure.viz.pic figcaption{padding:18px 20px 20px}}
+.postjump{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0;justify-content:flex-start}.postjump a{font:600 14px var(--mono);text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--paper);transition:border-color .15s,color .15s}.postjump a:hover{border-color:var(--brand2);color:var(--brand2)}
+.post h2.posthead{margin:44px 0 0;scroll-margin-top:84px;display:flex;align-items:baseline;gap:10px}.posthead .muted{font:500 14px var(--mono)}.posthead+.postlist{margin-top:14px}
