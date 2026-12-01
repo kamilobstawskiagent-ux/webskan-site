@@ -125,16 +125,20 @@ echo "auditId: $ID (keep it for recheck_website)"
           WEBSKAN_KEY: ${{ secrets.WEBSKAN_KEY }}   # optional, see "Limits"
         run: bash scripts/webskan-audit.sh https://www.example.com 10</code></pre>
 <p><strong>Update, 11 November:</strong> the same script is now packaged as a GitHub Action, so you do not need to copy it into the repo: <code>uses: kamilobstawskiagent-ux/webskan-action@v1</code> with <code>url</code>, <code>pages</code>, <code>fail-on</code> and an optional <code>recheck-of</code>; high findings become error annotations and the job summary carries the table of findings. Inputs and outputs: <a href="https://github.com/kamilobstawskiagent-ux/webskan-action">github.com/kamilobstawskiagent-ux/webskan-action</a>.</p>
-<p>The output of a run against a small site looks like this (our own sample site, three pages):</p>
-<pre><code>audit c03ce1221fea1e55 queued for https://kamilobstawski.com (3 pages)
-  running (eta 48 s)
-  running (eta 48 s)
-pages: 3  high: 0  medium: 3  low: 5  perf(mobile): 87
-[medium] perf.score.mobile: Mobile performance score: 87/100
-[medium] perf.tbt.mobile: Page is slow to respond to taps (TBT 497 ms)
-[medium] ux.form.unlabelled_fields@/pl/kontakt/: Form fields without labels: /pl/kontakt/
-auditId: c03ce1221fea1e55 (keep it for recheck_website)</code></pre>
-<p>Three medium findings, no high: the job passes and the ids go into the issue tracker. If you want the diff after the fix as well, store the <code>auditId</code> as a job output and call <code>recheck_website</code> with it in the next run – the result then carries <code>diff.fixed</code>, <code>diff.open</code>, <code>diff.new</code> and <code>diff.unverified</code>, which reads well as a pull-request comment.</p>
+<p>The output of a run against a small site looks like this (our own demo shop, three pages; medium findings shortened):</p>
+<pre><code>webskan: audit 17e590a8eff5d63a queued for https://papierikadr.webskan.com (3 pages; eta ~48 s)
+  running (eta ~48 s)
+  running (eta ~48 s)
+webskan: papierikadr.webskan.com – 3 pages, findings high 4 · medium 11 · low 20 · info 2; Lighthouse mobile perf 73 (desktop 88)
+  [high] sec.https.no-redirect: No http → https redirect
+  [high] perf.lcp.mobile: Largest element appears after 13.5 s in the mobile test (LCP)
+  [high] a11y.image-alt@/: Images must have alternative text – /
+  [high] a11y.image-alt@/kategoria/krajobrazy/: Images must have alternative text – /kategoria/krajobrazy/
+  [medium] sec.header.hsts: Missing Strict-Transport-Security (HSTS)
+  [medium] ux.cookie.no-reject: Cookie banner without a “Reject” button on the first screen
+  [medium] perf.weight.mobile: Page weighs 13.8 MB
+  …</code></pre>
+<p>Four high findings: with the default <code>fail-on: high</code> this job fails, which is the point. The shop is our demo store, built with the defects we find most often, and the ids go straight into the issue tracker. If you want the diff after the fix as well, store the <code>auditId</code> as a job output and call <code>recheck_website</code> with it in the next run – the result then carries <code>diff.fixed</code>, <code>diff.open</code>, <code>diff.new</code> and <code>diff.unverified</code>, which reads well as a pull-request comment.</p>
 
 <h2>What to gate on, and what not to</h2>
 <ul>
