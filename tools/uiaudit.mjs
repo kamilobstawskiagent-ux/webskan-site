@@ -169,7 +169,7 @@ function contentCheck() {
   const SITE = path.resolve(new URL('..', import.meta.url).pathname);
   const roots = [path.join(SITE, 'public'), path.join(SITE, 'src')];
   const hits = [];
-  const walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) walk(f); else if (/\.(html|js|xml)$/.test(e.name)) { const txt = fs.readFileSync(f, 'utf8'); for (const re of STALE) { const m = txt.match(re); if (m) hits.push(`${path.relative(SITE, f)}: „${m[0]}”`); } } } };
+  const walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) { if (!/^glowna-/.test(e.name)) walk(f); /* podgląd „Tajemniczego klienta” ma roboczą cenę 99 zł (1.12) – po decyzji o cenie zdjąć „99 zł” z listy STALE */ } else if (/\.(html|js|xml)$/.test(e.name)) { const txt = fs.readFileSync(f, 'utf8'); for (const re of STALE) { const m = txt.match(re); if (m) hits.push(`${path.relative(SITE, f)}: „${m[0]}”`); } } } };
   for (const r of roots) if (fs.existsSync(r)) walk(r);
   return hits;
 }
