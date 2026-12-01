@@ -3,7 +3,10 @@
 var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
 // Strzałka do góry
 var t=document.querySelector('.totop');
-if(t){var tick=false,upd=function(){tick=false;t.classList.toggle('on',window.scrollY>700);};
+if(t){var tick=false,hide=false,upd=function(){tick=false;t.classList.toggle('on',window.scrollY>700&&!hide);};
+  // przy formularzu zamówienia strzałka nachodziła na przycisk płatności (znalezione własnym „tajemniczym klientem” 1.12) – tam ją chowamy
+  var of=document.querySelector('form.order');
+  if(of&&'IntersectionObserver' in window){new IntersectionObserver(function(es){hide=es[0].isIntersecting;upd();},{threshold:0}).observe(of);}
   addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});upd();
   t.addEventListener('click',function(e){e.preventDefault();scrollTo({top:0,behavior:calm?'auto':'smooth'});});}
 if(calm)return;
