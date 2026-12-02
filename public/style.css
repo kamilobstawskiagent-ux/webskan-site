@@ -454,3 +454,5 @@ nav.crumb a:hover,nav.crumb a:active,nav.crumb a:focus{color:var(--brand)}
 @media print{.totop,.postjump{display:none!important}}
 @media(max-width:600px){.hero p.postjump{margin-bottom:16px}}
 form.scanform input:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+
+#rs-q:focus-visible{outline:3px solid var(--ochre)!important;outline-offset:2px;border-color:var(--brand2)!important}
