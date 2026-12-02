@@ -1,5 +1,5 @@
 # Strona „Przydatne narzędzia” (/narzedzia/) i „Useful tools” (/en/tools/). Zlecenie Kamila 2.12.2026 14:40:
-# zebrać w jednym miejscu wszystko, co da się u nas sprawdzić samemu (skan strony, poczta ze strony o urzędach, zależności, MCP).
+# zebrać w jednym miejscu wszystko, co da się u nas sprawdzić samemu (skan strony, sklep z wpisu o analityce [Kamil 2.12 15:19], poczta ze strony o urzędach, zależności, MCP).
 # Nowe narzędzie = nowy słownik w T[...] w OBU językach. Formularze: skan → /api/scan, poczta → /poczta.js (identyfikatory mc-*).
 # Style .tools* na końcu style.css. Po zmianie: python3 tools/strony/narzedzia/gen.py
 import os,json,html,re
@@ -8,7 +8,7 @@ HONEY='<input type="text" name="website" tabindex="-1" autocomplete="off" style=
 P=dict(
  pl=dict(path='narzedzia/',alt='/en/tools/',url='https://webskan.com/narzedzia/',alturl='https://webskan.com/en/tools/',og='https://webskan.com/og-pl-6eb22e56.png',
   title='Przydatne narzędzia – Webskan',h1='Przydatne narzędzia',eyebrow='Bezpłatne narzędzia',
-  desc='Bezpłatne narzędzia Webskan w jednym miejscu: skan strony, sprawdzenie ochrony adresu e-mail, luki w zależnościach aplikacji i audyt dla agentów AI.',
+  desc='Bezpłatne narzędzia Webskan w jednym miejscu: skan strony, kto wie o wizycie w sklepie, ochrona adresu e-mail, luki w zależnościach aplikacji i audyt dla agentów AI.',
   lead='Wszystko, co można u nas sprawdzić od ręki, zebrane w jednym miejscu. Bez konta i bez opłat.',
   nav='<nav><a href="/blog/">Blog</a><a href="/badania/lista/">Badania</a><a href="/#cena">Cennik</a><a class="m-hide" href="/#faq">FAQ</a><a href="/en/tools/" hreflang="en">EN</a></nav>',
   home='/',jump='Na tej stronie',
@@ -18,6 +18,10 @@ P=dict(
     p='Wpisz adres. Za 30 sekund zobaczysz cztery oceny: szybkość, dostępność, bezpieczeństwo i widoczność w Google, a pod nimi najważniejsze usterki.',
     form='<form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="pl">'+HONEY+'<input type="text" name="url" inputmode="url" placeholder="twojafirma.pl" aria-label="Adres strony" required maxlength="500"><button class="btn" type="submit">Sprawdź stronę</button></form>',
     facts=['za darmo','bez rejestracji','bez dostępu do strony']),
+   dict(id='sklep',k='Sklep internetowy',h='Sprawdź, komu sklep mówi o&nbsp;Twojej wizycie',short='Kto wie o wizycie w sklepie',
+    p='Wpisz adres dowolnego sklepu. Skan otwiera jego stronę główną bez klikania i pokazuje, co w tym czasie wyszło do Google Analytics i do piksela Mety. Jeśli to Twój sklep, przy okazji zobaczysz jego szybkość na telefonie, ochronę poczty i podstawowe zabezpieczenia.',
+    form='<form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="pl">'+HONEY+'<input type="text" name="url" inputmode="url" placeholder="ulubionysklep.pl" aria-label="Adres sklepu" required maxlength="500"><button class="btn" type="submit">Sprawdź sklep</button></form>',
+    src='Narzędzie z badania: <a href="/blog/kto-wie-ze-ogladasz-sklep-internetowy/">w 6 sklepach na 10 Google albo Facebook wie o wizycie, zanim cokolwiek klikniesz</a>'),
    dict(id='poczta',k='Poczta e-mail',h='Sprawdź, czy ktoś może podszyć się pod Twój adres <span class="nw">e-mail</span>',short='Ochrona adresu e-mail',
     p='Wpisz adres e-mail urzędu albo firmy. Wystarczy sama końcówka po znaku @. Zobaczysz, czy fałszywa wiadomość z tej domeny powinna zostać zatrzymana. Niczego nie wysyłamy na ten adres: odczytujemy tylko publiczne instrukcje.',
     form='<form class="scanform" id="mc-form" action="#poczta"><input type="text" id="mc-q" name="q" inputmode="email" autocomplete="off" placeholder="urzad@gmina-przykladowa.pl" required maxlength="254" aria-label="Adres e-mail albo domena"><button class="btn" type="submit">Sprawdź</button></form>\n<div id="mc-out" class="mc-out" aria-live="polite"></div>\n<noscript><p>Formularz wymaga włączonego JavaScriptu. To samo sprawdzisz w serwisie CERT Polska: <a href="https://bezpiecznapoczta.cert.pl/">bezpiecznapoczta.cert.pl</a>.</p></noscript>',
@@ -31,7 +35,7 @@ P=dict(
   ]),
  en=dict(path='en/tools/',alt='/narzedzia/',url='https://webskan.com/en/tools/',alturl='https://webskan.com/narzedzia/',og='https://webskan.com/og-en-ece907e5.png',
   title='Useful tools – Webskan',h1='Useful tools',eyebrow='Free tools',
-  desc='Free Webskan tools in one place: a website scan, an e-mail spoofing protection check, known vulnerabilities in application dependencies and an audit for AI agents.',
+  desc='Free Webskan tools in one place: a website scan, a check of who a shop tells about your visit, an e-mail spoofing protection check, known vulnerabilities in application dependencies and an audit for AI agents.',
   lead='Everything you can check here right away, in one place. No account, no charge.',
   nav='<nav><a href="/en/blog/">Blog</a><a href="/en/research/list/">Research</a><a href="/en/#pricing">Pricing</a><a class="m-hide" href="/en/#faq">FAQ</a><a href="/narzedzia/" hreflang="pl">PL</a></nav>',
   home='/en/',jump='On this page',
@@ -41,6 +45,10 @@ P=dict(
     p='Enter the address. In 30 seconds you will see four scores: speed, accessibility, security and visibility in Google, with the most important problems listed below them.',
     form='<form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="en">'+HONEY+'<input type="text" name="url" inputmode="url" placeholder="yourcompany.com" aria-label="Website address" required maxlength="500"><button class="btn" type="submit">Check the site</button></form>',
     facts=['free','no sign-up','no access to your site needed']),
+   dict(id='shop',k='Online shop',h='Check who a shop tells about your visit',short='Who knows about a shop visit',
+    p='Enter the address of any shop. The scan opens its home page without clicking and shows what went to Google Analytics and to the Meta Pixel in that time. If it is your shop, you will also see its speed on a phone, its e-mail protection and its basic security.',
+    form='<form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="en">'+HONEY+'<input type="text" name="url" inputmode="url" placeholder="favouriteshop.com" aria-label="Shop address" required maxlength="500"><button class="btn" type="submit">Check the shop</button></form>',
+    src='A tool from our study: <a href="/en/blog/who-knows-you-are-browsing-an-online-shop/">in 6 shops out of 10, Google or Facebook knows about your visit before you click anything</a>'),
    dict(id='email',k='E-mail',h='Check whether someone can send <span class="nw">e-mail</span> pretending to be&nbsp;you',short='E-mail address protection',
     p='Enter an e-mail address of a company or a public office. The part after the @ sign is enough. You will see whether a fake message from this domain should be stopped. We send nothing to this address: we only read the domain’s public settings.',
     form='<form class="scanform" id="mc-form" action="#email"><input type="text" id="mc-q" name="q" inputmode="email" autocomplete="off" placeholder="office@example.com" required maxlength="254" aria-label="E-mail address or domain"><button class="btn" type="submit">Check</button></form>\n<div id="mc-out" class="mc-out" aria-live="polite"></div>\n<noscript><p>The form requires JavaScript. You can check the same thing in the CERT Polska service: <a href="https://bezpiecznapoczta.cert.pl/">bezpiecznapoczta.cert.pl</a>.</p></noscript>',
