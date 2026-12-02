@@ -5,15 +5,15 @@ PL=[
  dict(u='/blog/czy-ktos-moze-wyslac-maila-udajac-twoj-urzad/',t='Czy ktoś może wysłać maila, udając Twój urząd?',v='26 %',c='urzędów nie każe skrzynkom odbiorców zatrzymywać wiadomości, które tylko udają urząd',d='Sprawdziliśmy ochronę adresów e-mail urzędów gmin, starostw i urzędów marszałkowskich: 723 z 2 746 bez pełnej ochrony. Z mapą województw i danymi do pobrania.',topic='Urzędy i poczta',n='2 746 urzędów',date='30.11.2026',k='urzędy gminy starostwa poczta e-mail dmarc spf podszywanie samorząd'),
  dict(u='/badania/freemius-sdk-wersje/',t='Stare wersje biblioteki Freemius we wtyczkach z WordPress.org',v='61 %',c='wtyczek z biblioteką Freemius ma jej kopię starszą niż październikowe wydanie bezpieczeństwa',d='1 146 z 1 865 wtyczek z katalogu WordPress.org, które mają w sobie tę bibliotekę.',topic='WordPress',n='1 865 wtyczek',date='29.11.2026',k='wordpress wtyczki freemius sdk biblioteka bezpieczeństwo'),
  dict(u='/blog/kto-wie-ze-ogladasz-sklep-internetowy/',t='Kto wie, że oglądasz sklep internetowy?',v='6 na 10',c='sklepów zgłasza wizytę do Google albo Facebooka, zanim klient cokolwiek kliknie',d='Sprawdziliśmy, co strona główna sklepu wysyła na zewnątrz przy samym wejściu, przed jakąkolwiek zgodą.',topic='Sklepy i prywatność',n='526 sklepów',date='27.11.2026',k='sklepy prywatność google facebook zgoda cookies piksel analityka'),
- dict(u='/badania/',t='Małe polskie sklepy internetowe w liczbach',v='80 %',c='sklepów pokazuje na telefonie główną treść dopiero po ponad 4 sekundach',d='To jeden z trzynastu pomiarów. W zestawieniu są też zabezpieczenia, aktualizacje, poczta i podstawy SEO, z wykresem i metodą.',topic='Sklepy',n='do 565 sklepów',date='listopad 2026',k='sklepy szybkość bezpieczeństwo aktualizacje poczta seo wordpress php dmarc'),
- dict(u='/badania/#rejestr',t='Luki we wtyczkach i motywach WordPressa, 12 miesięcy',v='44 %',c='luk we wtyczkach da się wykorzystać bez konta i bez udziału innej osoby',d='Przeliczenie publicznego rejestru luk: 5 225 z 11 932 luk we wtyczkach. Do tego: ile luk przybyło i ile ma poprawkę.',topic='WordPress',n='13 102 wpisy',date='23.11.2026',k='wordpress wtyczki motywy luki bezpieczeństwo rejestr'),
+ dict(u='/badania/',t='Małe polskie sklepy internetowe w liczbach',v='80 %',c='sklepów pokazuje na telefonie główną treść dopiero po ponad 4 sekundach',d='To jeden z trzynastu pomiarów. W zestawieniu są też zabezpieczenia, aktualizacje, poczta i podstawy SEO, z wykresem i metodą.',topic='Sklepy',n='do 565 sklepów',date='listopad 2026',hn='526 sklepów',hdate='27.11.2026',k='sklepy szybkość bezpieczeństwo aktualizacje poczta seo wordpress php dmarc'),
+ dict(u='/badania/#rejestr',t='Luki we wtyczkach i motywach WordPressa, 12 miesięcy',v='44 %',c='luk we wtyczkach da się wykorzystać bez konta i bez udziału innej osoby',d='Przeliczenie publicznego rejestru luk: 5 225 z 11 932 luk we wtyczkach. Do tego: ile luk przybyło i ile ma poprawkę.',topic='WordPress',n='11 932 luki we wtyczkach',date='23.11.2026',k='wordpress wtyczki motywy luki bezpieczeństwo rejestr'),
 ]
 EN=[
  dict(u='/en/blog/can-someone-send-email-pretending-to-be-your-local-office/',t='Can someone send an e-mail pretending to be your local office?',v='26%',c='of Polish local government offices do not tell mailboxes to stop messages that only pretend to come from the office',d='We checked the e-mail protection of municipal, county and regional offices in Poland: 723 of 2,746 without full protection. With a map of regions and data to download.',topic='Offices and e-mail',n='2,746 offices',date='30 Nov 2026',k='offices municipalities counties e-mail dmarc spf spoofing impersonation local government poland'),
  dict(u='/en/research/freemius-sdk-versions/',t='Freemius SDK versions bundled in WordPress.org plugins',v='61%',c='of plugins bundling the Freemius SDK contain no copy as new as its October security release',d='1,146 of the 1,865 WordPress.org plugins that ship the library.',topic='WordPress',n='1,865 plugins',date='29 Nov 2026',k='wordpress security plugins library freemius sdk'),
  dict(u='/en/blog/who-knows-you-are-browsing-an-online-shop/',t='Who knows you are browsing an online shop?',v='6 in 10',c='shops report the visit to Google or Facebook before the customer clicks anything',d='We checked what a shop\'s home page sends out the moment you enter, before any consent.',topic='Shops and privacy',n='526 shops',date='27 Nov 2026',k='shops privacy google facebook consent cookies pixel analytics poland'),
- dict(u='/en/research/small-polish-online-shops/',t='Small Polish online shops in numbers',v='80%',c='of shops show their main content on a phone only after more than 4 seconds',d='One of thirteen measurements. The summary also covers security settings, updates, e-mail and SEO basics, with a chart and method.',topic='Online shops',n='up to 565 shops',date='November 2026',k='shops speed security updates e-mail seo poland wordpress php dmarc'),
- dict(u='/en/research/',t='WordPress plugin and theme vulnerabilities in numbers',v='44%',c='of plugin vulnerabilities can be exploited without an account and without another person taking part',d='A recount of the public vulnerability register over 12 months: 5,225 of 11,932 plugin vulnerabilities. Also: how many were added and how many have a fix.',topic='WordPress',n='13,102 records',date='23 Nov 2026',k='wordpress security plugins themes register vulnerabilities'),
+ dict(u='/en/research/small-polish-online-shops/',t='Small Polish online shops in numbers',v='80%',c='of shops show their main content on a phone only after more than 4 seconds',d='One of thirteen measurements. The summary also covers security settings, updates, e-mail and SEO basics, with a chart and method.',topic='Online shops',n='up to 565 shops',date='November 2026',hn='526 shops',hdate='27 Nov 2026',k='shops speed security updates e-mail seo poland wordpress php dmarc'),
+ dict(u='/en/research/',t='WordPress plugin and theme vulnerabilities in numbers',v='44%',c='of plugin vulnerabilities can be exploited without an account and without another person taking part',d='A recount of the public vulnerability register over 12 months: 5,225 of 11,932 plugin vulnerabilities. Also: how many were added and how many have a fix.',topic='WordPress',n='11,932 plugin vulnerabilities',date='23 Nov 2026',k='wordpress security plugins themes register vulnerabilities'),
 ]
 def card(r,L):
     e=html.escape
@@ -43,28 +43,30 @@ print('ok')
 # + wyraźny przycisk do listy. Sekcja między <section id="pomiary"|"research"> a </section>; style .rcar* w v5.css, strzałki w /karuzela.js.
 def tile(r,L):
     e=html.escape; nb=lambda x:e(x).replace(' ','&nbsp;')
+    # bez wiszących spójników i liczb oderwanych od jednostki
+    tx=lambda x:re.sub(r'(\d) (?=[a-ząćęłńóśźż])',r'\1&nbsp;',re.sub(r'(?<![^\s(])([aiouwzAIOUWZ]) ',r'\1&nbsp;',e(x))).replace('e-mail','<span class="nw">e-mail</span>')
     v=e(r['v']).replace(' %','&nbsp;%').replace(' na ','&nbsp;na&nbsp;').replace(' in ','&nbsp;in&nbsp;')
     return (f'    <li><a class="rc" href="{r["u"]}">'
       f'<span class="rc-k">{e(r["topic"])}</span>'
-      f'<b class="rc-n">{v}</b><span class="rc-c">{e(r["c"])}</span>'
-      f'<span class="rc-t">{e(r["t"])}</span>'
-      f'<span class="rc-m"><span>{L["n"]}: {nb(r["n"])}</span><span>{L["d"]}: {nb(r["date"])}</span></span>'
-      f'<span class="rc-go">{L["go"]} <i aria-hidden="true">→</i></span></a></li>')
+      f'<b class="rc-n">{v}</b><span class="rc-c">{tx(r["c"])}</span>'
+      f'<span class="rc-t">{tx(r["t"])}</span>'
+      f'<span class="rc-m"><span>{L["n"]}: {nb(r.get("hn",r["n"]))}</span><span>{L["d"]}: {nb(r.get("hdate",r["date"]))}</span></span>'
+      f'<span class="rc-go">{L["go"]}<i aria-hidden="true">→</i></span></a></li>')
 HOME=(
  ('index.html','pomiary',PL,dict(n='próba',d='pomiar',go='Czytaj badanie',h='Nasze badania',
-   sub='Sami mierzymy polskie sklepy, urzędy i oprogramowanie stron. Każde badanie ma próbę, datę pomiaru i opis metody.',
-   aria='Badania Webskan',prev='Poprzednie badania',next='Następne badania',all='Wszystkie badania',list='/badania/lista/',
+   sub='Sami mierzymy polskie sklepy, urzędy i&nbsp;oprogramowanie stron. Każde badanie ma próbę, datę pomiaru i opis&nbsp;metody.',
+   aria='Badania Webskan',prev='Poprzednie badanie',next='Następne badanie',all='Wszystkie badania',list='/badania/lista/',
    scan='Sprawdź swoją stronę',scanh='#skan')),
  ('en/index.html','research',EN,dict(n='sample',d='measured',go='Read the study',h='Our research',
-   sub='We run our own measurements of Polish online shops, public offices and website software. Every study has a sample, a measurement date and a method.',
-   aria='Webskan research',prev='Previous studies',next='Next studies',all='All research',list='/en/research/list/',
+   sub='We run our own measurements of Polish online shops, public offices and website software. Every study has a sample, a measurement date and a&nbsp;method.',
+   aria='Webskan research',prev='Previous study',next='Next study',all='All studies',list='/en/research/list/',
    scan='Check your own site',scanh='#scan')),
 )
 for path,sid,rows,L in HOME:
     p=os.path.join(SITE,path); s=open(p).read()
     sec=(f'<section id="{sid}"><div class="w">\n'
       f'  <div class="rcar-head"><div><h2>{L["h"]}</h2>\n  <p class="sub">{L["sub"]}</p></div>\n'
-      f'  <a class="rcar-all" href="{L["list"]}">{L["all"]}&nbsp;({len(rows)}) <i aria-hidden="true">→</i></a></div>\n'
+      f'  <a class="rcar-all" href="{L["list"]}">{L["all"]}&nbsp;({len(rows)})<i aria-hidden="true">→</i></a></div>\n'
       f'  <div class="rcar" data-rv>\n  <ul class="rcar-track" tabindex="0" aria-label="{L["aria"]}">\n'+'\n'.join(tile(r,L) for r in rows)+'\n  </ul>\n'
       f'  <div class="rcar-nav" hidden><div class="rcar-dots" aria-hidden="true"></div>'
       f'<div class="rcar-btns"><button type="button" class="rcar-b" data-d="-1" aria-label="{L["prev"]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'

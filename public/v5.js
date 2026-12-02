@@ -5,8 +5,10 @@ var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matche
 var t=document.querySelector('.totop');
 if(t){var tick=false,hide=false,upd=function(){tick=false;t.classList.toggle('on',window.scrollY>700&&!hide);};
   // przy formularzu zamówienia strzałka nachodziła na przycisk płatności (znalezione własnym „tajemniczym klientem” 1.12) – tam ją chowamy
-  var of=document.querySelector('form.order');
-  if(of&&'IntersectionObserver' in window){new IntersectionObserver(function(es){hide=es[0].isIntersecting;upd();},{threshold:0}).observe(of);}
+  // to samo przy strzałkach karuzeli badań i przycisku pod nią (telefon: strzałka zasłaniała ich prawy brzeg – przegląd 2.12)
+  var of=document.querySelectorAll('form.order,.rcar-nav,.rcar~.stakes-cta'),seen=[];
+  if(of.length&&'IntersectionObserver' in window){var ho=new IntersectionObserver(function(es){es.forEach(function(e){var i=seen.indexOf(e.target);if(e.isIntersecting){if(i<0)seen.push(e.target);}else if(i>-1)seen.splice(i,1);});hide=seen.length>0;upd();},{threshold:0});
+    [].forEach.call(of,function(x){ho.observe(x);});}
   addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});upd();
   t.addEventListener('click',function(e){e.preventDefault();scrollTo({top:0,behavior:calm?'auto':'smooth'});});}
 if(calm)return;
