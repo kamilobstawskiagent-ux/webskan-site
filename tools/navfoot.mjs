@@ -7,7 +7,7 @@
 //    na telefonie (≤ 640 px) FAQ ma klasę m-hide, bo pięć pozycji łamało menu na dwa wiersze; na stronach przykładu chowa się Cennik/Pricing),
 //    link językowy prowadzi do odpowiednika strony, a gdy go nie ma – do indeksu bloga w drugim języku,
 //  - strony podziękowania bez menu (bez rozpraszania po zakupie),
-//  - stopka wszędzie ta sama: Blog · [RSS na blogu] · Badania (PL) · Regulamin · Polityka prywatności · Dla programistów (EN) · kontakt
+//  - stopka wszędzie ta sama: Blog · [RSS na blogu] · Badania · Narzędzia · Regulamin · Polityka prywatności · Dla programistów (EN) · kontakt
 //    (EN: Blog · Terms · Privacy policy · For developers / na stronach developers: For business owners · contact).
 // Wygenerowane raporty próbki (raport.html / report.html) są pomijane. Strony renderowane przez Workera mają to samo w src/scan.js layout().
 import fs from 'node:fs';
@@ -29,15 +29,15 @@ const LANDING = new Set(['index.html', 'en/index.html', 'developers/index.html',
 const SKIP = /(^|\/)(raport|report)\.html$/;
 const THANKS = new Set(['dziekujemy/index.html', 'en/thanks/index.html']);
 // strony bez odpowiednika językowego w nazwie: mapa ręczna
-const PAIRS = { 'regulamin/': '/en/terms/', 'prywatnosc/': '/en/privacy/', 'przyklad/': '/en/sample/', 'en/terms/': '/regulamin/', 'en/privacy/': '/prywatnosc/', 'en/sample/': '/przyklad/', 'blog/': '/en/blog/', 'en/blog/': '/blog/', 'badania/': '/en/research/', 'en/research/': '/badania/', 'badania/lista/': '/en/research/list/', 'en/research/list/': '/badania/lista/' };
+const PAIRS = { 'regulamin/': '/en/terms/', 'prywatnosc/': '/en/privacy/', 'przyklad/': '/en/sample/', 'en/terms/': '/regulamin/', 'en/privacy/': '/prywatnosc/', 'en/sample/': '/przyklad/', 'blog/': '/en/blog/', 'en/blog/': '/blog/', 'badania/': '/en/research/', 'en/research/': '/badania/', 'badania/lista/': '/en/research/list/', 'en/research/list/': '/badania/lista/', 'narzedzia/': '/en/tools/', 'en/tools/': '/narzedzia/' };
 
 function footer(lang, rel) {
   const blog = rel.startsWith('blog/') || rel.startsWith('en/blog/');
   const dev = rel.startsWith('developers/');
   if (lang === 'pl') {
-    return `<footer>© 2026 Webskan · <a href="/blog/">Blog</a>${blog ? ' · <a href="/blog/feed.xml">RSS</a>' : ''} · <a href="/badania/lista/">Badania</a> · <a href="/regulamin/">Regulamin</a> · <a href="/prywatnosc/">Polityka prywatności</a> · <a href="/developers/" hreflang="en">Dla programistów (EN)</a> · <a href="https://www.linkedin.com/company/webskan-com/" rel="noopener">LinkedIn</a> · kontakt: ${MAIL}</footer>`;
+    return `<footer>© 2026 Webskan · <a href="/blog/">Blog</a>${blog ? ' · <a href="/blog/feed.xml">RSS</a>' : ''} · <a href="/badania/lista/">Badania</a> · <a href="/narzedzia/">Narzędzia</a> · <a href="/regulamin/">Regulamin</a> · <a href="/prywatnosc/">Polityka prywatności</a> · <a href="/developers/" hreflang="en">Dla programistów (EN)</a> · <a href="https://www.linkedin.com/company/webskan-com/" rel="noopener">LinkedIn</a> · kontakt: ${MAIL}</footer>`;
   }
-  return `<footer>© 2026 Webskan · <a href="/en/blog/">Blog</a>${blog ? ' · <a href="/en/blog/feed.xml">RSS</a>' : ''} · <a href="/en/research/list/">Research</a> · <a href="/en/terms/">Terms</a> · <a href="/en/privacy/">Privacy policy</a> · ${dev ? '<a href="/en/">For business owners</a>' : '<a href="/developers/">For developers</a>'} · <a href="https://www.linkedin.com/company/webskan-com/" rel="noopener">LinkedIn</a> · contact: ${MAIL}</footer>`;
+  return `<footer>© 2026 Webskan · <a href="/en/blog/">Blog</a>${blog ? ' · <a href="/en/blog/feed.xml">RSS</a>' : ''} · <a href="/en/research/list/">Research</a> · <a href="/en/tools/">Tools</a> · <a href="/en/terms/">Terms</a> · <a href="/en/privacy/">Privacy policy</a> · ${dev ? '<a href="/en/">For business owners</a>' : '<a href="/developers/">For developers</a>'} · <a href="https://www.linkedin.com/company/webskan-com/" rel="noopener">LinkedIn</a> · contact: ${MAIL}</footer>`;
 }
 
 function nav(lang, rel, oldNav) {

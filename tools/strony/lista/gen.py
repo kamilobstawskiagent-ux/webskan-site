@@ -46,7 +46,7 @@ def tile(r,L):
     # bez wiszących spójników i liczb oderwanych od jednostki
     tx=lambda x:re.sub(r'(\d) (?=[a-ząćęłńóśźż])',r'\1&nbsp;',re.sub(r'(?<![^\s(])([aiouwzAIOUWZ]) ',r'\1&nbsp;',e(x))).replace('e-mail','<span class="nw">e-mail</span>')
     v=e(r['v']).replace(' %','&nbsp;%').replace(' na ','&nbsp;na&nbsp;').replace(' in ','&nbsp;in&nbsp;')
-    return (f'    <li><a class="rc" href="{r["u"]}">'
+    return (f'    <li><a class="rc" href="{r["u"]}" draggable="false">'
       f'<span class="rc-k">{e(r["topic"])}</span>'
       f'<b class="rc-n">{v}</b><span class="rc-c">{tx(r["c"])}</span>'
       f'<span class="rc-t">{tx(r["t"])}</span>'
@@ -56,11 +56,11 @@ HOME=(
  ('index.html','pomiary',PL,dict(n='próba',d='pomiar',go='Czytaj badanie',h='Nasze badania',
    sub='Sami mierzymy polskie sklepy, urzędy i&nbsp;oprogramowanie stron. Każde badanie ma próbę, datę pomiaru i opis&nbsp;metody.',
    aria='Badania Webskan',prev='Poprzednie badanie',next='Następne badanie',all='Wszystkie badania',list='/badania/lista/',
-   scan='Sprawdź swoją stronę',scanh='#skan')),
+   scan='Sprawdź swoją stronę',scanh='#skan',tools='Przydatne narzędzia',toolsh='/narzedzia/')),
  ('en/index.html','research',EN,dict(n='sample',d='measured',go='Read the study',h='Our research',
    sub='We run our own measurements of Polish online shops, public offices and website software. Every study has a sample, a measurement date and a&nbsp;method.',
    aria='Webskan research',prev='Previous study',next='Next study',all='All studies',list='/en/research/list/',
-   scan='Check your own site',scanh='#scan')),
+   scan='Check your own site',scanh='#scan',tools='Useful tools',toolsh='/en/tools/')),
 )
 for path,sid,rows,L in HOME:
     p=os.path.join(SITE,path); s=open(p).read()
@@ -71,7 +71,7 @@ for path,sid,rows,L in HOME:
       f'  <div class="rcar-nav" hidden><div class="rcar-dots" aria-hidden="true"></div>'
       f'<div class="rcar-btns"><button type="button" class="rcar-b" data-d="-1" aria-label="{L["prev"]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
       f'<button type="button" class="rcar-b" data-d="1" aria-label="{L["next"]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>\n  </div>\n'
-      f'  <p class="stakes-cta"><a class="btn deep" href="{L["list"]}">{L["all"]}</a><a href="{L["scanh"]}">{L["scan"]}</a></p>\n'
+      f'  <p class="stakes-cta"><a class="btn" href="{L["scanh"]}">{L["scan"]}</a><a class="rcar-more" href="{L["toolsh"]}">{L["tools"]}<i aria-hidden="true">→</i></a></p>\n'
       f'</div></section>')
     s,n=re.subn(r'<section id="'+sid+r'">.*?</section>',lambda m:sec,s,count=1,flags=re.S); assert n==1,path
     if '/karuzela.js' not in s:

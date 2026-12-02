@@ -456,3 +456,27 @@ nav.crumb a:hover,nav.crumb a:active,nav.crumb a:focus{color:var(--brand)}
 form.scanform input:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
 
 #rs-q:focus-visible{outline:3px solid var(--ochre)!important;outline-offset:2px;border-color:var(--brand2)!important}
+/* Strona narzędzi (/narzedzia/, /en/tools/) – generator tools/strony/narzedzia/gen.py */
+.tools .tjump{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:10px;margin:28px 0 0}
+.tools .nw,.tools .tool code{white-space:nowrap}
+.tools .tjump a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--brand);font:600 15px/1.2 var(--disp);text-decoration:none;transition:border-color .15s,background .15s}
+.tools .tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0 0}
+.tools .tool{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-top:6px solid var(--brand2);border-radius:16px;padding:26px 28px 28px;scroll-margin-top:16px;min-width:0}
+.tools .tool:nth-child(-n+2){grid-column:1/-1}
+.tools .tool h2{margin:0 0 10px;font-size:clamp(23px,2.8vw,29px);line-height:1.15;max-width:760px}
+.tools .tool p{margin:0 0 6px;max-width:720px}
+.tools .tk{font:500 12.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 10px!important}
+.tools .tool form.scanform{margin:16px 0 10px;max-width:620px}
+.tools .tfacts{display:flex;flex-wrap:wrap;gap:6px 18px;font:500 13.5px/1.4 var(--mono);color:var(--mute)}
+.tools .tfacts span::before{content:"✓";margin-right:6px;color:var(--brand2);font-weight:700}
+.tools .tgo{margin-top:auto!important;padding-top:16px}
+.tools .tsrc{font-size:15px;color:var(--mute);margin-top:8px!important}
+.tools .tool-main{background:var(--brand) radial-gradient(120% 80% at 100% 0,rgba(233,185,73,.16),transparent 55%);border-color:var(--brand);border-top-color:var(--ochre);color:#CFE0DE}
+.tools .tool-main h2{color:#fff}.tools .tool-main .tk{color:var(--ochre2)}.tools .tool-main .tfacts{color:#B5CBC9}.tools .tool-main .tfacts span::before{color:var(--ochre)}
+.tools .tool-main input{border-color:transparent}.tools .tool-main input:focus-visible{border-color:var(--ochre);box-shadow:none}
+.tools .mc-res{background:var(--bg);margin-top:4px}.tools .mc-res p{max-width:none}
+.tools .mc-out{max-width:760px}
+.tools .tmore{margin:28px 0 0;color:var(--mute)}
+@media (hover:hover){.tools .tjump a:hover{border-color:var(--brand2);background:#E4ECEA}}
+@media (max-width:760px){.tools .tgrid{grid-template-columns:minmax(0,1fr)}.tools .tool{padding:22px 20px 24px}.tools .tjump{gap:8px}.tools .tjump a{padding:0 13px;font-size:14.5px}}
+@media (prefers-reduced-motion:reduce){.tools .tjump a{transition:none}}

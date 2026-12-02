@@ -1,4 +1,5 @@
-// Karuzela badań na stronie głównej. Bez skryptu lista przewija się palcem lub paskiem; skrypt dodaje strzałki i kropki.
+// Karuzela badań na stronie głównej. Bez skryptu lista przewija się palcem lub paskiem; skrypt dodaje strzałki, kropki
+// i przeciąganie myszką (2.12, Kamil: na komputerze karuzelę przesuwa się też chwytem; kafelków nie da się zaznaczyć ani wyciągnąć).
 // Osobny plik, bo CSP strony nie wykonuje skryptów wpisanych w HTML.
 (function () {
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -34,6 +35,48 @@
     [].forEach.call(btns, function (b) { b.addEventListener('click', function () {
       // szybkie kliknięcia liczymy od celu poprzedniego, nie od położenia w trakcie przewijania
       want = Math.min(stops - 1, Math.max(0, (want === null ? pos() : want) + (+b.dataset.d))); go(want); }); });
+    // Przeciąganie myszką. Dotyk i pióro przewijają natywnie, więc obsługujemy tylko mysz.
+    // W trakcie chwytu przyciąganie do kafelków jest wyłączone (klasa .drag), po puszczeniu jedziemy do najbliższego kafelka
+    // z uwzględnieniem rozpędu. Kliknięcie kończące przeciągnięcie nie otwiera badania.
+    var d = null, moved = false, unsnap = 0;
+    function settle() { clearTimeout(unsnap); tr.classList.remove('drag'); }
+    tr.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    tr.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0 || max() < 8) return;
+      d = { id: e.pointerId, x: e.clientX, left: tr.scrollLeft, on: false, px: e.clientX, pt: e.timeStamp, v: 0 };
+      moved = false;
+    });
+    tr.addEventListener('pointermove', function (e) {
+      if (!d || e.pointerId !== d.id) return;
+      var dx = e.clientX - d.x;
+      if (!d.on) {
+        if (Math.abs(dx) < 6) return;
+        d.on = true; moved = true; want = null; clearTimeout(unsnap);
+        tr.classList.add('drag');
+        try { tr.setPointerCapture(d.id); } catch (err) {}
+        var sel = window.getSelection && getSelection(); if (sel && sel.removeAllRanges) sel.removeAllRanges();
+      }
+      var dt = e.timeStamp - d.pt;
+      if (dt > 0) { d.v = 0.7 * ((d.px - e.clientX) / dt) + 0.3 * d.v; d.px = e.clientX; d.pt = e.timeStamp; }
+      tr.scrollLeft = d.left - dx;
+      e.preventDefault();
+    });
+    function end(e) {
+      if (!d || e.pointerId !== d.id) return;
+      var was = d; d = null;
+      if (!was.on) return;
+      try { tr.releasePointerCapture(was.id); } catch (err) {}
+      var v = e.timeStamp - was.pt > 80 ? 0 : was.v; // postój przed puszczeniem = bez rozpędu
+      var aim = tr.scrollLeft + Math.max(-1.2, Math.min(1.2, v)) * 260;
+      want = Math.min(stops - 1, Math.max(0, Math.round(aim / step())));
+      go(want);
+      // przyciąganie wraca dopiero po dojechaniu, inaczej przeglądarka przeskakuje do kafelka bez animacji
+      unsnap = setTimeout(settle, calm ? 30 : 700);
+      if ('onscrollend' in window) tr.addEventListener('scrollend', settle, { once: true });
+    }
+    tr.addEventListener('pointerup', end);
+    tr.addEventListener('pointercancel', end);
+    tr.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
     tr.addEventListener('scroll', function () { clearTimeout(idle); idle = setTimeout(function () { want = null; }, 160); if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
     addEventListener('resize', build);
     build();
