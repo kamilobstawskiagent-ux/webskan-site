@@ -388,3 +388,31 @@ dialog.lightbox button{position:fixed;top:12px;right:12px;z-index:2;width:48px;h
 @media (max-width:640px){.post figure.viz.pic figcaption{padding:18px 20px 20px}}
 .postjump{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0;justify-content:flex-start}.postjump a{font:600 14px var(--mono);text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--paper);transition:border-color .15s,color .15s}.postjump a:hover{border-color:var(--brand2);color:var(--brand2)}
 .post h2.posthead{margin:44px 0 0;scroll-margin-top:84px;display:flex;align-items:baseline;gap:10px}.posthead .muted{font:500 14px var(--mono)}.posthead+.postlist{margin-top:14px}
+/* wpis o poczcie urzędów (2.12): słupki firm, ramki z liczbami, mapa, pobieranie */
+.post figure.pfig{margin:8px 0 28px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px 26px}
+.post figure.pfig figcaption{font:600 13px/1.4 var(--mono);color:var(--mute);margin:0 0 14px}
+.post .pbars{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.post .pbars li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 14px;align-items:baseline;margin:0;font-size:16px}
+.post .pbars .l{grid-column:1/-1;color:var(--ink)}
+.post .pbars .t{grid-column:1;height:12px;background:#E6EDEC;border-radius:4px;overflow:hidden;align-self:center}
+.post .pbars .t i{display:block;height:100%;background:#8DBDBA;border-radius:4px}
+.post .pbars li.hi .t i{background:#0E4A50}
+.post .pbars b{font:700 15px var(--mono);color:var(--ink);white-space:nowrap}
+.post .pbars small{font:500 14px var(--mono);color:var(--mute);min-width:42px;text-align:right}
+.post .ufacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:8px 0 28px}
+.post .ufact{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--ochre);border-radius:14px;padding:20px 22px}
+.post .ufact b{display:block;font:800 40px/1 var(--disp);letter-spacing:-.02em;color:var(--brand2);margin-bottom:10px}
+.post .ufact p{margin:0;font-size:16px;line-height:1.5;max-width:none}
+.post figure.umapfig{margin:8px 0 24px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px 22px 20px}
+.post svg.umap{display:block;width:100%;max-width:640px;height:auto;margin:0 auto}
+.post svg.umap .v{font:800 19px var(--disp)}
+.post svg.umap .n{font:500 10.5px var(--text)}
+.post svg.umap path{transition:opacity .15s}.post svg.umap path:hover{opacity:.85}
+.post .umap-leg{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin:14px 0 0;padding:0;font:500 13.5px var(--mono);color:var(--soft)}
+.post .umap-leg li{margin:0}.post .umap-leg i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:7px;vertical-align:-2px}
+.post figure.umapfig figcaption{text-align:center;font-size:14.5px;color:var(--mute);margin-top:12px}
+.post a.dl{display:inline-block;font:600 15px var(--mono);text-decoration:none;color:#fff;background:var(--brand2);border-radius:999px;padding:10px 18px;margin:0 10px 8px 0}
+.post .srcs{font-size:16px}.post .srcs li{margin:6px 0}
+.post details.method .tw{margin-top:14px}
+@media (max-width:760px){.post .ufacts{grid-template-columns:1fr}.post .ufact{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}.post .ufact b{margin:0;min-width:64px}}
+@media (max-width:640px){.post figure.pfig,.post figure.umapfig{padding:18px 14px}.post svg.umap .n{display:none}.post svg.umap .v{font-size:25px}}

@@ -15,7 +15,7 @@
   var D = {
     reject: 'Domena każe skrzynkom odbiorców odrzucać wiadomości, które tylko udają, że z niej pochodzą.',
     quarantine: 'Domena każe skrzynkom odbiorców kierować do spamu wiadomości, które tylko udają, że z niej pochodzą.',
-    none: 'Wpis DMARC istnieje, ale z ustawieniem „nic nie rób” (p=none). Właściciel domeny dostaje raporty, a fałszywa wiadomość nie jest z tego powodu zatrzymywana.',
+    none: 'Wpis DMARC istnieje, ale z ustawieniem „nic nie rób” (p=none). Raporty dostaje ten, kogo wskazano we wpisie (jeśli ktoś jest wskazany), a fałszywa wiadomość nie jest z tego powodu zatrzymywana.',
     brak: 'Domena nie ma wpisu DMARC. O losie fałszywej wiadomości decyduje wtedy sama skrzynka odbiorcy.',
     wiele: 'Domena ma więcej niż jeden wpis DMARC, a wtedy skrzynki odbiorców pomijają wszystkie.',
     bledny: 'Wpis DMARC jest, ale nie da się z niego odczytać ustawienia.'
