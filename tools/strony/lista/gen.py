@@ -38,3 +38,41 @@ for path,rows,L in (('badania/lista/index.html',PL,('próba','pomiar')),('en/res
     assert n1==1 and n2==1,(n1,n2)
     open(p,'w').write(s)
 print('ok')
+
+# 2.12 14:07 (Kamil): strona główna pokazuje badania jako karuzelę – po jednym kafelku z każdego badania (te same słowniki co listy)
+# + wyraźny przycisk do listy. Sekcja między <section id="pomiary"|"research"> a </section>; style .rcar* w v5.css, strzałki w /karuzela.js.
+def tile(r,L):
+    e=html.escape; nb=lambda x:e(x).replace(' ','&nbsp;')
+    v=e(r['v']).replace(' %','&nbsp;%').replace(' na ','&nbsp;na&nbsp;').replace(' in ','&nbsp;in&nbsp;')
+    return (f'    <li><a class="rc" href="{r["u"]}">'
+      f'<span class="rc-k">{e(r["topic"])}</span>'
+      f'<b class="rc-n">{v}</b><span class="rc-c">{e(r["c"])}</span>'
+      f'<span class="rc-t">{e(r["t"])}</span>'
+      f'<span class="rc-m"><span>{L["n"]}: {nb(r["n"])}</span><span>{L["d"]}: {nb(r["date"])}</span></span>'
+      f'<span class="rc-go">{L["go"]} <i aria-hidden="true">→</i></span></a></li>')
+HOME=(
+ ('index.html','pomiary',PL,dict(n='próba',d='pomiar',go='Czytaj badanie',h='Nasze badania',
+   sub='Sami mierzymy polskie sklepy, urzędy i oprogramowanie stron. Każde badanie ma próbę, datę pomiaru i opis metody.',
+   aria='Badania Webskan',prev='Poprzednie badania',next='Następne badania',all='Wszystkie badania',list='/badania/lista/',
+   scan='Sprawdź swoją stronę',scanh='#skan')),
+ ('en/index.html','research',EN,dict(n='sample',d='measured',go='Read the study',h='Our research',
+   sub='We run our own measurements of Polish online shops, public offices and website software. Every study has a sample, a measurement date and a method.',
+   aria='Webskan research',prev='Previous studies',next='Next studies',all='All research',list='/en/research/list/',
+   scan='Check your own site',scanh='#scan')),
+)
+for path,sid,rows,L in HOME:
+    p=os.path.join(SITE,path); s=open(p).read()
+    sec=(f'<section id="{sid}"><div class="w">\n'
+      f'  <div class="rcar-head"><div><h2>{L["h"]}</h2>\n  <p class="sub">{L["sub"]}</p></div>\n'
+      f'  <a class="rcar-all" href="{L["list"]}">{L["all"]}&nbsp;({len(rows)}) <i aria-hidden="true">→</i></a></div>\n'
+      f'  <div class="rcar" data-rv>\n  <ul class="rcar-track" tabindex="0" aria-label="{L["aria"]}">\n'+'\n'.join(tile(r,L) for r in rows)+'\n  </ul>\n'
+      f'  <div class="rcar-nav" hidden><div class="rcar-dots" aria-hidden="true"></div>'
+      f'<div class="rcar-btns"><button type="button" class="rcar-b" data-d="-1" aria-label="{L["prev"]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
+      f'<button type="button" class="rcar-b" data-d="1" aria-label="{L["next"]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>\n  </div>\n'
+      f'  <p class="stakes-cta"><a class="btn deep" href="{L["list"]}">{L["all"]}</a><a href="{L["scanh"]}">{L["scan"]}</a></p>\n'
+      f'</div></section>')
+    s,n=re.subn(r'<section id="'+sid+r'">.*?</section>',lambda m:sec,s,count=1,flags=re.S); assert n==1,path
+    if '/karuzela.js' not in s:
+        s,n=re.subn(r'(<script src="/v5\.js" defer></script>)',r'\1\n<script src="/karuzela.js" defer></script>',s,count=1); assert n==1,path
+    open(p,'w').write(s)
+print('home ok')
