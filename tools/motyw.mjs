@@ -37,6 +37,21 @@ body.tel .logo,body.tel .txt{display:none}
 body.tel .phone{left:50%;right:auto;top:70px;margin-left:-215px;transform:scale(1.62) rotate(2deg);transform-origin:50% 0}
 body.tel .chip{left:2px!important}
 body.tel .foot{left:0;right:0;text-align:center;font-size:26px;bottom:30px}
+.cookie{position:absolute;left:14px;right:14px;top:398px;background:#17323A;color:#fff;border-radius:18px;padding:15px 16px 16px;box-shadow:0 -8px 24px rgba(0,0,0,.22)}
+.cookie div{font:500 15.5px/1.3 Plex}.cookie p{display:flex;gap:10px;margin:12px 0 0}
+.cookie span{flex:1;text-align:center;font:600 16px Plex;border-radius:10px;padding:9px 0;border:2px solid #fff}.cookie span+span{background:#E9B949;border-color:#E9B949;color:#17323A}
+.head{display:none}
+/* sklepy (2.12, uwagi Kamila): okienko zgód w telefonie, liczba u góry, jaśniejsza i większa stopka */
+.k-sklepy .foot{bottom:32px;font-size:25px;color:#EAF2F1}.foot b{font:700 1.08em Bricolage;color:#fff;letter-spacing:-.5px}.foot b span{color:#E9B949}
+.k-sklepy .mail2,.k-sklepy .btn{display:none}
+.k-sklepy .c1{top:118px}.k-sklepy .c2{top:186px;left:-18px}.k-sklepy .stamp{top:292px}
+body.tel.k-sklepy .head{display:block;position:absolute;left:0;right:0;top:34px;text-align:center}
+body.tel.k-sklepy .head h1{font-size:74px}body.tel.k-sklepy .head p{margin-top:10px;font-size:31px}
+body.tel.k-sklepy .phone{top:196px;height:462px;transform:scale(1.5) rotate(0deg)}
+body.tel.k-sklepy .prod{height:104px}
+body.tel.k-sklepy .cookie{top:auto;bottom:14px}
+body.tel.k-sklepy .c1{top:96px}body.tel.k-sklepy .c2{top:154px}body.tel.k-sklepy .stamp{top:236px;right:-22px}
+body.tel.k-sklepy .foot{font-size:31px;bottom:34px}
 `;
 const logo = `<div class="logo"><i></i><div>web<span>skan</span></div></div>`;
 const mug = `<svg viewBox="0 0 120 100" width="120" height="100"><rect x="22" y="18" width="56" height="66" rx="8" fill="#0E3B43"/><path d="M78 34h10a14 14 0 0 1 0 28H78" fill="none" stroke="#0E3B43" stroke-width="9"/><rect x="34" y="38" width="32" height="6" rx="3" fill="#E9B949"/></svg>`;
@@ -50,14 +65,16 @@ export const pages = {
 <div class="mail2"><div class="nm">Biblioteka</div><div class="ad">Przypomnienie o zwrocie książek</div></div>
 <div class="stamp">PODRÓBKA</div></div>` },
   // wpis /blog/kto-wie-ze-ogladasz-sklep-internetowy/
-  sklepy: { foot: 'webskan.com · 526 sklepów, 27.11.2026', html: `
+  sklepy: { foot: '<b>web<span>skan</span>.com</b> · 526 sklepów, 27.11.2026', html: `
+<div class="head"><h1>6 na 10 sklepów</h1><p>zgłasza Twoją wizytę, zanim cokolwiek klikniesz</p></div>
 <div class="txt"><h1>Wchodzisz tylko popatrzeć</h1><p>W 6 sklepach na 10 informacja o wizycie idzie do Google albo Facebooka, zanim cokolwiek klikniesz.</p></div>
 <div class="phone"><div class="bar">Sklep internetowy</div>
 <div class="mail"><div class="prod">${mug}</div><div class="nm">Kubek ceramiczny</div><div class="price">49,00 zł</div><div class="btn calm">Do koszyka</div></div>
 <div class="mail2"><div class="nm">Podobne produkty</div><div class="ad">Filiżanka, dzbanek, podstawka</div></div>
-<div class="chip" style="top:118px"><i></i>Google już wie</div>
-<div class="chip" style="top:186px;left:-18px"><i></i>Facebook już wie</div>
-<div class="stamp" style="top:400px">0 KLIKNIĘĆ</div></div>` },
+<div class="cookie"><div>Ta strona używa plików cookie. Zgadzasz się?</div><p><span>Odrzucam</span><span>Akceptuję</span></p></div>
+<div class="chip c1"><i></i>Google już wie</div>
+<div class="chip c2"><i></i>Facebook już wie</div>
+<div class="stamp">0 KLIKNIĘĆ</div></div>` },
 };
 if (process.argv[1] && process.argv[1].endsWith('motyw.mjs')) {
   const which = process.argv[2] || 'all', out = process.argv[3] || '.';
@@ -66,7 +83,7 @@ if (process.argv[1] && process.argv[1].endsWith('motyw.mjs')) {
     if (which !== 'all' && which !== k) continue;
     for (const [suf, w, h, cls] of [['og', 1200, 630, ''], ['tel', 800, 1000, 'tel']]) {
       const pg = await b.newPage({ viewport: { width: w, height: h } });
-      await pg.setContent(`<!doctype html><html><head><meta charset="utf-8"><style>${base}body{width:${w}px;height:${h}px}</style></head><body class="${cls}">${logo}${v.html}<div class="foot">${v.foot}</div></body></html>`);
+      await pg.setContent(`<!doctype html><html><head><meta charset="utf-8"><style>${base}body{width:${w}px;height:${h}px}</style></head><body class="${cls} k-${k}">${logo}${v.html}<div class="foot">${v.foot}</div></body></html>`);
       await pg.waitForTimeout(250);
       await pg.screenshot({ path: path.join(out, `${k}-${suf}.png`) });
       await pg.close();
