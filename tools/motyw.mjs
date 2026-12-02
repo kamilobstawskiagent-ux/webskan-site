@@ -75,6 +75,17 @@ export const pages = {
 <div class="chip c1"><i></i>Google już wie</div>
 <div class="chip c2"><i></i>Facebook już wie</div>
 <div class="stamp">0 KLIKNIĘĆ</div></div>` },
+  // wpis /en/blog/who-knows-you-are-browsing-an-online-shop/ (tłumaczenie 1:1 obrazka „sklepy”)
+  sklepy_en: { cls: 'sklepy', foot: '<b>web<span>skan</span>.com</b> · 526 Polish shops, 27 Nov 2026', html: `
+<div class="head"><h1>6 in 10 shops</h1><p>report the visit before the visitor clicks anything</p></div>
+<div class="txt"><h1>You are just looking</h1><p>In 6 shops out of 10, word of your visit goes to Google or Facebook before you click anything.</p></div>
+<div class="phone"><div class="bar">Online shop</div>
+<div class="mail"><div class="prod">${mug}</div><div class="nm">Ceramic mug</div><div class="price">49.00 zł</div><div class="btn calm">Add to cart</div></div>
+<div class="mail2"><div class="nm">Similar products</div><div class="ad">Cup, jug, coaster</div></div>
+<div class="cookie"><div>This site uses cookies. Do you agree?</div><p><span>Reject</span><span>Accept</span></p></div>
+<div class="chip c1"><i></i>Google already knows</div>
+<div class="chip c2"><i></i>Facebook already knows</div>
+<div class="stamp">0 CLICKS</div></div>` },
 };
 if (process.argv[1] && process.argv[1].endsWith('motyw.mjs')) {
   const which = process.argv[2] || 'all', out = process.argv[3] || '.';
@@ -83,7 +94,7 @@ if (process.argv[1] && process.argv[1].endsWith('motyw.mjs')) {
     if (which !== 'all' && which !== k) continue;
     for (const [suf, w, h, cls] of [['og', 1200, 630, ''], ['tel', 800, 1000, 'tel']]) {
       const pg = await b.newPage({ viewport: { width: w, height: h } });
-      await pg.setContent(`<!doctype html><html><head><meta charset="utf-8"><style>${base}body{width:${w}px;height:${h}px}</style></head><body class="${cls} k-${k}">${logo}${v.html}<div class="foot">${v.foot}</div></body></html>`);
+      await pg.setContent(`<!doctype html><html><head><meta charset="utf-8"><style>${base}body{width:${w}px;height:${h}px}</style></head><body class="${cls} k-${v.cls || k}">${logo}${v.html}<div class="foot">${v.foot}</div></body></html>`);
       await pg.waitForTimeout(250);
       await pg.screenshot({ path: path.join(out, `${k}-${suf}.png`) });
       await pg.close();
