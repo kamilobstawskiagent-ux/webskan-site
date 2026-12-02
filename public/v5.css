@@ -67,7 +67,7 @@ section{padding-block:76px}
 .rows small{display:block;color:var(--mute);font-size:13.5px}
 .result .cap{font-size:12.5px;color:var(--mute);margin-top:10px;text-align:right}
 /* --- „sześć pytań”: karta = dowód (makieta) + pytanie właściciela */
-.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:36px}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:32px}
 .tile{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 14px 24px;grid-column:span 2;display:flex;flex-direction:column;}
 .tile .k{font:500 12.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--brand2);margin:18px 10px 0;display:flex;align-items:center;gap:8px}
 .tile .k b{font-weight:500;background:var(--ochre);color:var(--brand);border-radius:4px;padding:2px 6px;letter-spacing:0}
@@ -141,7 +141,7 @@ section{padding-block:76px}
 .mail .fix{margin-top:12px;background:var(--bg);border-radius:8px;padding:10px 12px;font-size:14.5px;color:var(--ink)}
 .up{margin-top:18px}.up svg{width:100%;height:34px}.up small{display:flex;justify-content:space-between;font:500 12.5px var(--mono);color:var(--mute);margin-top:6px}
 /* --- porównanie */
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px;align-items:stretch}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px;align-items:stretch}
 .plan{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px 24px;display:flex;flex-direction:column}
 .plan.hot{border:2px solid var(--brand);position:relative}
 .plan.hot::before{content:attr(data-tag);position:absolute;top:-13px;left:22px;background:var(--ochre);color:var(--brand);font:700 13px var(--disp);padding:4px 10px;border-radius:6px}
@@ -154,12 +154,12 @@ section{padding-block:76px}
 .plan .btn{margin-top:auto;height:52px;font-size:17px}
 .fine{font-size:14.5px;color:var(--mute);margin-top:18px}
 /* --- uczciwie */
-.honest{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+.honest{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
 .honest div{border-radius:14px;padding:24px;background:var(--paper);border:1px solid var(--line)}
 .honest h3{display:flex;gap:10px;align-items:center;font-size:19px;margin-bottom:10px}.honest ul{margin:0;padding-left:20px;color:var(--mute);font-size:16px;display:grid;gap:6px}
 /* --- zamówienie: jedna karta = formularz + ciemny panel „Twoje zamówienie” (treść panelu zależy od wybranego produktu) */
 .lead{font-size:18px;color:var(--mute);margin-top:10px;max-width:620px}
-.orderbox{display:grid;grid-template-columns:1.08fr .92fr;margin-top:30px;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(14,59,67,.55)}
+.orderbox{display:grid;grid-template-columns:1.08fr .92fr;margin-top:32px;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(14,59,67,.55)}
 form.order{padding:34px;display:grid;gap:18px;align-content:start}
 form.order fieldset{border:0;padding:0;margin:0;display:grid;gap:10px;min-width:0}form.order legend{font-weight:600;margin-bottom:8px;padding:0;font-size:15.5px}
 .pick{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;font-size:16.5px;transition:border-color .15s,background .15s}
@@ -192,7 +192,7 @@ form.order .btn{width:100%}
 .steps li:not(:last-child)::after{content:"";position:absolute;left:12.5px;top:28px;bottom:2px;width:1.5px;background:rgba(233,185,73,.4)}
 .steps b{display:block;color:#fff;font-weight:600}.steps small{display:block;color:#B5CBC9;font-size:14.5px}
 /* --- FAQ, stopka */
-.faq{max-width:780px;margin-top:26px}
+.faq{max-width:780px;margin-top:32px}
 details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
 summary{cursor:pointer;list-style:none;padding:18px 48px 18px 0;font:700 19px var(--disp);position:relative}
 summary::-webkit-details-marker{display:none}summary:hover{color:var(--brand2)}
@@ -313,3 +313,7 @@ footer a{color:#EAF2F1;text-underline-offset:3px}footer .w{display:flex;flex-wra
 .buyrow .cta{margin-top:0}
 @media (max-width:900px){#audyt .pages,#audit .pages{order:2}}
 @media (max-width:600px){.prices{margin-top:18px;padding-top:16px}.prices strong{font-size:17px}.buyrow{padding:18px}.buyrow .cta{width:100%}}
+
+/* 2.12 (przegląd odstępów): cena nie spada sama do drugiej linii; karta alertu dosunięta do prawej krawędzi kolumny; jeden odstęp nagłówek→treść (32 px) */
+.prices strong{text-wrap:balance}
+@media (min-width:901px){#monitor .mail{margin-left:auto}}

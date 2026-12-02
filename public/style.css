@@ -169,7 +169,7 @@ ul.issues li b{display:block;margin-top:8px;font:700 18px/1.3 var(--disp)}ul.iss
 .progress{height:8px;background:rgba(255,255,255,.16);border-radius:4px;overflow:hidden;max-width:560px;margin-top:22px}
 .progress div{height:100%;width:40%;background:var(--ochre);border-radius:4px;animation:slide 1.4s ease-in-out infinite}@keyframes slide{0%{margin-left:-40%}100%{margin-left:100%}}
 /* --- strona stanu (Monitor) */
-.status-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:24px 0 8px}
+.status-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:40px 0 8px}
 .status-card .state{margin:0;font:700 28px/1.2 var(--disp);display:flex;align-items:center;gap:12px}
 .status-card .state::before{content:"";width:14px;height:14px;border-radius:50%;background:currentColor;box-shadow:0 0 0 5px color-mix(in srgb,currentColor 18%,transparent)}
 .state.up{color:var(--ok)}.state.down{color:var(--bad)}.state.unknown,.state.paused{color:var(--mute)}

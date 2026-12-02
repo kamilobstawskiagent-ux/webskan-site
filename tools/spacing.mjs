@@ -83,6 +83,7 @@ export function measureInPage(segs) {
   const boxes = [...document.querySelectorAll('body *')].filter((e) => vis(e) && !hiddenUp(e) && boxy(e) && e.getBoundingClientRect().width < vw * 0.97);
   for (const e of boxes) {
     const r = e.getBoundingClientRect(); const s = getComputedStyle(e);
+    if (/^(PRE|CODE)$/.test(e.tagName)) continue; // kod zawija się do krawędzi
     if (r.width < 20 || r.height < 16 || /^(INPUT|SELECT|TEXTAREA)$/.test(e.tagName) && /checkbox|radio/.test(e.type || '')) continue;
     if (s.overflow !== 'visible' && e.scrollWidth > e.clientWidth + 2) continue; // przewijane pudełko (tabela, kod)
     { const g = bandAt(r.top + sy + r.height / 2); const bg = ownBg(e); if (g && bg && near(rgbOf(bg), g.rgb) && s.boxShadow === 'none' && !(parseFloat(s.borderLeftWidth) > 0)) continue; } // pudełko w kolorze pasa (tło wyciągnięte na całą szerokość) – krawędzi nie widać
