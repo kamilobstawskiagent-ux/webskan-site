@@ -25,7 +25,7 @@
 <div class="dark">
 <header class="w top">
   <a class="logo" href="/"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="1.5" y="1.5" width="25" height="25" rx="6" fill="none" stroke="#E9B949" stroke-width="3"/><path d="M7 14h14" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><span>web<b>skan</b></span></a>
-  <nav aria-label="Główne"><a class="h" href="#co">Co sprawdzamy</a><a class="h" href="/przyklad/">Przykładowy raport</a><a href="#cena">Cennik</a><a href="/en/">EN</a></nav>
+  <nav aria-label="Główne"><a class="h" href="#audyt">Audyt</a><a class="h" href="/przyklad/">Przykładowy raport</a><a href="#cena">Cennik</a><a href="/en/">EN</a></nav>
 </header>
 <section class="w hero" id="skan">
   <div>
@@ -33,7 +33,7 @@
     <p class="lead">Wpisz adres. Za 30 sekund zobaczysz wynik.</p>
     <form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="pl"><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="url" id="u1" inputmode="url" placeholder="twojafirma.pl" aria-label="Adres strony" required maxlength="500"><button class="btn" type="submit">Sprawdź stronę</button></form>
     <p class="facts"><span>za darmo</span><span>bez rejestracji</span><span>bez dostępu do strony</span></p>
-    <p class="prices">Audyt z planem napraw: <b>249&nbsp;zł</b> · Codzienny monitoring: <b>49&nbsp;zł/mies.</b> · <a href="#cena">porównaj</a></p>
+    <p class="prices"><span>Chcesz wiedzieć więcej, niż pokaże skan? <strong>Audyt całej witryny z&nbsp;planem napraw: <b>249&nbsp;zł</b></strong></span> <a class="go" href="#audyt">Zobacz, co dostajesz&nbsp;<i aria-hidden="true">→</i></a><small>Codzienny monitoring: <b>49&nbsp;zł/mies.</b> · <a href="#cena">porównaj</a></small></p>
   </div>
   <div class="result" aria-label="Przykładowy wynik skanu">
     <div class="bar"><strong>twojafirma.pl</strong><span class="tm" style="--v:31" aria-label="skan: 31 s">skan: </span></div>
@@ -63,6 +63,27 @@
   <div class="rcar-nav" hidden><div class="rcar-dots" aria-hidden="true"></div><div class="rcar-btns"><button type="button" class="rcar-b" data-d="-1" aria-label="Poprzednie badanie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="rcar-b" data-d="1" aria-label="Następne badanie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
   </div>
   <p class="stakes-cta"><a class="btn" href="#skan">Sprawdź swoją stronę</a><a class="rcar-more" href="/narzedzia/">Przydatne narzędzia<i aria-hidden="true">→</i></a></p>
+</div></section>
+
+<section class="band" id="audyt"><div class="w get">
+  <div class="pages" data-rv>
+    <figure><a href="/przyklad/"><img src="/img/rep-pl-1.webp" alt="Strona raportu: podsumowanie" width="720" height="931" loading="lazy"></a><figcaption>1 · diagnoza</figcaption></figure>
+    <figure><a href="/przyklad/"><img src="/img/rep-pl-2.webp" alt="Strona raportu: plan działań z gotową poprawką" width="720" height="931" loading="lazy"></a><figcaption>2 · plan napraw</figcaption></figure>
+    <figure><a href="/przyklad/"><img src="/img/rep-pl-3.webp" alt="Strona raportu: ścieżki klienta" width="720" height="931" loading="lazy"></a><figcaption>3 · dowody</figcaption></figure>
+  </div>
+  <div class="txt">
+    <p class="kick">Nasz główny produkt</p>
+    <h2>Audyt pogłębiony: raport z&nbsp;planem napraw dla Twojej strony</h2>
+    <p class="sub">Podajesz adres. Sprawdzamy całą witrynę (do 30 podstron) i&nbsp;w&nbsp;ciągu 24 godzin przysyłamy raport PDF z&nbsp;planem napraw.</p>
+    <ul class="ticks">
+      <li>Co naprawić najpierw i co na tym zyskasz</li>
+      <li>Gotowa instrukcja i kod dla wykonawcy strony</li>
+      <li>Po poprawkach sprawdzamy jeszcze raz</li>
+      <li>30 dni monitoringu w cenie</li>
+    </ul>
+    <p class="price"><b>249 zł</b>jednorazowo · raport PDF do 24 h</p>
+    <div class="cta"><a class="btn deep" href="#zamow" data-plan="audit">Zamów audyt</a><a class="btn line" href="/przyklad/">Zobacz cały przykład</a></div>
+  </div>
 </div></section>
 
 <section id="co"><div class="w">
@@ -124,26 +145,7 @@
   </div>
 </div></section>
 
-<section class="band" id="audyt"><div class="w get">
-  <div class="pages" data-rv>
-    <figure><a href="/przyklad/"><img src="/img/rep-pl-1.webp" alt="Strona raportu: podsumowanie" width="720" height="931" loading="lazy"></a><figcaption>1 · diagnoza</figcaption></figure>
-    <figure><a href="/przyklad/"><img src="/img/rep-pl-2.webp" alt="Strona raportu: plan działań z gotową poprawką" width="720" height="931" loading="lazy"></a><figcaption>2 · plan napraw</figcaption></figure>
-    <figure><a href="/przyklad/"><img src="/img/rep-pl-3.webp" alt="Strona raportu: ścieżki klienta" width="720" height="931" loading="lazy"></a><figcaption>3 · dowody</figcaption></figure>
-  </div>
-  <div class="txt">
-    <h2>Audyt: dostajesz plan napraw, nie listę błędów</h2>
-    <ul class="ticks">
-      <li>Co naprawić najpierw i co na tym zyskasz</li>
-      <li>Gotowa instrukcja i kod dla wykonawcy strony</li>
-      <li>Po poprawkach sprawdzamy jeszcze raz</li>
-      <li>30 dni monitoringu w cenie</li>
-    </ul>
-    <p class="price"><b>249 zł</b>jednorazowo · raport PDF do 24 h</p>
-    <div class="cta"><a class="btn deep" href="#zamow" data-plan="audit">Zamów audyt</a><a class="btn line" href="/przyklad/">Zobacz cały przykład</a></div>
-  </div>
-</div></section>
-
-<section id="monitor"><div class="w get">
+<section class="band" id="monitor"><div class="w get">
   <div class="txt">
     <h2>Monitor: codziennie sprawdzamy Twoją stronę i piszemy, gdy coś jest nie tak</h2>
     <ul class="ticks">
@@ -167,7 +169,7 @@
   </div>
 </div></section>
 
-<section class="band" id="cena"><div class="w">
+<section id="cena"><div class="w">
   <h2>Skan, audyt czy monitor?</h2>
   <div class="plans">
     <div class="plan" data-rv><h3>Darmowy skan</h3><p class="who">Szybki rzut oka na stronę główną.</p><p class="amt">0 zł</p>
@@ -183,7 +185,7 @@
   <p class="fine">Ceny brutto. Płatność kartą; fakturę lub paragon wystawia operator płatności Polar.</p>
 </div></section>
 
-<section id="uczciwie"><div class="w">
+<section class="band" id="uczciwie"><div class="w">
   <h2>Uczciwie: co to jest, a co nie</h2>
   <div class="honest">
     <div data-rv><h3><i class="st ok" aria-label="w porządku">✓</i> Robimy</h3><ul><li>Sprawdzamy stronę z zewnątrz, tak jak widzi ją każdy odwiedzający.</li><li>Każdy problem ma dowód: adres, zrzut ekranu albo fragment kodu.</li><li>Nie potrzebujemy haseł i niczego nie zmieniamy na stronie.</li></ul></div>
@@ -191,7 +193,7 @@
   </div>
 </div></section>
 
-<section class="band" id="zamow"><div class="w">
+<section id="zamow"><div class="w">
   <h2>Zamów audyt albo monitoring</h2>
   <p class="lead">Bez konta i bez haseł do strony. Wystarczy adres i e-mail.</p>
   <div class="orderbox" data-rv>
@@ -226,7 +228,7 @@
   </div>
 </div></section>
 
-<section id="faq"><div class="w">
+<section class="band" id="faq"><div class="w">
   <h2>Pytania</h2>
   <div class="faq">
     <details><summary>Czy muszę dać dostęp do strony albo hasła?</summary><p>Nie. Sprawdzamy to, co jest publicznie widoczne. Formularzy nie wysyłamy, w sklepie zatrzymujemy się na stronie kasy.</p></details>
