@@ -25,8 +25,9 @@
 <p class="eyebrow">Blog · 23 listopada 2026 · 5 min czytania</p>
 <h1>Luki w motywach WordPressa: dwie trzecie wpisów z 12 miesięcy bez wersji z poprawką</h1>
 <p class="lead">O aktualizowaniu wtyczek mówi się dużo, o motywie prawie wcale – a motyw to taki sam kod, który działa na każdej podstronie. W ciągu ostatnich 12 miesięcy opublikowano 1 170 wpisów o lukach w 938 motywach WordPressa. Przy 767 z nich rejestr do dziś nie podaje wersji, do której można by zaktualizować. Wśród wtyczek to 17 % wpisów, wśród motywów 66 %.</p>
+<p class="postjump" role="navigation" aria-label="Na tej stronie"><a href="#skad-liczby">Skąd liczby</a><a href="#co-wynika">Co z tego wynika</a><a href="#co-sprawdzic">Co sprawdzić</a><a href="#sprawdz-strone">Sprawdź stronę</a></p>
 
-<h2>Skąd liczby</h2>
+<h2 id="skad-liczby">Skąd liczby</h2>
 <p>To druga część przeliczenia danych Wordfence Intelligence, które dołączyliśmy do naszej <a href="/bezpieczenstwo/">bazy znanych luk</a>; pierwsza dotyczyła <a href="/blog/luki-we-wtyczkach-wordpressa-12-miesiecy/">wtyczek</a>. Wzięliśmy wpisy opublikowane od 23 listopada 2025 r. do 22 listopada 2026 r., które dotyczą motywów, i policzyliśmy je według stanu z 23 listopada 2026 r. Dodatkowo sprawdziliśmy każdy z 938 motywów w katalogu WordPress.org.</p>
 
 <table class="vitals headers">
@@ -42,7 +43,7 @@
 </table>
 <p>Pozostałe 12 % wpisów nie wymaga konta, ale wymaga, żeby ktoś kliknął podstawiony link (136 wpisów); trzy wpisy wymagają konta o wysokich uprawnieniach.</p>
 
-<h2>Co z tego wynika dla firmowej strony</h2>
+<h2 id="co-wynika">Co z tego wynika dla firmowej strony</h2>
 <h3>1. Większość tych motywów nie pochodzi z katalogu WordPressa</h3>
 <p>Z 938 motywów tylko 137 jest dziś w katalogu WordPress.org. Pozostałe 801, czyli 85 %, to motywy kupowane w sklepach z szablonami albo u autora. Różnica jest praktyczna: motyw z katalogu aktualizuje się z panelu tak jak wtyczka. Motyw kupiony zwykle dostaje aktualizacje tylko wtedy, gdy na stronie jest wpisana ważna licencja albo działa dodatek sprzedawcy. Jeśli stronę robił wykonawca na własnej licencji i ta wygasła, panel nie pokaże żadnej aktualizacji, a motyw zostanie w wersji z dnia oddania strony.</p>
 <h3>2. Przy dwóch trzecich wpisów nie wiadomo, do czego aktualizować</h3>
@@ -52,7 +53,7 @@
 <h3>4. Popularny motyw to nie gwarancja</h3>
 <p>Na liście są też motywy, na których stoi dużo sklepów i stron firmowych: Flatsome i Divi mają w tym okresie po 7 wpisów, Avada 6, WoodMart i Betheme po 5. Duzi autorzy zwykle wydają poprawki szybko, ale trafia ona na stronę tylko wtedy, gdy działa na niej mechanizm aktualizacji z punktu 1. Jak czytać pojedynczy wpis i ocenić, czy dotyczy Twojej strony, opisaliśmy w tekście <a href="/blog/luka-we-wtyczce-wordpress-jak-czytac-cve/">o czytaniu wpisów CVE</a>.</p>
 
-<h2>Co sprawdzić w kwadrans</h2>
+<h2 id="co-sprawdzic">Co sprawdzić w kwadrans</h2>
 <ol>
 <li><strong>Usuń motywy, których strona nie używa.</strong> Wygląd → Motywy: nieaktywny motyw nadal leży na serwerze i jego pliki bywają dostępne z zewnątrz. Zostaw aktywny motyw, jego motyw nadrzędny (jeśli strona działa na motywie potomnym) i jeden domyślny motyw WordPressa na wypadek awarii.</li>
 <li><strong>Odczytaj wersję aktywnego motywu i porównaj z listą zmian u sprzedawcy.</strong> Wersję widać po kliknięciu motywu w panelu. Jeśli sprzedawca ma nowszą, a panel nie proponuje aktualizacji, mechanizm aktualizacji nie działa.</li>
@@ -62,7 +63,7 @@
 <p>Więcej ustawień, które ograniczają skutki luki, zanim wyjdzie poprawka, jest w tekście <a href="/blog/wordpress-10-ustawien-bezpieczenstwa/">10 ustawień bezpieczeństwa WordPressa</a>.</p>
 
 <section class="fullbox" id="skan">
-<h2>Sprawdź swoją stronę – za darmo, w minutę</h2>
+<h2 id="sprawdz-strone">Sprawdź swoją stronę – za darmo, w minutę</h2>
 <p>Darmowy szybki skan Webskan odczytuje wersje WordPressa, wtyczek i motywu widoczne z zewnątrz i porównuje je z bazą 54 tys. opublikowanych luk. Do tego szybkość strony na telefonie, HTTPS, nagłówki bezpieczeństwa i podstawy SEO. Bez e-maila, bez rejestracji. Nie każdy motyw ujawnia swoją wersję – rozstrzygający jest panel administracyjny.</p>
 <form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="pl"><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="url" inputmode="url" placeholder="https://twojafirma.pl" required maxlength="500" aria-label="Adres strony"><button class="btn" type="submit">Skanuj za darmo</button></form>
 <p class="note"><a href="/#cena">Webskan Monitor</a> (49 zł/mies.) sprawdza to codziennie i wysyła alert, gdy wtyczka, motyw lub system strony ma nową lukę.</p>

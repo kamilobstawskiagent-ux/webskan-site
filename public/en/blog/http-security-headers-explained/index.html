@@ -27,12 +27,13 @@
 <p class="eyebrow">Blog · 5 November 2026 · 8 min read</p>
 <h1>HTTP security headers in plain English</h1>
 <p class="lead">Every security scanner – including our free quick scan – tells small-business websites they have “missing security headers”. It sounds alarming, but it usually comes down to six lines of configuration you can add in an hour. This article explains what each one does, what it protects your visitors from, and how to enable it without breaking your site.</p>
+<p class="postjump" role="navigation" aria-label="On this page"><a href="#six-headers">Six key headers</a><a href="#how-to-enable">How to enable</a><a href="#remove">Headers to remove</a><a href="#check-site">Check your site</a></p>
 
 <h2>What an “HTTP header” actually is</h2>
 <p>When a browser fetches your page, the server sends back more than the content. It also sends a short label: a dozen or so lines such as “this is HTML”, “cache it for an hour”, “server: nginx”. Those are headers. Visitors never see them, but the browser reads and obeys them. Some are security instructions: “don’t let anyone show this page inside a frame”, “only ever talk to me over an encrypted connection”.</p>
 <p>When those instructions are absent, the browser falls back to its most permissive defaults – the ones from the 1990s. The site still works, but your visitors are more exposed to a handful of classic attacks. That is why scanners (Mozilla Observatory, securityheaders.com, Lighthouse, Webskan) deduct points for missing headers, and why corporate clients and auditors increasingly ask about them.</p>
 
-<h2>The six headers that matter most</h2>
+<h2 id="six-headers">The six headers that matter most</h2>
 <table class="vitals headers">
 <thead><tr><th>Header</th><th>What it tells the browser</th><th>What it protects against</th><th>Risk of enabling it</th></tr></thead>
 <tbody>
@@ -61,7 +62,7 @@
 </ol>
 <p>If a full policy is too much at once, a sensible first step is just the <code>frame-ancestors 'self'</code> directive (the modern replacement for X-Frame-Options) plus <code>upgrade-insecure-requests</code>. That alone improves scanner scores and cannot break anything.</p>
 
-<h2>How to enable them – the three most common setups</h2>
+<h2 id="how-to-enable">How to enable them – the three most common setups</h2>
 <h3>1. Site behind Cloudflare (or another CDN)</h3>
 <p>The easiest case. In the Cloudflare dashboard: <em>Rules → Transform Rules → Modify Response Header</em>, add static headers for the whole domain. HSTS has its own switch under <em>SSL/TLS → Edge Certificates</em>. Changes apply immediately and you never touch the server.</p>
 <h3>2. WordPress on shared hosting</h3>
@@ -83,7 +84,7 @@ add_header Referrer-Policy "strict-origin-when-cross-origin" always;
 add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;</code></pre>
 <p>The word <code>always</code> matters: without it nginx omits the headers on error pages, and scanners notice.</p>
 
-<h2>Two headers worth removing</h2>
+<h2 id="remove">Two headers worth removing</h2>
 <p>Scanners also look the other way: at what the server gives away. Headers like <code>Server: Apache/2.4.29 (Ubuntu)</code> or <code>X-Powered-By: PHP/7.4.3</code> tell an attacker exactly which vulnerabilities to try. The bare name (“nginx”, “cloudflare”) is harmless; the version number is not, especially an old one. In PHP it’s <code>expose_php = Off</code>, in Apache <code>ServerTokens Prod</code>, in nginx <code>server_tokens off;</code>. On shared hosting you often can’t change this yourself – ask support, or put a CDN in front of the server.</p>
 
 <h2>What not to worry about</h2>
@@ -94,7 +95,7 @@ add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
 </ul>
 
 <section class="fullbox">
-<h2>Check which headers your site is missing</h2>
+<h2 id="check-site">Check which headers your site is missing</h2>
 <p>The free Webskan quick scan checks all six headers, the HTTPS redirect, server version leaks – and mobile performance on top. No e-mail, no sign-up, results in about 30 seconds.</p>
 <form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="en"><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="url" inputmode="url" placeholder="https://yourcompany.com" required maxlength="500" aria-label="Website address"><button class="btn" type="submit">Scan for free</button></form>
 <p class="note">Need a ready-made list for your developer or host? The <a href="/en/#pricing">in-depth Webskan audit</a> ($69, re-check after your fixes included) covers the certificate, redirects, all headers and server information leaks – together with performance, technical SEO, accessibility and broken links, in one prioritised PDF report.</p>

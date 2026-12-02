@@ -1,0 +1,1473 @@
+{
+ "posts": {
+  "blog/17-sklepow-odsloniety-plik-po-tygodniu": [
+   {
+    "label": "Wyniki",
+    "id": "wyniki",
+    "h2": "Wyniki",
+    "has_id": false
+   },
+   {
+    "label": "Co z tego wynika",
+    "id": "co-dla-ciebie",
+    "h2": "Co z tego wynika dla Ciebie",
+    "has_id": false
+   },
+   {
+    "label": "Sprawdź swoją stronę",
+    "id": "sprawdz-strone",
+    "h2": "Sprawdź swoją stronę – za darmo, w minutę",
+    "has_id": false
+   },
+   {
+    "label": "Metoda",
+    "id": "metoda",
+    "h2": "Metoda i zastrzeżenia",
+    "has_id": false
+   }
+  ],
+  "blog/analityka-przed-kliknieciem-526-sklepow": [
+   {
+    "label": "Co zobaczyliśmy",
+    "id": "co-zobaczylismy",
+    "h2": "Co zobaczyliśmy",
+    "has_id": false
+   },
+   {
+    "label": "Sprawdź swój sklep",
+    "id": "sprawdz-sklep",
+    "h2": "Sprawdź swój sklep – za darmo, w minutę",
+    "has_id": false
+   },
+   {
+    "label": "Sprawdź ręcznie",
+    "id": "sprawdz-recznie",
+    "h2": "Albo sprawdź ręcznie w dwie minuty",
+    "has_id": false
+   },
+   {
+    "label": "Metoda",
+    "id": "metoda",
+    "h2": "Metoda i zastrzeżenia",
+    "has_id": false
+   }
+  ],
+  "blog/certyfikat-ssl-wygasa": [
+   {
+    "label": "Powody awarii",
+    "id": "powody",
+    "h2": "Dlaczego odnowienie zawodzi: osiem powodów",
+    "has_id": false
+   },
+   {
+    "label": "Sprawdź datę",
+    "id": "sprawdz-date",
+    "h2": "Jak sprawdzić datę ważności w 60 sekund",
+    "has_id": false
+   },
+   {
+    "label": "Kto naprawia",
+    "id": "kto-naprawia",
+    "h2": "Objaw → przyczyna → kto naprawia",
+    "has_id": false
+   },
+   {
+    "label": "Jak zapobiec",
+    "id": "jak-zapobiec",
+    "h2": "Jak to się już nie powtórzy",
+    "has_id": false
+   },
+   {
+    "label": "Szybki test",
+    "id": "szybki-test",
+    "h2": "Szybki obraz za darmo",
+    "has_id": false
+   }
+  ],
+  "blog/co-sprawdzic-po-wdrozeniu-nowej-strony": [
+   {
+    "label": "Pierwszy dzień",
+    "id": "dzien-pierwszy",
+    "h2": "Dzień pierwszy: czy strona w ogóle jest widoczna",
+    "has_id": false
+   },
+   {
+    "label": "HTTPS",
+    "id": "https",
+    "h2": "HTTPS i bezpieczeństwo podstawowe",
+    "has_id": false
+   },
+   {
+    "label": "Formularze i zgody",
+    "id": "formularze",
+    "h2": "Czy to działa: formularze, analityka, zgody",
+    "has_id": false
+   },
+   {
+    "label": "Telefon i szybkość",
+    "id": "telefon",
+    "h2": "Telefon, szybkość, dostępność",
+    "has_id": false
+   },
+   {
+    "label": "Po tygodniu",
+    "id": "po-tygodniu",
+    "h2": "Po tygodniu",
+    "has_id": false
+   },
+   {
+    "label": "Kto odpowiada",
+    "id": "kto-odpowiada",
+    "h2": "Kto za to odpowiada",
+    "has_id": false
+   }
+  ],
+  "blog/core-web-vitals-po-ludzku": [
+   {
+    "label": "Trzy wskaźniki",
+    "id": "trzy-wskazniki",
+    "h2": "Trzy wskaźniki w jednym zdaniu każdy",
+    "has_id": false
+   },
+   {
+    "label": "Sprawdź sam",
+    "id": "sprawdz-sam",
+    "h2": "Jak to sprawdzić samemu w 2 minuty",
+    "has_id": false
+   },
+   {
+    "label": "Od czego zacząć",
+    "id": "od-czego-zaczac",
+    "h2": "Od czego zacząć, gdy wszystko jest na czerwono",
+    "has_id": false
+   },
+   {
+    "label": "Sprawdź stronę",
+    "id": "sprawdz-strone",
+    "h2": "Sprawdź swoją stronę",
+    "has_id": false
+   }
+  ],
+  "blog/dlaczego-strona-jest-wolna-na-telefonie": [
+   {
+    "label": "Pięć przyczyn",
+    "id": "piec-przyczyn",
+    "h2": "Pięć przyczyn, które widzimy najczęściej",
+    "has_id": false
+   },
+   {
+    "label": "Sprawdź sam",
+    "id": "sprawdz-sam",
+    "h2": "Jak to sprawdzić samemu w dwie minuty",
+    "has_id": false
+   },
+   {
+    "label": "Kolejność napraw",
+    "id": "kolejnosc",
+    "h2": "W jakiej kolejności naprawiać",
+    "has_id": false
+   },
+   {
+    "label": "Czego nie robić",
+    "id": "czego-nie-robic",
+    "h2": "Czego nie robić",
+    "has_id": false
+   },
+   {
+    "label": "Sprawdź stronę",
+    "id": "sprawdz-strone",
+    "h2": "Sprawdź, co spowalnia Twoją stronę na telefonie",
+    "has_id": false
+   }
+  ],
+  "blog/dmarc-spf-565-sklepow": [
+   {
+    "label": "Wyniki",
+    "id": "wyniki",
+    "h2": "Co pokazało sprawdzenie",
+    "has_id": false
+   },
+   {
+    "label": "Co z tego wynika",
+    "id": "co-wynika",
+    "h2": "Co z tego wynika",
+    "has_id": false
+   },
+   {
+    "label": "Sprawdź domenę",
+    "id": "sprawdz-domene",
+    "h2": "Sprawdź swoją domenę",
+    "has_id": false
+   },
+   {
+    "label": "Jak to naprawić",
+    "id": "jak-naprawic",
+    "h2": "Jak dojść do polityki, która chroni",
+    "has_id": false
+   },
+   {
+    "label": "Metoda",
+    "id": "metoda",
+    "h2": "Metoda i zastrzeżenia",
+    "has_id": false
+   }
+  ],
+  "blog/dostepnosc-strony-a-prawo-eaa": [
+   {
+    "label": "Czy to Ciebie dotyczy",
+    "id": "czy-dotyczy",
+    "h2": "Czy to dotyczy Twojej strony? Trzy pytania",
+    "has_id": false
+   },
+   {
+    "label": "Najczęstsze błędy",
+    "id": "bledy",
+    "h2": "Najczęstsze błędy, które znajdujemy na firmowych stronach",
+    "has_id": false
+   },
+   {
+    "label": "Co grozi",
+    "id": "co-grozi",
+    "h2": "Co grozi za brak dostępności",
+    "has_id": false
+   },
+   {
+    "label": "Plan na tydzień",
+    "id": "plan-tygodnia",
+    "h2": "Od czego zacząć: plan na tydzień",
+    "has_id": false
+   },
+   {
+    "label": "Sprawdź stronę",
+    "id": "sprawdz-strone",
+    "h2": "Sprawdź, jak Twoja strona wypada w teście dostępności",
+    "has_id": false
+   }
+  ],
+  "blog/formularz-kontaktowy-nie-dziala": [
+   {
+    "label": "Test w 10 minut",
+    "id": "test",
+    "h2": "Test w 10 minut, krok po kroku",
+    "has_id": false
+   },
+   {
+    "label": "Kto naprawia",
+    "id": "kto-naprawia",
+    "h2": "Objaw → przyczyna → kto naprawia",
+    "has_id": false
+   },
+   {
+    "label": "Jak zapobiec",
+    "id": "jak-zapobiec",
+    "h2": "Jak nie wrócić do tego za pół roku",
+    "has_id": false
+   },
+   {
+    "label": "Szybki test",
+    "id": "szybki-test",
+    "h2": "Szybki obraz za darmo",
+    "has_id": false
+   }
+  ],
+  "blog/https-to-nie-wszystko": [
+   {
+    "label": "Siedem problemów",
+    "id": "siedem-problemow",
+    "h2": "Siedem problemów, które kłódka ukrywa",
+    "has_id": false
+   },
+   {
+    "label": "Lista kontrolna",
+    "id": "lista-kontrolna",
+    "h2": "Lista kontrolna na 5 minut",
+    "has_id": false
+   },
+   {
+    "label": "Sprawdź automatycznie",
+    "id": "sprawdz-auto",
+    "h2": "Sprawdź to automatycznie",
+    "has_id": false
+   }
+  ],
+  "blog/ile-kosztuje-wolna-strona": [
+   {
+    "label": "Dokąd płyną pieniądze",
+    "id": "drzwi",
+    "h2": "Cztery drzwi, którymi wychodzą pieniądze",
+    "has_id": false
+   },
+   {
+    "label": "Policz u siebie",
+    "id": "policz",
+    "h2": "Policz to dla swojej strony",
+    "has_id": false
+   },
+   {
+    "label": "Kiedy to nie to",
+    "id": "kiedy-nie",
+    "h2": "Kiedy szybkość nie jest Twoim problemem",
+    "has_id": false
+   },
+   {
+    "label": "Jak mierzyć",
+    "id": "jak-mierzyc",
+    "h2": "Jak mierzyć, żeby nie płacić za obietnicę",
+    "has_id": false
+   },
+   {
+    "label": "Sprawdź stronę",
+    "id": "sprawdz-strone",
+    "h2": "Zobacz, ile sekund traci Twoja strona",
+    "has_id": false
+   }
+  ],
+  "blog/jak-czytac-raport-pagespeed": [
+   {
+    "label": "Telefon, nie komputer",
+    "id": "telefon",
+    "h2": "Patrz na „Telefon”, nie na „Komputer”",
+    "has_id": false
+   },
+   {
+    "label": "Znaczenie wyniku",
+    "id": "wynik",
+    "h2": "Co znaczy wynik 0–100",
+    "has_id": false
+   },
+   {
+    "label": "Trzy liczby",
+    "id": "trzy-liczby",
+    "h2": "Trzy liczby, które decydują o werdykcie Google",
+    "has_id": false
+   },
+   {
+    "label": "Co pominąć",
+    "id": "co-pominac",
+    "h2": "Co możesz pominąć",
+    "has_id": false
+   },
+   {
+    "label": "Lista zadań",
+    "id": "lista-zadan",
+    "h2": "Jak zamienić raport w listę zadań",
+    "has_id": false
+   }
+  ],
+  "blog/kopia-zapasowa-strony": [
+   {
+    "label": "Co musi być w kopii",
+    "id": "co-w-kopii",
+    "h2": "Co musi zawierać kopia strony",
+    "has_id": false
+   },
+   {
+    "label": "Zasada 3-2-1",
+    "id": "zasada-321",
+    "h2": "Zasada 3-2-1 po ludzku",
+    "has_id": false
+   },
+   {
+    "label": "Test w 15 minut",
+    "id": "test",
+    "h2": "Test w 15 minut: czy masz do czego wrócić",
+    "has_id": false
+   },
+   {
+    "label": "Pytania do hostingu",
+    "id": "pytania",
+    "h2": "Pytania do hostingu i wykonawcy (do wklejenia)",
+    "has_id": false
+   },
+   {
+    "label": "Szybki test",
+    "id": "szybki-test",
+    "h2": "Szybki obraz za darmo",
+    "has_id": false
+   }
+  ],
+  "blog/luka-we-wtyczce-wordpress-jak-czytac-cve": [
+   {
+    "label": "Czym jest CVE",
+    "id": "czym-cve",
+    "h2": "Najpierw: czym jest wpis CVE",
+    "has_id": false
+   },
+   {
+    "label": "Pięć pytań",
+    "id": "piec-pytan",
+    "h2": "1. Skąd wiadomo, jaką mam wersję?",
+    "has_id": false
+   },
+   {
+    "label": "Co robić najpierw",
+    "id": "kolejnosc",
+    "h2": "Co z tego wynika: kolejność działań",
+    "has_id": false
+   },
+   {
+    "label": "Sprawdź stronę",
+    "id": "sprawdz-strone",
+    "h2": "Sprawdź, co widać z zewnątrz na Twojej stronie",
+    "has_id": false
+   }
+  ],
+  "blog/luki-w-motywach-wordpressa-12-miesiecy": [
+   {
+    "label": "Skąd liczby",
+    "id": "skad-liczby",
+    "h2": "Skąd liczby",
+    "has_id": false
+   },
+   {
+    "label": "Co z tego wynika",
+    "id": "co-wynika",
+    "h2": "Co z tego wynika dla firmowej strony",
+    "has_id": false
+   },
+   {
+    "label": "Co sprawdzić",
+    "id": "co-sprawdzic",
+    "h2": "Co sprawdzić w kwadrans",
+    "has_id": false
+   },
+   {
+    "label": "Sprawdź stronę",
+    "id": "sprawdz-strone",
+    "h2": "Sprawdź swoją stronę – za darmo, w minutę",
+    "has_id": false
+   }
+  ],
+  "blog/luki-we-wtyczkach-wordpressa-12-miesiecy": [
+   {
+    "label": "Skąd liczby",
+    "id": "skad-liczby",
+    "h2": "Skąd liczby",
+    "has_id": false
+   },
+   {
+    "label": "Co z tego wynika",
+    "id": "co-wynika",
+    "h2": "Co z tego wynika dla firmowej strony",
+    "has_id": false
+   },
+   {
+    "label": "Co zrobić",
+    "id": "co-zrobic",
+    "h2": "Co zrobić w kwadrans",
+    "has_id": false
+   },
+   {
+    "label": "Sprawdź stronę",
+    "id": "sprawdz-strone",
+    "h2": "Sprawdź swoją stronę – za darmo, w minutę",
+    "has_id": false
+   }
+  ],
+  "blog/naglowki-bezpieczenstwa-http": [
+   {
+    "label": "Sześć nagłówków",
+    "id": "szesc-naglowkow",
+    "h2": "Sześć nagłówków, które liczą się najbardziej",
+    "has_id": false
+   },
+   {
+    "label": "Jak je włączyć",
+    "id": "jak-wlaczyc",
+    "h2": "Jak je włączyć – trzy najczęstsze sytuacje",
+    "has_id": false
+   },
+   {
+    "label": "Co usunąć",
+    "id": "co-usunac",
+    "h2": "Dwa nagłówki, które warto usunąć",
+    "has_id": false
+   },
+   {
+    "label": "Sprawdź stronę",
+    "id": "sprawdz-strone",
+    "h2": "Sprawdź, których nagłówków brakuje Twojej stronie",
+    "has_id": false
+   }
+  ],
+  "blog/php-po-koncu-wsparcia": [
+   {
+    "label": "Co pokazały skany",
+    "id": "skany",
+    "h2": "Co pokazały skany",
+    "has_id": false
+   },
+   {
+    "label": "Sprawdź wersję PHP",
+    "id": "sprawdz-php",
+    "h2": "Jak sprawdzić wersję PHP na swojej stronie",
+    "has_id": false
+   },
+   {
+    "label": "Jak podnieść wersję",
+    "id": "jak-podniesc",
+    "h2": "Jak podnieść wersję bez awarii",
+    "has_id": false
+   },
+   {
+    "label": "Sprawdź stronę",
+    "id": "sprawdz-strone",
+    "h2": "Sprawdź swoją stronę – za darmo, w minutę",
+    "has_id": false
+   }
+  ],
+  "blog/pomiar-526-sklepow-internetowych": [
+   {
+    "label": "Szybkość",
+    "id": "szybkosc",
+    "h2": "Szybkość na telefonie",
+    "has_id": false
+   },
+   {
+    "label": "Bezpieczeństwo",
+    "id": "bezpieczenstwo",
+    "h2": "Nagłówki bezpieczeństwa i HTTPS",
+    "has_id": false
+   },
+   {
+    "label": "SEO i dostępność",
+    "id": "seo-dostepnosc",
+    "h2": "Podstawy SEO i dostępność strony głównej",
+    "has_id": false
+   },
+   {
+    "label": "Co się zmieniło",
+    "id": "co-sie-zmienilo",
+    "h2": "Co się zmieniło względem pomiaru 255 sklepów",
+    "has_id": false
+   },
+   {
+    "label": "Sprawdź swój sklep",
+    "id": "sprawdz-sklep",
+    "h2": "Ten sam pomiar dla Twojego sklepu",
+    "has_id": false
+   }
+  ],
+  "blog/profil-firmy-w-google-a-strona": [
+   {
+    "label": "Dziesięć miejsc",
+    "id": "dziesiec-miejsc",
+    "h2": "Dziesięć miejsc, w których profil i strona muszą się zgadzać",
+    "has_id": false
+   },
+   {
+    "label": "Test w 15 minut",
+    "id": "test",
+    "h2": "Test w 15 minut, z telefonu",
+    "has_id": false
+   },
+   {
+    "label": "Kto naprawia",
+    "id": "kto-naprawia",
+    "h2": "Objaw → przyczyna → kto naprawia",
+    "has_id": false
+   },
+   {
+    "label": "Szybki test",
+    "id": "szybki-test",
+    "h2": "Szybki obraz za darmo",
+    "has_id": false
+   }
+  ],
+  "blog/publicznie-dostepne-pliki-na-stronie": [
+   {
+    "label": "Sprawdzenie w 5 minut",
+    "id": "sprawdzenie",
+    "h2": "Sprawdzenie w 5 minut",
+    "has_id": false
+   },
+   {
+    "label": "Co zdradzają",
+    "id": "co-zdradzaja",
+    "h2": "Co każdy z tych plików zdradza",
+    "has_id": false
+   },
+   {
+    "label": "Jak zamknąć",
+    "id": "jak-zamknac",
+    "h2": "Jak to zamknąć",
+    "has_id": false
+   },
+   {
+    "label": "Sprawdź stronę",
+    "id": "sprawdz-strone",
+    "h2": "Sprawdź swoją stronę – za darmo, w minutę",
+    "has_id": false
+   },
+   {
+    "label": "Pytania",
+    "id": "pytania",
+    "h2": "Najczęstsze pytania",
+    "has_id": false
+   }
+  ],
+  "blog/rodo-na-stronie-firmowej": [
+   {
+    "label": "Polityka prywatności",
+    "id": "polityka",
+    "h2": "1. Polityka prywatności: czy jest w niej wszystko, czego wymaga art. 13",
+    "has_id": false
+   },
+   {
+    "label": "Baner cookies",
+    "id": "cookies",
+    "h2": "2. Baner cookies: od 10 listopada 2024 obowiązuje nowa ustawa",
+    "has_id": false
+   },
+   {
+    "label": "Analityka i piksele",
+    "id": "analityka",
+    "h2": "4. Google Analytics, Fonts, piksele: wiesz, co ładuje Twoja strona?",
+    "has_id": false
+   },
+   {
+    "label": "Gdy coś pójdzie źle",
+    "id": "incydent",
+    "h2": "7. Gdy coś pójdzie nie tak: 72 godziny",
+    "has_id": false
+   },
+   {
+    "label": "Lista kontrolna",
+    "id": "lista-kontrolna",
+    "h2": "Lista kontrolna na 15 minut",
+    "has_id": false
+   },
+   {
+    "label": "Szybki test",
+    "id": "szybki-test",
+    "h2": "Szybki obraz za darmo",
+    "has_id": false
+   }
+  ],
+  "blog/security-txt-527-sklepow": [
+   {
+    "label": "Czym jest security.txt",
+    "id": "czym-jest",
+    "h2": "Czym jest security.txt",
+    "has_id": false
+   },
+   {
+    "label": "Co pokazało sprawdzenie",
+    "id": "wyniki",
+    "h2": "Co pokazało sprawdzenie",
+    "has_id": false
+   },
+   {
+    "label": "Sprawdź sklep",
+    "id": "sprawdz-sklep",
+    "h2": "Sprawdź swój sklep w pół minuty",
+    "has_id": false
+   },
+   {
+    "label": "Poprawny plik",
+    "id": "poprawny-plik",
+    "h2": "Poprawny plik w pięć minut",
+    "has_id": false
+   },
+   {
+    "label": "Sprawdź stronę",
+    "id": "sprawdz-strone",
+    "h2": "Sprawdź swoją stronę – za darmo, w minutę",
+    "has_id": false
+   }
+  ],
+  "blog/skan-255-sklepow-internetowych": [
+   {
+    "label": "Szybkość",
+    "id": "szybkosc",
+    "h2": "Szybkość: mediana 58/100, główna treść po 8 sekundach",
+    "has_id": false
+   },
+   {
+    "label": "Bezpieczeństwo",
+    "id": "bezpieczenstwo",
+    "h2": "Bezpieczeństwo: nagłówki prawie u nikogo, pliki, których nie powinno być widać, u co jedenastego",
+    "has_id": false
+   },
+   {
+    "label": "Dostępność",
+    "id": "dostepnosc",
+    "h2": "Dostępność: dwie trzecie poniżej 90/100",
+    "has_id": false
+   },
+   {
+    "label": "Do sprawdzenia dziś",
+    "id": "do-sprawdzenia",
+    "h2": "Trzy rzeczy do sprawdzenia dziś we własnym sklepie",
+    "has_id": false
+   },
+   {
+    "label": "Sprawdź swój sklep",
+    "id": "sprawdz-sklep",
+    "h2": "Ten sam pomiar dla Twojego sklepu – za darmo",
+    "has_id": false
+   }
+  ],
+  "blog/strona-po-zmianie-wykonawcy-lista-dostepow": [
+   {
+    "label": "Dziewięć warstw",
+    "id": "dziewiec-warstw",
+    "h2": "Dziewięć warstw dostępu",
+    "has_id": false
+   },
+   {
+    "label": "Domena",
+    "id": "domena",
+    "h2": "Domena: jedyna warstwa, której nie da się odbudować",
+    "has_id": false
+   },
+   {
+    "label": "Czyja to strona",
+    "id": "czyja-strona",
+    "h2": "Czyja to właściwie strona? Prawo autorskie w trzech zdaniach",
+    "has_id": false
+   },
+   {
+    "label": "Jak przejąć dostępy",
+    "id": "jak-przejac",
+    "h2": "Jak przejąć dostępy bez wojny",
+    "has_id": false
+   },
+   {
+    "label": "Test na 15 minut",
+    "id": "test",
+    "h2": "Test na 15 minut",
+    "has_id": false
+   }
+  ],
+  "blog/strona-zhakowana-jak-poznac": [
+   {
+    "label": "Dziewięć objawów",
+    "id": "dziewiec-objawow",
+    "h2": "Dziewięć objawów, które widać bez logowania na serwer",
+    "has_id": false
+   },
+   {
+    "label": "Test w 10 minut",
+    "id": "test",
+    "h2": "Test w 10 minut",
+    "has_id": false
+   },
+   {
+    "label": "Co zrobić najpierw",
+    "id": "co-najpierw",
+    "h2": "Co zrobić najpierw – w tej kolejności",
+    "has_id": false
+   },
+   {
+    "label": "Kto naprawia",
+    "id": "kto-naprawia",
+    "h2": "Objaw → przyczyna → kto naprawia",
+    "has_id": false
+   },
+   {
+    "label": "Szybki test",
+    "id": "szybki-test",
+    "h2": "Szybki obraz za darmo",
+    "has_id": false
+   }
+  ],
+  "blog/strony-nie-ma-a-serwer-mowi-ok": [
+   {
+    "label": "Co pokazało sprawdzenie",
+    "id": "wyniki",
+    "h2": "Co pokazało sprawdzenie",
+    "has_id": false
+   },
+   {
+    "label": "Sprawdź swój sklep",
+    "id": "sprawdz-sklep",
+    "h2": "Sprawdź swój sklep",
+    "has_id": false
+   },
+   {
+    "label": "Jak naprawić",
+    "id": "jak-naprawic",
+    "h2": "Jak to naprawić",
+    "has_id": false
+   },
+   {
+    "label": "Sprawdź stronę",
+    "id": "sprawdz-strone",
+    "h2": "Sprawdź swoją stronę – za darmo, w minutę",
+    "has_id": false
+   }
+  ],
+  "blog/wordpress-10-ustawien-bezpieczenstwa": [
+   {
+    "label": "Dziesięć ustawień",
+    "id": "dziesiec-ustawien",
+    "h2": "1. Automatyczne aktualizacje wtyczek i motywów",
+    "has_id": false
+   },
+   {
+    "label": "Kopia zapasowa",
+    "id": "kopia",
+    "h2": "5. Kopia zapasowa poza serwerem – i jeden test odtworzenia",
+    "has_id": false
+   },
+   {
+    "label": "Czego nie robić",
+    "id": "czego-nie-robic",
+    "h2": "Czego nie robić",
+    "has_id": false
+   },
+   {
+    "label": "Plan na godzinę",
+    "id": "plan-godziny",
+    "h2": "Plan na godzinę",
+    "has_id": false
+   },
+   {
+    "label": "Sprawdź stronę",
+    "id": "sprawdz-strone",
+    "h2": "Sprawdź, co z tej listy widać z zewnątrz",
+    "has_id": false
+   }
+  ],
+  "blog/wordpress-luki-aktywnie-wykorzystywane-2026": [
+   {
+    "label": "Skąd liczby",
+    "id": "skad-liczby",
+    "h2": "Skąd liczby",
+    "has_id": false
+   },
+   {
+    "label": "Co z tego wynika",
+    "id": "co-wynika",
+    "h2": "Co z tego wynika dla firmowej strony",
+    "has_id": false
+   },
+   {
+    "label": "Co sprawdzić",
+    "id": "co-sprawdzic",
+    "h2": "Co sprawdzić w dwie minuty",
+    "has_id": false
+   },
+   {
+    "label": "Sprawdź stronę",
+    "id": "sprawdz-strone",
+    "h2": "Sprawdź swoją stronę – za darmo, w minutę",
+    "has_id": false
+   }
+  ],
+  "en/blog/audit-the-site-your-agent-shipped": [
+   {
+    "label": "The loop",
+    "id": "the-loop",
+    "h2": "Close the loop: build → deploy → audit → fix → recheck",
+    "has_id": false
+   },
+   {
+    "label": "Setup",
+    "id": "setup",
+    "h2": "Setting it up",
+    "has_id": false
+   },
+   {
+    "label": "In practice",
+    "id": "in-practice",
+    "h2": "What the loop looks like in practice",
+    "has_id": false
+   },
+   {
+    "label": "Limits",
+    "id": "limits",
+    "h2": "Limits and what we store",
+    "has_id": false
+   }
+  ],
+  "en/blog/contact-form-not-working": [
+   {
+    "label": "10-minute test",
+    "id": "test",
+    "h2": "The 10-minute test, step by step",
+    "has_id": false
+   },
+   {
+    "label": "Who fixes it",
+    "id": "who-fixes",
+    "h2": "Symptom → cause → who fixes it",
+    "has_id": false
+   },
+   {
+    "label": "Stay fixed",
+    "id": "stay-fixed",
+    "h2": "How not to be back here in six months",
+    "has_id": false
+   },
+   {
+    "label": "Quick check",
+    "id": "quick-check",
+    "h2": "A quick picture, free",
+    "has_id": false
+   }
+  ],
+  "en/blog/core-web-vitals-explained": [
+   {
+    "label": "The three metrics",
+    "id": "three-metrics",
+    "h2": "The three metrics, one sentence each",
+    "has_id": false
+   },
+   {
+    "label": "Check it yourself",
+    "id": "check-yourself",
+    "h2": "How to check it yourself in 2 minutes",
+    "has_id": false
+   },
+   {
+    "label": "Where to start",
+    "id": "where-to-start",
+    "h2": "Where to start when everything is red",
+    "has_id": false
+   },
+   {
+    "label": "Check your site",
+    "id": "check-site",
+    "h2": "Check your website",
+    "has_id": false
+   }
+  ],
+  "en/blog/european-accessibility-act-websites": [
+   {
+    "label": "Does it apply?",
+    "id": "does-it-apply",
+    "h2": "Does it apply to your website? Three questions",
+    "has_id": false
+   },
+   {
+    "label": "Common failures",
+    "id": "common-failures",
+    "h2": "The most common failures we find on business websites",
+    "has_id": false
+   },
+   {
+    "label": "Penalties",
+    "id": "penalties",
+    "h2": "What happens if you do not comply",
+    "has_id": false
+   },
+   {
+    "label": "One-week plan",
+    "id": "one-week-plan",
+    "h2": "Where to start: a one-week plan",
+    "has_id": false
+   },
+   {
+    "label": "Test your site",
+    "id": "test-site",
+    "h2": "See how your site does in an accessibility test",
+    "has_id": false
+   }
+  ],
+  "en/blog/exposed-env-git-on-live-sites": [
+   {
+    "label": "What is at stake",
+    "id": "at-stake",
+    "h2": "What is actually at stake",
+    "has_id": false
+   },
+   {
+    "label": "60-second check",
+    "id": "check-60s",
+    "h2": "The 60-second check (do not trust HTTP 200)",
+    "has_id": false
+   },
+   {
+    "label": "If it is exposed",
+    "id": "if-exposed",
+    "h2": "If something is exposed",
+    "has_id": false
+   },
+   {
+    "label": "Fixes that hold",
+    "id": "fixes",
+    "h2": "Fixes that hold",
+    "has_id": false
+   },
+   {
+    "label": "Check a site",
+    "id": "check-site",
+    "h2": "Check a site now",
+    "has_id": false
+   }
+  ],
+  "en/blog/google-business-profile-and-your-website": [
+   {
+    "label": "Ten places",
+    "id": "ten-places",
+    "h2": "Ten places where profile and website must match",
+    "has_id": false
+   },
+   {
+    "label": "15-minute test",
+    "id": "test",
+    "h2": "The 15-minute test, from your phone",
+    "has_id": false
+   },
+   {
+    "label": "Who fixes it",
+    "id": "who-fixes",
+    "h2": "Symptom → cause → who fixes it",
+    "has_id": false
+   },
+   {
+    "label": "Quick check",
+    "id": "quick-check",
+    "h2": "A quick picture, free",
+    "has_id": false
+   }
+  ],
+  "en/blog/how-to-read-pagespeed-insights": [
+   {
+    "label": "Mobile, not desktop",
+    "id": "mobile",
+    "h2": "Look at “Mobile”, not “Desktop”",
+    "has_id": false
+   },
+   {
+    "label": "What the score means",
+    "id": "score",
+    "h2": "What the 0–100 score means",
+    "has_id": false
+   },
+   {
+    "label": "The three numbers",
+    "id": "three-numbers",
+    "h2": "The three numbers that decide Google's verdict",
+    "has_id": false
+   },
+   {
+    "label": "What to skip",
+    "id": "what-to-skip",
+    "h2": "What you can skip",
+    "has_id": false
+   },
+   {
+    "label": "To-do list",
+    "id": "to-do-list",
+    "h2": "How to turn the report into a to-do list",
+    "has_id": false
+   }
+  ],
+  "en/blog/how-to-tell-your-website-was-hacked": [
+   {
+    "label": "Nine symptoms",
+    "id": "nine-symptoms",
+    "h2": "Nine symptoms you can see without logging in to the server",
+    "has_id": false
+   },
+   {
+    "label": "10-minute check",
+    "id": "check",
+    "h2": "The 10-minute check",
+    "has_id": false
+   },
+   {
+    "label": "What to do first",
+    "id": "do-first",
+    "h2": "What to do first – in this order",
+    "has_id": false
+   },
+   {
+    "label": "Who fixes it",
+    "id": "who-fixes",
+    "h2": "Symptom → cause → who fixes it",
+    "has_id": false
+   },
+   {
+    "label": "Quick check",
+    "id": "quick-check",
+    "h2": "A quick picture, free",
+    "has_id": false
+   }
+  ],
+  "en/blog/http-security-headers-explained": [
+   {
+    "label": "Six key headers",
+    "id": "six-headers",
+    "h2": "The six headers that matter most",
+    "has_id": false
+   },
+   {
+    "label": "How to enable",
+    "id": "how-to-enable",
+    "h2": "How to enable them – the three most common setups",
+    "has_id": false
+   },
+   {
+    "label": "Headers to remove",
+    "id": "remove",
+    "h2": "Two headers worth removing",
+    "has_id": false
+   },
+   {
+    "label": "Check your site",
+    "id": "check-site",
+    "h2": "Check which headers your site is missing",
+    "has_id": false
+   }
+  ],
+  "en/blog/https-is-not-enough": [
+   {
+    "label": "Seven problems",
+    "id": "seven-problems",
+    "h2": "Seven problems the padlock hides",
+    "has_id": false
+   },
+   {
+    "label": "5-minute checklist",
+    "id": "checklist",
+    "h2": "The 5-minute checklist",
+    "has_id": false
+   },
+   {
+    "label": "Check automatically",
+    "id": "check-auto",
+    "h2": "Check it automatically",
+    "has_id": false
+   }
+  ],
+  "en/blog/make-your-agent-verify-every-deploy": [
+   {
+    "label": "Definition of done",
+    "id": "definition-of-done",
+    "h2": "A definition of done for a live site",
+    "has_id": false
+   },
+   {
+    "label": "CLAUDE.md block",
+    "id": "claude-md",
+    "h2": "Piece 1: the CLAUDE.md block",
+    "has_id": false
+   },
+   {
+    "label": "CI step",
+    "id": "ci-step",
+    "h2": "Piece 2: the CI step (curl and jq, no SDK)",
+    "has_id": false
+   },
+   {
+    "label": "What to gate on",
+    "id": "gating",
+    "h2": "What to gate on, and what not to",
+    "has_id": false
+   },
+   {
+    "label": "Check a site",
+    "id": "check-site",
+    "h2": "Check a site now",
+    "has_id": false
+   }
+  ],
+  "en/blog/missing-page-returns-200": [
+   {
+    "label": "The numbers",
+    "id": "numbers",
+    "h2": "The numbers",
+    "has_id": false
+   },
+   {
+    "label": "Test your sites",
+    "id": "test-sites",
+    "h2": "Test every site you maintain",
+    "has_id": false
+   },
+   {
+    "label": "Fixing it",
+    "id": "fixing",
+    "h2": "Fixing it",
+    "has_id": false
+   },
+   {
+    "label": "Check a site",
+    "id": "check-site",
+    "h2": "Check a site now",
+    "has_id": false
+   }
+  ],
+  "en/blog/php-end-of-life-on-live-shops": [
+   {
+    "label": "What scans showed",
+    "id": "scans",
+    "h2": "What the scans showed",
+    "has_id": false
+   },
+   {
+    "label": "Check your sites",
+    "id": "check-sites",
+    "h2": "Check every site you maintain",
+    "has_id": false
+   },
+   {
+    "label": "Upgrade order",
+    "id": "upgrade-order",
+    "h2": "An upgrade order that does not break the shop",
+    "has_id": false
+   },
+   {
+    "label": "Check a site",
+    "id": "check-site",
+    "h2": "Check a site now",
+    "has_id": false
+   }
+  ],
+  "en/blog/ssl-certificate-expired": [
+   {
+    "label": "Why renewal fails",
+    "id": "why-fails",
+    "h2": "Why renewal fails: eight reasons",
+    "has_id": false
+   },
+   {
+    "label": "Check the date",
+    "id": "check-date",
+    "h2": "How to check the expiry date in 60 seconds",
+    "has_id": false
+   },
+   {
+    "label": "Who fixes it",
+    "id": "who-fixes",
+    "h2": "Symptom → cause → who fixes it",
+    "has_id": false
+   },
+   {
+    "label": "Never repeat it",
+    "id": "never-repeat",
+    "h2": "How to never repeat it",
+    "has_id": false
+   },
+   {
+    "label": "Quick check",
+    "id": "quick-check",
+    "h2": "A quick picture, free",
+    "has_id": false
+   }
+  ],
+  "en/blog/we-reported-exposed-files-to-17-shops": [
+   {
+    "label": "Results",
+    "id": "results",
+    "h2": "Results",
+    "has_id": false
+   },
+   {
+    "label": "What to take away",
+    "id": "takeaway",
+    "h2": "What to take from this if you build or run sites for clients",
+    "has_id": false
+   },
+   {
+    "label": "Check a site",
+    "id": "check-site",
+    "h2": "Check a site now",
+    "has_id": false
+   },
+   {
+    "label": "Method",
+    "id": "method",
+    "h2": "Method and caveats",
+    "has_id": false
+   }
+  ],
+  "en/blog/website-backup-what-you-really-have": [
+   {
+    "label": "What it must contain",
+    "id": "must-contain",
+    "h2": "What a website backup must contain",
+    "has_id": false
+   },
+   {
+    "label": "3-2-1 rule",
+    "id": "rule-321",
+    "h2": "The 3-2-1 rule in plain words",
+    "has_id": false
+   },
+   {
+    "label": "15-minute check",
+    "id": "check",
+    "h2": "The 15-minute check: do you have anything to go back to?",
+    "has_id": false
+   },
+   {
+    "label": "Questions to ask",
+    "id": "questions",
+    "h2": "Questions for your host and developer (copy and paste)",
+    "has_id": false
+   },
+   {
+    "label": "Quick check",
+    "id": "quick-check",
+    "h2": "A quick picture, free",
+    "has_id": false
+   }
+  ],
+  "en/blog/website-launch-checklist": [
+   {
+    "label": "Day one",
+    "id": "day-one",
+    "h2": "Day one: can anyone find the site at all",
+    "has_id": false
+   },
+   {
+    "label": "HTTPS and security",
+    "id": "https",
+    "h2": "HTTPS and basic security",
+    "has_id": false
+   },
+   {
+    "label": "Forms and consent",
+    "id": "forms",
+    "h2": "Does it work: forms, analytics, consent",
+    "has_id": false
+   },
+   {
+    "label": "Phone and speed",
+    "id": "phone",
+    "h2": "Phone, speed, accessibility",
+    "has_id": false
+   },
+   {
+    "label": "After a week",
+    "id": "after-week",
+    "h2": "After a week",
+    "has_id": false
+   },
+   {
+    "label": "Whose job",
+    "id": "whose-job",
+    "h2": "Whose job is this",
+    "has_id": false
+   }
+  ],
+  "en/blog/what-a-slow-website-costs": [
+   {
+    "label": "Where money leaks",
+    "id": "doors",
+    "h2": "Four doors the money leaves through",
+    "has_id": false
+   },
+   {
+    "label": "Work it out",
+    "id": "work-it-out",
+    "h2": "Work it out for your own site",
+    "has_id": false
+   },
+   {
+    "label": "When speed is fine",
+    "id": "not-speed",
+    "h2": "When speed is not your problem",
+    "has_id": false
+   },
+   {
+    "label": "How to measure",
+    "id": "how-to-measure",
+    "h2": "How to measure so you do not pay for a promise",
+    "has_id": false
+   },
+   {
+    "label": "Test your site",
+    "id": "test-site",
+    "h2": "See how many seconds your site is losing",
+    "has_id": false
+   }
+  ],
+  "en/blog/why-your-website-is-slow-on-mobile": [
+   {
+    "label": "Five causes",
+    "id": "five-causes",
+    "h2": "The five causes we see most often",
+    "has_id": false
+   },
+   {
+    "label": "Check yourself",
+    "id": "check-yourself",
+    "h2": "How to check it yourself in two minutes",
+    "has_id": false
+   },
+   {
+    "label": "Fix order",
+    "id": "fix-order",
+    "h2": "What order to fix things in",
+    "has_id": false
+   },
+   {
+    "label": "What not to do",
+    "id": "what-not",
+    "h2": "What not to do",
+    "has_id": false
+   },
+   {
+    "label": "Test your site",
+    "id": "test-site",
+    "h2": "See what is slowing your site down on mobile",
+    "has_id": false
+   }
+  ],
+  "en/blog/wordpress-plugin-vulnerabilities-12-months": [
+   {
+    "label": "Where numbers come from",
+    "id": "numbers",
+    "h2": "Where the numbers come from",
+    "has_id": false
+   },
+   {
+    "label": "What it means",
+    "id": "what-it-means",
+    "h2": "What this means for a business site",
+    "has_id": false
+   },
+   {
+    "label": "15-minute plan",
+    "id": "fifteen-min",
+    "h2": "Fifteen minutes of work",
+    "has_id": false
+   },
+   {
+    "label": "Check a site",
+    "id": "check-site",
+    "h2": "Check a site now",
+    "has_id": false
+   }
+  ],
+  "en/blog/wordpress-security-settings": [
+   {
+    "label": "Ten settings",
+    "id": "ten-settings",
+    "h2": "1. Automatic updates for plugins and themes",
+    "has_id": false
+   },
+   {
+    "label": "Backups",
+    "id": "backups",
+    "h2": "5. Off-server backups – and one restore test",
+    "has_id": false
+   },
+   {
+    "label": "What not to do",
+    "id": "what-not",
+    "h2": "What not to do",
+    "has_id": false
+   },
+   {
+    "label": "One-hour plan",
+    "id": "one-hour",
+    "h2": "The one-hour plan",
+    "has_id": false
+   },
+   {
+    "label": "Check your site",
+    "id": "check-site",
+    "h2": "Check what is visible from the outside",
+    "has_id": false
+   }
+  ]
+ },
+ "skipped": {}
+}

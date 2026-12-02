@@ -25,8 +25,9 @@
 <p class="eyebrow">Blog · 26 listopada 2026 · 6 min czytania</p>
 <h1>Cztery luki w samym WordPressie na liście aktywnie wykorzystywanych. Co piąty sklep ma wersję sprzed poprawki</h1>
 <p class="lead">Wpisów o lukach w WordPressie, jego wtyczkach i motywach jest w rejestrze ponad 45 tysięcy. Na liście luk, o których wiadomo, że ktoś ich użył w ataku, znaleźliśmy osiem z nich – a cztery dotyczą samego WordPressa i wszystkie są z 2026 r. Sprawdziliśmy więc, jaką wersję WordPressa pokazuje 131 małych polskich sklepów. 105 ma wszystkie cztery poprawki. 26, czyli co piąty, działa na wersji sprzed co najmniej jednej.</p>
+<p class="postjump" role="navigation" aria-label="Na tej stronie"><a href="#skad-liczby">Skąd liczby</a><a href="#co-wynika">Co z tego wynika</a><a href="#co-sprawdzic">Co sprawdzić</a><a href="#sprawdz-strone">Sprawdź stronę</a></p>
 
-<h2>Skąd liczby</h2>
+<h2 id="skad-liczby">Skąd liczby</h2>
 <p>Zestawiliśmy dwa publiczne źródła, z których korzysta nasza <a href="/bezpieczenstwo/">baza znanych luk</a>. Pierwsze to rejestr Wordfence Intelligence: 45 029 wpisów o lukach w WordPressie, wtyczkach i motywach, z czego 42 022 mają numer CVE. Drugie to katalog KEV amerykańskiej agencji CISA, czyli lista luk, dla których agencja ma potwierdzenie użycia w atakach: 1 805 pozycji w wydaniu z 25 listopada 2026 r. Wspólnych numerów CVE jest osiem.</p>
 <p>Trzy z nich to wtyczki z lat 2019–2020 (File Manager, Duplicator, Social Warfare), jedna to biblioteka jQuery, którą rejestr przypisuje dwóm wtyczkom. Pozostałe cztery to luki w samym WordPressie, opublikowane między lipcem a październikiem 2026 r. Każda trafiła do katalogu w ciągu kilku dni od publikacji.</p>
 
@@ -57,7 +58,7 @@
 </table>
 <p>Te grupy się zawierają: wszystkie sklepy z dwóch ostatnich wierszy są też w wierszu październikowym. Jeden sklep ma wersję, której dotyczą wszystkie cztery wpisy.</p>
 
-<h2>Co z tego wynika dla firmowej strony</h2>
+<h2 id="co-wynika">Co z tego wynika dla firmowej strony</h2>
 <h3>1. Stara gałąź to nie to samo co brak poprawek</h3>
 <p>22 sklepy działają na starszych gałęziach WordPressa, od 5.4 do 7.0, i mimo to mają wszystkie cztery poprawki. WordPress wydał je także dla starych gałęzi, aż do 4.7, a wydania poprawkowe instalują się domyślnie same. Liczy się więc ostatnia liczba w numerze wersji, nie pierwsza: 6.4.15 ma poprawki, 7.1.3 nie.</p>
 <h3>2. Brak poprawek zwykle znaczy, że automat nie działa</h3>
@@ -67,7 +68,7 @@
 <h3>4. Po spóźnionej aktualizacji warto się rozejrzeć</h3>
 <p>Lipcowa para luk trafiła do katalogu CISA cztery dni po publikacji. Jeśli strona działała na wersji 6.9–7.0.1 jeszcze długo po 17 lipca, sama aktualizacja zamyka wejście, ale nie usuwa tego, co ktoś mógł wcześniej zostawić. Objawy i kolejność sprawdzania opisaliśmy w tekście <a href="/blog/strona-zhakowana-jak-poznac/">jak poznać, że strona została zhakowana</a>.</p>
 
-<h2>Co sprawdzić w dwie minuty</h2>
+<h2 id="co-sprawdzic">Co sprawdzić w dwie minuty</h2>
 <ol>
 <li><strong>Odczytaj wersję.</strong> Kokpit → Aktualizacje: na górze jest numer zainstalowanej wersji i informacja, czy jest nowsza. Bez logowania: otwórz źródło strony głównej i poszukaj słowa <code>generator</code>.</li>
 <li><strong>Porównaj ostatnią liczbę z tabelą.</strong> Dla gałęzi 7.1 bezpieczne jest 7.1.4 lub nowsze, dla 7.0 – 7.0.8, dla 6.9 – 6.9.11, dla 6.8 – 6.8.12. Dla starszych gałęzi najprościej kliknąć „Zaktualizuj” na tej samej stronie kokpitu.</li>
@@ -76,7 +77,7 @@
 </ol>
 
 <section class="fullbox" id="skan">
-<h2>Sprawdź swoją stronę – za darmo, w minutę</h2>
+<h2 id="sprawdz-strone">Sprawdź swoją stronę – za darmo, w minutę</h2>
 <p>Darmowy szybki skan Webskan odczytuje wersje WordPressa, wtyczek i motywu widoczne z zewnątrz i porównuje je z bazą 54 tys. opublikowanych luk. Do tego szybkość strony na telefonie, HTTPS, nagłówki bezpieczeństwa i podstawy SEO. Bez e-maila, bez rejestracji. Nie każda strona ujawnia wersję WordPressa – rozstrzygający jest panel administracyjny.</p>
 <form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="pl"><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="url" inputmode="url" placeholder="https://twojafirma.pl" required maxlength="500" aria-label="Adres strony"><button class="btn" type="submit">Skanuj za darmo</button></form>
 <p class="note"><a href="/#cena">Webskan Monitor</a> (49 zł/mies.) sprawdza to codziennie i wysyła alert, gdy wtyczka, motyw lub system strony ma nową lukę.</p>

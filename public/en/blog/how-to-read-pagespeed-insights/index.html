@@ -27,6 +27,7 @@
 <p class="eyebrow">Blog · 7 November 2026 · 9 min read</p>
 <h1>How to read a PageSpeed Insights report (without&nbsp;a&nbsp;developer)</h1>
 <p class="lead">You pasted your address into <a href="https://pagespeed.web.dev/" rel="noopener">pagespeed.web.dev</a>, saw a red 38 and forty lines of technical messages. This article tells you what to read in that report, in what order, and what to skip – so that after ten minutes you know whether you have a problem, how big it is and whom to give it to.</p>
+<p class="postjump" role="navigation" aria-label="On this page"><a href="#mobile">Mobile, not desktop</a><a href="#score">What the score means</a><a href="#three-numbers">The three numbers</a><a href="#what-to-skip">What to skip</a><a href="#to-do-list">To-do list</a></p>
 
 <h2>It is two reports in one</h2>
 <p>The most important thing PageSpeed does not spell out: on one page you get <strong>two different measurements</strong>, and they can contradict each other.</p>
@@ -39,10 +40,10 @@
 </table>
 <p>That is why customers can “pass” Core Web Vitals while the lab score is orange – or the other way round. Google itself says field data is a history from real devices and networks, while the lab is a controlled one-off test. <strong>For the business decision, read the top; for the to-do list, read the bottom.</strong></p>
 
-<h2>Look at “Mobile”, not “Desktop”</h2>
+<h2 id="mobile">Look at “Mobile”, not “Desktop”</h2>
 <p>The tabs at the top switch the device. The desktop score is almost always better and almost always irrelevant: most traffic to small-business sites comes from phones, Google indexes the mobile version, and the lab test simulates a weak phone on purpose. If you remember one number from the report, make it the <strong>mobile score</strong>. Why a phone differs so much from a laptop is explained in our post <a href="/en/blog/why-your-website-is-slow-on-mobile/">on slow mobile sites</a>.</p>
 
-<h2>What the 0–100 score means</h2>
+<h2 id="score">What the 0–100 score means</h2>
 <p>The big number in the circle is a weighted average of five lab measurements. According to the Lighthouse documentation (version 10 and later) the weights are:</p>
 <table class="vitals headers">
 <thead><tr><th>Metric</th><th>Weight</th><th>What the user feels</th></tr></thead>
@@ -56,7 +57,7 @@
 </table>
 <p>There are three ranges: <strong>0–49 red</strong> (poor), <strong>50–89 orange</strong> (needs improvement), <strong>90–100 green</strong> (good). Two things that will save your nerves: first, <strong>the same address run twice can give a score a few points apart</strong> – that is normal, Google's server and yours both have better and worse moments; do not react to 72 → 68. Second, a score of 100 is reserved for pages with almost no scripts; for a business site with a form, a map and analytics the realistic goal is the green range, not a perfect score.</p>
 
-<h2>The three numbers that decide Google's verdict</h2>
+<h2 id="three-numbers">The three numbers that decide Google's verdict</h2>
 <p>In the real-user section, three metrics are marked as Core Web Vitals. The “good” thresholds are the same for every site in the world:</p>
 <ul>
 <li><strong>LCP within 2.5 s</strong> – the largest element visible within two and a half seconds.</li>
@@ -81,7 +82,7 @@
 </tbody>
 </table>
 
-<h2>What you can skip</h2>
+<h2 id="what-to-skip">What you can skip</h2>
 <ul>
 <li><strong>“Estimated savings” do not add up.</strong> If five recommendations show 1.2 s + 0.8 s + 0.6 s…, it does not mean the page will be 3 s faster after all of them. Recommendations overlap; treat the numbers as an order of priority, not a promise.</li>
 <li><strong>The other three circles</strong> (accessibility, best practices, SEO) are useful but shallow automated checks of a single page. A green SEO score in PageSpeed does not mean the site ranks well – it means it has a title, a description and can be indexed.</li>
@@ -89,7 +90,7 @@
 <li><strong>The home page as the only test.</strong> Also check the offer, pricing and contact pages – that is where customers decide, and it is often worse there (galleries, maps, forms).</li>
 </ul>
 
-<h2>How to turn the report into a to-do list</h2>
+<h2 id="to-do-list">How to turn the report into a to-do list</h2>
 <ol>
 <li><strong>Record the starting point.</strong> A screenshot of the top section (real users) and the mobile score, with the date. Without it you cannot tell whether anyone improved anything.</li>
 <li><strong>Note which of the three Core Web Vitals are outside green.</strong> That defines the problem: bad LCP is usually images and server, bad INP is scripts, bad CLS is the template.</li>

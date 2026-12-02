@@ -27,8 +27,9 @@
 <p class="eyebrow">Blog · 23 November 2026 · 5 min read</p>
 <h1>11,932 WordPress plugin vulnerabilities in 12 months. One in six has no fix</h1>
 <p class="lead">“Keep your plugins updated” is the advice every WordPress site owner has heard. We counted what that advice actually covers – and what it does not. In the last 12 months, 11,932 vulnerability records were published for WordPress plugins, about 33 a day. For 2,026 of them there is still no version to update to.</p>
+<p class="postjump" role="navigation" aria-label="On this page"><a href="#numbers">Where numbers come from</a><a href="#what-it-means">What it means</a><a href="#fifteen-min">15-minute plan</a><a href="#check-site">Check a site</a></p>
 
-<h2>Where the numbers come from</h2>
+<h2 id="numbers">Where the numbers come from</h2>
 <p>This week we added Wordfence Intelligence data to our <a href="/en/security/">database of known vulnerabilities</a> – one of the most complete public registers of WordPress vulnerabilities. Each record names the plugin, the affected version range, the patched version (if there is one) and a 0–10 score. We took the records published from 23 November 2025 to 22 November 2026 that concern plugins and counted them as they stood on 23 November 2026.</p>
 
 <table class="vitals headers">
@@ -44,7 +45,7 @@
 </table>
 <p>The remaining 9% need no account but do need someone – usually a logged-in administrator – to click a planted link.</p>
 
-<h2>What this means for a business site</h2>
+<h2 id="what-it-means">What this means for a business site</h2>
 <h3>1. Updating does not fix one vulnerability in six</h3>
 <p>2,026 records, or 17%, have no patched version. They concern 1,750 plugins. These are typically plugins abandoned by their author or closed in the WordPress directory: the admin panel shows no update for them, so the site looks maintained while the vulnerable code keeps running. The only way out is to deactivate and delete the plugin, or replace it with another one.</p>
 <h3>2. Almost half need no account at all</h3>
@@ -54,7 +55,7 @@
 <h3>4. Most records are “medium”, not critical</h3>
 <p>542 records (5%) score 9.0 or higher. The most common type is cross-site scripting (XSS) – 3,732 records, 31% – followed by missing authorization: 2,883 records, 24%. SQL injection, which allows reading the database, accounts for 960 records (8%).</p>
 
-<h2>Fifteen minutes of work</h2>
+<h2 id="fifteen-min">Fifteen minutes of work</h2>
 <ol>
 <li><strong>Open the plugin list and delete what is not used.</strong> A deactivated plugin still sits on the server and its files can often be reached from outside. Fewer plugins means fewer records that will ever concern the site.</li>
 <li><strong>Turn on automatic plugin updates.</strong> In the admin panel: Plugins → the “Automatic Updates” column. A fix installed on release day closes the window in which automated tools look for old versions.</li>
@@ -65,7 +66,7 @@
 <p>One more thing an update does not guarantee: a fresh copy of the libraries the author bundled into the plugin. On 29 November 2026 we read the packages of 1,865 WordPress.org plugins that bundle the Freemius SDK; 61% had no copy as new as the library's 22 October security release. <a href="/en/research/freemius-sdk-versions/">The full study, with method and data</a>.</p>
 
 <section class="fullbox">
-<h2>Check a site now</h2>
+<h2 id="check-site">Check a site now</h2>
 <p>The free Webskan quick scan reads the versions of WordPress, plugins and the theme that are visible from outside and compares them with 54,000 published vulnerabilities – along with mobile speed, HTTPS, security headers and basic SEO. No sign-up. Not every plugin is visible from outside; the admin panel has the authoritative list.</p>
 <form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="en"><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="url" inputmode="url" placeholder="https://yourproject.com" required maxlength="500" aria-label="Website address"><button class="btn" type="submit">Scan for free</button></form>
 <p class="note"><a href="/en/#pricing">Webskan Monitor</a> ($15/month) repeats the check every day and sends an alert when a plugin or the CMS gets a new vulnerability.</p>

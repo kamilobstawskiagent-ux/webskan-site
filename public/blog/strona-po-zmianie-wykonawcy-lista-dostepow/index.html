@@ -25,12 +25,13 @@
 <p class="eyebrow">Blog · 7 listopada 2026 · 10 min czytania</p>
 <h1>Strona po zmianie wykonawcy: lista dostępów, które musisz mieć (i jak sprawdzić, czy je masz)</h1>
 <p class="lead">Scenariusz powtarza się co tydzień: agencja podnosi cenę albo przestaje odbierać telefon, freelancer wyjeżdża, wspólnik odchodzi z firmy – i nagle okazuje się, że domena jest zarejestrowana na jego nazwisko, hosting opłacany z jego karty, a hasło administratora zna tylko on. Strona „jest Twoja”, bo to Ty za nią płacisz, ale nie masz do niej żadnego klucza. Ten tekst to lista kluczy: dziewięć warstw dostępu, które musisz mieć niezależnie od tego, kto stronę robi i utrzymuje, test na 15 minut, który pokazuje, których brakuje, i procedura przejęcia, gdy współpraca się kończy.</p>
+<p class="postjump" role="navigation" aria-label="Na tej stronie"><a href="#dziewiec-warstw">Dziewięć warstw</a><a href="#domena">Domena</a><a href="#czyja-strona">Czyja to strona</a><a href="#jak-przejac">Jak przejąć dostępy</a><a href="#test">Test na 15 minut</a></p>
 <p class="note">To nie jest porada prawna. Fragment o prawie autorskim opisuje stan prawny na listopad 2026 r. w uproszczeniu; w sporze z wykonawcą skonsultuj się z prawnikiem.</p>
 
 <h2>Mieć stronę a mieć dostęp do strony</h2>
 <p>Strona firmowa to nie jedna rzecz, tylko stos usług od różnych dostawców, z których każda ma własne konto, własne hasło i własnego „właściciela” w systemie. Kiedy wszystko działa, tego nie widać. Widać dopiero wtedy, gdy trzeba coś zmienić bez udziału osoby, która to konfigurowała. Zasada, która porządkuje całą resztę: <strong>każde konto, od którego zależy strona, powinno być założone na adres e-mail Twojej firmy i opłacane z Twojego konta</strong>. Wykonawca dostaje do niego dostęp – jako użytkownik, manager, współpracownik – a nie odwrotnie. Jeżeli dziś jest odwrotnie, to nie znaczy, że wykonawca jest nieuczciwy. Znaczy tylko, że przy rozstaniu każda z tych usług będzie wymagała jego dobrej woli.</p>
 
-<h2>Dziewięć warstw dostępu</h2>
+<h2 id="dziewiec-warstw">Dziewięć warstw dostępu</h2>
 <table class="vitals headers">
 <thead><tr><th>Warstwa</th><th>Co powinno być Twoje</th><th>Jak sprawdzić</th></tr></thead>
 <tbody>
@@ -46,7 +47,7 @@
 </tbody>
 </table>
 
-<h2>Domena: jedyna warstwa, której nie da się odbudować</h2>
+<h2 id="domena">Domena: jedyna warstwa, której nie da się odbudować</h2>
 <p>Hosting można zmienić w dzień, CMS zainstalować od nowa, konto Google założyć w pięć minut. Domeny nie da się „założyć od nowa” – jeśli abonentem jest ktoś inny, to on decyduje, dokąd prowadzi adres z Twoich wizytówek, i on dostaje przypomnienia o odnowieniu. Dlatego to pierwsza rzecz do sprawdzenia.</p>
 <ul>
 <li><strong>Abonent to ten, kto jest wpisany w rejestrze</strong>, nie ten, kto płaci faktury. Dla domen .pl rejestr prowadzi NASK i – jak pisze na swojej stronie – zmiany dotyczące domeny wykonuje się wyłącznie na wniosek abonenta. Przeniesienie obsługi do innego rejestratora wymaga kodu <strong>authinfo</strong>, który abonent pobiera od obecnego rejestratora, i potwierdzenia linkiem z e-maila wysłanego do abonenta; sam transfer nie zmienia abonenta, zmienia tylko firmę obsługującą domenę. Jeśli abonentem jest wykonawca, bez jego udziału nie ruszysz ani obsługi, ani danych abonenta.</li>
@@ -62,10 +63,10 @@
 <h2>Google: kto jest właścicielem, a kto tylko użytkownikiem</h2>
 <p>W Search Console właścicielem jest każdy, kto zweryfikował stronę – tagiem w kodzie, rekordem DNS albo plikiem na serwerze – i może dodawać innych. Google pisze to wprost: żeby usunąć zweryfikowanego właściciela, trzeba usunąć jego znacznik ze strony – inaczej „usunięty właściciel będzie mógł ponownie zweryfikować własność”. Listę użytkowników i nieużywane znaczniki znajdziesz w Ustawieniach, w sekcji „Użytkownicy i uprawnienia” (widzą ją tylko właściciele); jeśli weryfikacja szła przez Analytics lub Tag Managera, trzeba odebrać uprawnienia także tam. W Profilu Firmy w Google (wizytówka w Mapach) są właściciele i menedżerowie: menedżer robi prawie wszystko, ale nie może dodawać ani usuwać użytkowników, a usuwać innych właścicieli mogą tylko właściciele. Profil ma dokładnie jednego właściciela głównego, który może przekazać tę rolę dalej – upewnij się, że to konto firmy, nie agencji marketingowej sprzed trzech lat. Analytics i Tag Manager mają własne listy użytkowników z rolą administratora; przejrzyj je przy okazji. Jak sprawdzić, czy wizytówka i strona mówią to samo, opisaliśmy <a href="/blog/profil-firmy-w-google-a-strona/">osobno</a>.</p>
 
-<h2>Czyja to właściwie strona? Prawo autorskie w trzech zdaniach</h2>
+<h2 id="czyja-strona">Czyja to właściwie strona? Prawo autorskie w trzech zdaniach</h2>
 <p>Zapłacenie faktury za „wykonanie strony” nie przenosi automatycznie praw autorskich do projektu graficznego, kodu motywu czy tekstów. Ustawa o prawie autorskim wymaga, by umowa o przeniesienie autorskich praw majątkowych była zawarta <strong>na piśmie pod rygorem nieważności</strong> i wymieniała <strong>pola eksploatacji</strong>, których dotyczy; jeśli z umowy nie wynika wyraźnie, że prawa przechodzą, przyjmuje się, że wykonawca udzielił jedynie <strong>licencji</strong> – a licencja, w której nie postanowiono inaczej, uprawnia do korzystania z utworu przez pięć lat. W praktyce: bez pisemnego zapisu o przeniesieniu praw możesz używać strony, ale jej przerobienie przez kogoś innego, przeniesienie na nowy motyw z zachowaniem grafik czy użycie projektu w innym miejscu może wymagać zgody byłego wykonawcy. Do tego dochodzą <strong>zdjęcia stockowe i czcionki</strong> – licencje bywają kupione na konto agencji i obejmują „jej klientów” tylko na czas współpracy. Przy nowej umowie wpisz przeniesienie praw (albo szeroką licencję) do kodu i grafik, przekazanie plików źródłowych i listę licencji zewnętrznych. Przy starej – zapytaj, co dokładnie jest w umowie, zanim zaczniesz przebudowę.</p>
 
-<h2>Jak przejąć dostępy bez wojny</h2>
+<h2 id="jak-przejac">Jak przejąć dostępy bez wojny</h2>
 <ol>
 <li><strong>Zrób listę z tabeli powyżej</strong>, zanim powiesz wykonawcy o rozstaniu. Wypełnij to, co wiesz; resztę oznacz jako „do przekazania”.</li>
 <li><strong>Poproś o przekazanie, nie o hasła.</strong> Do każdej usługi niech wykonawca doda Twoje firmowe konto z najwyższą rolą (właściciel / administrator / abonent). Przekazywanie haseł e-mailem to zły pomysł z obu stron: Ty nie wiesz, kto jeszcze je zna, on nie ma dowodu, że je oddał.</li>
@@ -75,7 +76,7 @@
 </ol>
 <p>Gdy wykonawca nie współpracuje, kolejność działań wynika z warstw: jeśli domena jest Twoja, masz w ręku najważniejszy klucz – możesz przekierować ją na nowy hosting, odzyskać dostęp do kont Google przez e-mail w domenie i odbudować resztę. Jeśli domena jest na niego, zacznij od pisemnego wezwania do zmiany abonenta (umowa, faktury i korespondencja pokazujące, że domena była kupowana dla Twojej firmy, są tu dowodem) i rozmowy z rejestratorem o procedurze sporu. Hosting i CMS odtworzysz z kopii – o ile ją masz; dlatego punkt 5 tabeli nie jest opcjonalny.</p>
 
-<h2>Test na 15 minut</h2>
+<h2 id="test">Test na 15 minut</h2>
 <ul>
 <li>Sprawdź WHOIS swojej domeny: rejestrator, data wygaśnięcia. Zaloguj się do panelu rejestratora. Jeśli nie wiesz, gdzie – to już jest wynik testu.</li>
 <li>Otwórz ostatnią fakturę za hosting. Kto jest nabywcą? Czy znasz adres panelu?</li>

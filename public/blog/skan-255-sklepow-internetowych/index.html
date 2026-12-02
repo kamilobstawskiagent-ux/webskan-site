@@ -25,12 +25,13 @@
 <p class="eyebrow">Blog · 12 listopada 2026 · 7 min czytania</p>
 <h1>Przeskanowaliśmy 255 małych sklepów internetowych: co się psuje najczęściej</h1>
 <p class="lead">W trzy dni (9–11 listopada 2026) zmierzyliśmy strony główne 255 małych polskich sklepów internetowych tym samym narzędziem, z tego samego komputera i w tych samych warunkach. Wynik jest laboratoryjny, ale porównanie między sklepami jest uczciwe – i mało pocieszające: mediana szybkości na telefonie to 58/100, główna treść pojawia się po 8 sekundach, a co jedenasty sklep ma w internecie plik, którego nie powinien tam mieć.</p>
+<p class="postjump" role="navigation" aria-label="Na tej stronie"><a href="#szybkosc">Szybkość</a><a href="#bezpieczenstwo">Bezpieczeństwo</a><a href="#dostepnosc">Dostępność</a><a href="#do-sprawdzenia">Do sprawdzenia dziś</a><a href="#sprawdz-sklep">Sprawdź swój sklep</a></p>
 
 <h2>Metoda w trzech zdaniach</h2>
 <p>Każdy sklep dostał ten sam pomiar strony głównej: Lighthouse w prawdziwej przeglądarce Chrome z symulacją telefonu i łącza 4G (tak liczy też Google PageSpeed Insights w trybie „laboratoryjnym”), plus kilkanaście sprawdzeń nagłówków HTTP, przekierowań, certyfikatu, HTML i publicznie dostępnych plików. Do zestawienia weszły tylko sklepy, dla których Lighthouse zdołał wystawić pełną ocenę – 255 z około 290 zmierzonych. Próba to małe sklepy z kilkudziesięciu nisz (zoo, kawa i herbata, kosmetyki, ogród, zabawki, sport, zdrowa żywność, rękodzieło, części i narzędzia) na WooCommerce, PrestaShop, Shopify i własnych silnikach; nie jest to próba reprezentatywna dla całego polskiego e-commerce, tylko obraz tego, jak wygląda typowy mały sklep.</p>
 <p>Wynik laboratoryjny oznacza, że u prawdziwych klientów (szybszy telefon, Wi-Fi, pamięć podręczna) bywa lepiej, a na słabym telefonie w terenie – gorzej. Kolejność sklepów od najszybszego do najwolniejszego się od tego nie zmienia.</p>
 
-<h2>Szybkość: mediana 58/100, główna treść po 8 sekundach</h2>
+<h2 id="szybkosc">Szybkość: mediana 58/100, główna treść po 8 sekundach</h2>
 <table class="vitals headers">
 <thead><tr><th>Pomiar (telefon, 4G)</th><th>Wynik</th></tr></thead>
 <tbody>
@@ -47,7 +48,7 @@
 </table>
 <p>Google uznaje LCP do 2,5 s za dobre, a powyżej 4 s za słabe. Trzy czwarte sklepów z próby jest w tej drugiej grupie – klient na telefonie przez kilka sekund patrzy na pustą stronę albo na sam pasek z logo. W naszym doświadczeniu najgorsze wyniki rzadko wynikają z samej platformy; częściej z liczby wtyczek, sliderów ze zdjęciami w pełnej rozdzielczości i skryptów marketingowych ładowanych na starcie (więcej w tekście <a href="/blog/dlaczego-strona-jest-wolna-na-telefonie/">Dlaczego strona jest wolna na telefonie</a>).</p>
 
-<h2>Bezpieczeństwo: nagłówki prawie u nikogo, pliki, których nie powinno być widać, u co jedenastego</h2>
+<h2 id="bezpieczenstwo">Bezpieczeństwo: nagłówki prawie u nikogo, pliki, których nie powinno być widać, u co jedenastego</h2>
 <table class="vitals headers">
 <thead><tr><th>Sprawdzenie</th><th>Sklepy z problemem</th></tr></thead>
 <tbody>
@@ -86,10 +87,10 @@
 </table>
 <p>Żadna z tych pozycji sama nie decyduje o pozycji w Google, ale razem mówią, czy ktokolwiek zaglądał do strony od strony technicznej po jej wdrożeniu. Sklep bez tytułu strony głównej albo bez meta viewport to zwykle sklep, który od wdrożenia nikt nie otworzył w narzędziach dla programistów.</p>
 
-<h2>Dostępność: dwie trzecie poniżej 90/100</h2>
+<h2 id="dostepnosc">Dostępność: dwie trzecie poniżej 90/100</h2>
 <p>169 sklepów (66 %) ma ocenę dostępności Lighthouse poniżej 90. To automatyczny pomiar (kontrast, etykiety pól, nazwy linków i przycisków, kolejność nagłówków), który wyłapuje tylko część barier – ale od czerwca 2025 r. część sklepów internetowych podlega ustawie o dostępności (EAA), więc warto wiedzieć, od czego się zaczyna; piszemy o tym w tekście <a href="/blog/dostepnosc-strony-a-prawo-eaa/">Dostępność strony a prawo</a>.</p>
 
-<h2>Trzy rzeczy do sprawdzenia dziś we własnym sklepie</h2>
+<h2 id="do-sprawdzenia">Trzy rzeczy do sprawdzenia dziś we własnym sklepie</h2>
 <ol>
 <li><strong>Szybkość na telefonie.</strong> Wpisz adres sklepu w <a href="https://pagespeed.web.dev/" rel="noopener">PageSpeed Insights</a> i spójrz na LCP w zakładce „Telefon”. Poniżej 2,5 s – dobrze; powyżej 4 s – klienci czekają na pustą stronę. Jak czytać resztę raportu: <a href="/blog/jak-czytac-raport-pagespeed/">Jak czytać raport PageSpeed</a>.</li>
 <li><strong>Przekierowanie i HSTS.</strong> Wpisz w przeglądarce adres z <code>http://</code> – powinien natychmiast zmienić się na <code>https://</code>. Czy serwer wysyła HSTS, sprawdzisz w darmowym skanie poniżej albo w narzędziach dla programistów (zakładka Sieć → nagłówek <code>Strict-Transport-Security</code>).</li>
@@ -97,7 +98,7 @@
 </ol>
 
 <section class="fullbox">
-<h2>Ten sam pomiar dla Twojego sklepu – za darmo</h2>
+<h2 id="sprawdz-sklep">Ten sam pomiar dla Twojego sklepu – za darmo</h2>
 <p>Darmowy szybki skan Webskan to dokładnie ten pomiar, którym zmierzyliśmy 255 sklepów: Lighthouse na telefonie, przekierowanie i HSTS, nagłówki bezpieczeństwa, publicznie dostępne pliki, podstawy SEO. Bez e-maila, bez rejestracji, wynik w ok. 30–60 sekund.</p>
 <form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="pl"><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="url" inputmode="url" placeholder="https://twojsklep.pl" required maxlength="500" aria-label="Adres strony"><button class="btn" type="submit">Skanuj za darmo</button></form>
 <p class="note">Szybki skan patrzy tylko na stronę główną. <a href="/#cena">Audyt pogłębiony</a> (249 zł) sprawdza do 30 podstron i do 500 linków, ścieżkę do koszyka w prawdziwej przeglądarce mobilnej, dostępność i bezpieczeństwo całej witryny – z ponownym sprawdzeniem po poprawkach i 30 dniami <a href="/#cena">Webskan Monitora</a> w cenie.</p>

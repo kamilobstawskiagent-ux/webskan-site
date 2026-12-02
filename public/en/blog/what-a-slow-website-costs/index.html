@@ -27,6 +27,7 @@
 <p class="eyebrow">Blog · 7 November 2026 · 8 min read</p>
 <h1>What a slow website costs you: the numbers to know before you pay for optimisation</h1>
 <p class="lead">“The site works, customers call – why should I pay to make it faster?” That is a fair question, and it deserves an answer in money, not in PageSpeed points. Below are four studies that actually measured the effect of speed on sales, four ways a slow site leaks money, and a simple calculation you can do for your own business in five minutes. No promises of “+300% conversions”.</p>
+<p class="postjump" role="navigation" aria-label="On this page"><a href="#doors">Where money leaks</a><a href="#work-it-out">Work it out</a><a href="#not-speed">When speed is fine</a><a href="#how-to-measure">How to measure</a><a href="#test-site">Test your site</a></p>
 
 <h2>What has actually been measured</h2>
 <p>The web is full of speed statistics, most of them copied third-hand. The four below come from studies you can open yourself (links at the end). Each has limitations, and we state them.</p>
@@ -41,7 +42,7 @@
 </table>
 <p>The common thread: <strong>none of these studies talks about “doubling your sales”</strong>. They talk about a few to a dozen percent at each step – but those percentages apply to every visit, every day, with no extra advertising budget.</p>
 
-<h2>Four doors the money leaves through</h2>
+<h2 id="doors">Four doors the money leaves through</h2>
 <h3>1. Bounces before the page even appears</h3>
 <p>The simplest loss to understand and the hardest to see in your statistics: a person who closed the tab after two seconds of white screen often <strong>never shows up in Google Analytics</strong>, because the analytics script had not loaded yet. Your reports show the traffic that survived. If you paid for that click in an ad, you paid for nothing.</p>
 <h3>2. Abandoned forms and carts</h3>
@@ -51,7 +52,7 @@
 <h3>4. More expensive ads</h3>
 <p>Google Ads rates “landing page experience” as part of the Quality Score, and load time is one of the factors it considers. A lower Quality Score means a higher bid for the same position. Add door number 1: some of the clicks you pay for end on a white screen. If you spend a few thousand a month on ads, a slow landing page is a real cost, not a theory.</p>
 
-<h2>Work it out for your own site</h2>
+<h2 id="work-it-out">Work it out for your own site</h2>
 <p>You do not need studies – you need three numbers of your own. Take them from Google Analytics or your shop's dashboard:</p>
 <ol>
 <li><strong>Visits per month</strong> (sessions), ideally from phones only.</li>
@@ -61,7 +62,7 @@
 <p>An example for a service business (illustrative numbers): 3,000 mobile visits a month, 2% leave an enquiry, that is 60 enquiries; one in five becomes a job worth $800. That is <strong>12 jobs and $9,600 a month</strong> from the website. If the site loads in 5 s today and in 2 s after the fixes, the studies above suggest a conversion lift of tens of percent. Assume a cautious <strong>+20%</strong>: two or three more jobs, so <strong>$1,600–2,400 a month</strong>, year after year. For a shop with 20,000 visits and a $45 basket the same arithmetic gives five-figure sums per year.</p>
 <p>Now the other side of the equation. Typical fixes on a small-business site are a few hours of a developer's time (images, plugins, caching), sometimes a hosting change for a modest yearly fee, rarely a rebuild of the theme. If the yearly gain in the first column is several times the cost in the second – and with any meaningful traffic it usually is – the decision makes itself. If it is not, read on.</p>
 
-<h2>When speed is not your problem</h2>
+<h2 id="not-speed">When speed is not your problem</h2>
 <ul>
 <li><strong>The site gets 100 visits a month.</strong> Even doubling conversion adds one enquiry. Visibility and content first, speed later.</li>
 <li><strong>The site has no reason to be fast.</strong> No form, the phone number as an image, an offer from three years ago – faster loading will not fix a visitor who does not know what to do next.</li>
@@ -69,7 +70,7 @@
 <li><strong>Your PageSpeed score is 85, not 25.</strong> The difference between 85 and 100 is invisible to customers. Do not pay to chase a perfect score.</li>
 </ul>
 
-<h2>How to measure so you do not pay for a promise</h2>
+<h2 id="how-to-measure">How to measure so you do not pay for a promise</h2>
 <ol>
 <li><strong>Before you commission anything</strong>, record a <a href="https://pagespeed.web.dev/" rel="noopener">PageSpeed Insights</a> result for the home page and your main offer page – the “Mobile” tab. If you see the “Discover what your real users are experiencing” section, screenshot it: that is data from your customers' phones over the last 28 days, and it is what counts for Google.</li>
 <li><strong>Give the developer a list</strong>, not the word “faster”. The list should name specific files and plugins – where to get it is described in our post <a href="/en/blog/why-your-website-is-slow-on-mobile/">on slow mobile sites</a>.</li>
@@ -78,7 +79,7 @@
 </ol>
 
 <section class="fullbox">
-<h2>See how many seconds your site is losing</h2>
+<h2 id="test-site">See how many seconds your site is losing</h2>
 <p>The free Webskan quick scan measures your page the way a customer's phone sees it (Lighthouse mobile) and, next to the performance score, shows the most important security and SEO problems. No e-mail, no sign-up, results in about 30 seconds.</p>
 <form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="en"><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="url" inputmode="url" placeholder="https://yourcompany.com" required maxlength="500" aria-label="Website address"><button class="btn" type="submit">Scan for free</button></form>
 <p class="note">Need a list for your developer and a “before and after” measurement? The <a href="/en/#pricing">in-depth Webskan audit</a> ($69) checks mobile and desktop performance with the exact files to fix, plus technical SEO, security, accessibility and broken links. A re-check after your fixes – the “after” measurement – and 30 days of Webskan Monitor are included.</p>

@@ -27,12 +27,13 @@
 <p class="eyebrow">Blog · 5 listopada 2026 · 7 min czytania</p>
 <h1>Dlaczego strona jest wolna na telefonie (i&nbsp;co z&nbsp;tym zrobić)</h1>
 <p class="lead">„U mnie działa szybko” – to najczęstsza reakcja właściciela, który widzi czerwony wynik w PageSpeed. I zwykle to prawda: na służbowym laptopie, po światłowodzie, z otwartą już wcześniej stroną w pamięci podręcznej. Klient otwiera tę samą stronę na trzyletnim telefonie, w tramwaju, pierwszy raz. Ten tekst tłumaczy, skąd bierze się różnica, co najczęściej psuje wynik na firmowych stronach i od czego zacząć naprawy.</p>
+<p class="postjump" role="navigation" aria-label="Na tej stronie"><a href="#piec-przyczyn">Pięć przyczyn</a><a href="#sprawdz-sam">Sprawdź sam</a><a href="#kolejnosc">Kolejność napraw</a><a href="#czego-nie-robic">Czego nie robić</a><a href="#sprawdz-strone">Sprawdź stronę</a></p>
 
 <h2>Telefon to nie mały laptop</h2>
 <p>Różnica bierze się z trzech rzeczy naraz. Po pierwsze <strong>procesor</strong>: przeciętny telefon z Androida ze średniej półki wykonuje skrypty strony 4–8 razy wolniej niż laptop. Każdy slider, licznik odwiedzin, czat i wtyczka do ciasteczek to kod, który telefon musi „przeżuć”, zanim pozwoli cokolwiek kliknąć. Po drugie <strong>sieć</strong>: 4G w centrum miasta bywa szybkie, ale ma duże opóźnienia i wahania – każdy kolejny plik do pobrania to osobne oczekiwanie. Po trzecie <strong>pierwsze wejście</strong>: Ty masz stronę w pamięci przeglądarki, klient pobiera wszystko od zera.</p>
 <p>Google o tym wie, dlatego od 2018 r. ocenia strony w wersji mobilnej (mobile-first indexing), a w <a href="/blog/core-web-vitals-po-ludzku/">Core Web Vitals</a> liczą się przede wszystkim pomiary z prawdziwych telefonów użytkowników. Wynik „na komputerze” w PageSpeed jest miły dla oka, ale o pozycji i konwersji decyduje ten drugi.</p>
 
-<h2>Pięć przyczyn, które widzimy najczęściej</h2>
+<h2 id="piec-przyczyn">Pięć przyczyn, które widzimy najczęściej</h2>
 <p>Poniższa lista to nie teoria, tylko to, co regularnie wychodzi w naszych skanach stron firm usługowych, sklepów i gabinetów. Kolejność według częstości.</p>
 <table class="vitals headers">
 <thead><tr><th>Przyczyna</th><th>Jak poznać w PageSpeed</th><th>Co zrobić</th><th>Kto to robi</th></tr></thead>
@@ -46,7 +47,7 @@
 </table>
 <p>Prawie zawsze występują razem. Typowa firmowa strona z kreatora ma nagłówek ze zdjęciem 2 MB, osiem wtyczek, trzy czcionki i osadzoną mapę – i ładuje się na telefonie 7–9 sekund, choć na laptopie właściciela wygląda w porządku.</p>
 
-<h2>Jak to sprawdzić samemu w dwie minuty</h2>
+<h2 id="sprawdz-sam">Jak to sprawdzić samemu w dwie minuty</h2>
 <ol>
 <li>Wejdź na <a href="https://pagespeed.web.dev/" rel="noopener">pagespeed.web.dev</a>, wklej adres i poczekaj na wynik. Patrz na zakładkę <strong>„Telefon”</strong>, nie „Komputer”.</li>
 <li>Jeśli u góry jest sekcja „Co odczuwają prawdziwi użytkownicy” – to pomiary z telefonów Twoich klientów z ostatnich 28 dni. To one liczą się dla Google. Jeśli jej nie ma, strona ma za mały ruch i zostaje pomiar laboratoryjny poniżej.</li>
@@ -55,7 +56,7 @@
 </ol>
 <p>Nasz <a href="/">darmowy szybki skan</a> robi to samo w jednym kroku (pomiar mobilny Lighthouse) i dokłada sprawdzenia bezpieczeństwa i SEO, o których PageSpeed nie mówi.</p>
 
-<h2>W jakiej kolejności naprawiać</h2>
+<h2 id="kolejnosc">W jakiej kolejności naprawiać</h2>
 <p>Jeśli budżet jest ograniczony – a zwykle jest – kolejność ma znaczenie. Oto ta, która w praktyce daje najwięcej za najmniej:</p>
 <ol>
 <li><strong>Obrazy.</strong> Najtańsza naprawa z największym efektem. Samo zmniejszenie zdjęcia nagłówka z 3 MB do 150 kB potrafi skrócić czas ładowania o 2–4 sekundy na 4G.</li>
@@ -65,7 +66,7 @@
 <li><strong>Hosting.</strong> Dopiero gdy po powyższych TTFB nadal przekracza sekundę. Zmiana hostingu bez punktów 1–4 zwykle niewiele daje.</li>
 </ol>
 
-<h2>Czego nie robić</h2>
+<h2 id="czego-nie-robic">Czego nie robić</h2>
 <ul>
 <li><strong>Nie kupuj „wtyczki do przyspieszania” w ciemno.</strong> Dobre wtyczki cache pomagają, ale nie naprawią 4-megabajtowego zdjęcia ani dwudziestu skryptów. Najpierw diagnoza, potem narzędzie.</li>
 <li><strong>Nie goń za setką.</strong> Różnica między 92 a 100 punktów jest dla klienta niezauważalna; różnica między 35 a 75 – ogromna. Celem jest zielony zakres Core Web Vitals, nie idealny wynik.</li>
@@ -74,7 +75,7 @@
 </ul>
 
 <section class="fullbox">
-<h2>Sprawdź, co spowalnia Twoją stronę na telefonie</h2>
+<h2 id="sprawdz-strone">Sprawdź, co spowalnia Twoją stronę na telefonie</h2>
 <p>Darmowy szybki skan Webskan mierzy stronę tak, jak widzi ją telefon klienta (Lighthouse mobile), i pokazuje najważniejsze problemy obok sprawdzeń bezpieczeństwa i SEO. Bez e-maila, bez rejestracji, wynik w ok. 30 sekund.</p>
 <form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="pl"><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="url" inputmode="url" placeholder="https://twojafirma.pl" required maxlength="500" aria-label="Adres strony"><button class="btn" type="submit">Skanuj za darmo</button></form>
 <p class="note">Potrzebujesz gotowej listy dla webmastera z priorytetami i szacunkiem efektu? <a href="/#cena">Audyt pogłębiony Webskan</a> (249 zł, z ponownym sprawdzeniem po poprawkach) obejmuje wydajność na telefonie i komputerze, konkretne pliki do poprawy, a do tego SEO techniczne, bezpieczeństwo, dostępność i zepsute linki – w jednym raporcie PDF, zwykle w ciągu 1–2 godzin.</p>

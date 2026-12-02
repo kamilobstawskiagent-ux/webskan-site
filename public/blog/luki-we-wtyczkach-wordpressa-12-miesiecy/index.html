@@ -25,8 +25,9 @@
 <p class="eyebrow">Blog · 23 listopada 2026 · 5 min czytania</p>
 <h1>11 932 luki we wtyczkach WordPressa w 12 miesięcy. Na co szóstą nie ma poprawki</h1>
 <p class="lead">„Aktualizuj wtyczki” słyszał każdy właściciel strony na WordPressie. Policzyliśmy, przed czym ta rada naprawdę chroni – i przed czym nie. W ciągu ostatnich 12 miesięcy opublikowano 11 932 wpisy o lukach we wtyczkach WordPressa, średnio 33 dziennie. Dla 2 026 z nich do dziś nie ma wersji, do której można by zaktualizować.</p>
+<p class="postjump" role="navigation" aria-label="Na tej stronie"><a href="#skad-liczby">Skąd liczby</a><a href="#co-wynika">Co z tego wynika</a><a href="#co-zrobic">Co zrobić</a><a href="#sprawdz-strone">Sprawdź stronę</a></p>
 
-<h2>Skąd liczby</h2>
+<h2 id="skad-liczby">Skąd liczby</h2>
 <p>Do naszej <a href="/bezpieczenstwo/">bazy znanych luk</a> dołączyliśmy w tym tygodniu dane Wordfence Intelligence – jeden z najpełniejszych publicznych rejestrów luk w WordPressie. Każdy wpis podaje wtyczkę, zakres podatnych wersji, wersję z poprawką (jeśli jest) i ocenę w skali 0–10. Wzięliśmy wpisy opublikowane od 23 listopada 2025 r. do 22 listopada 2026 r., które dotyczą wtyczek, i policzyliśmy je według stanu z 23 listopada 2026 r.</p>
 
 <table class="vitals headers">
@@ -42,7 +43,7 @@
 </table>
 <p>Pozostałe 9 % wpisów nie wymaga konta, ale wymaga, żeby ktoś – zwykle zalogowany administrator – kliknął podstawiony link.</p>
 
-<h2>Co z tego wynika dla firmowej strony</h2>
+<h2 id="co-wynika">Co z tego wynika dla firmowej strony</h2>
 <h3>1. Sama aktualizacja nie załatwia co szóstej luki</h3>
 <p>2 026 wpisów, czyli 17 %, nie ma wersji z poprawką. Dotyczą 1 750 wtyczek. Zwykle to wtyczki porzucone przez autora albo wycofane z katalogu WordPressa: panel administracyjny nie pokaże przy nich żadnej aktualizacji, więc strona wygląda na zadbaną, a podatny kod dalej na niej działa. Jedyne wyjście to wyłączyć taką wtyczkę i usunąć ją albo zastąpić inną.</p>
 <h3>2. Prawie połowa nie wymaga żadnego konta</h3>
@@ -52,7 +53,7 @@
 <h3>4. Najwięcej jest luk „średnich”, nie krytycznych</h3>
 <p>Ocenę 9,0 lub wyższą mają 542 wpisy (5 %). Najczęstszy rodzaj to wstrzyknięcie skryptu (XSS) – 3 732 wpisy, 31 % – a drugi to brak kontroli uprawnień: 2 883 wpisy, 24 %. Wstrzyknięcie SQL, które pozwala czytać bazę danych, to 960 wpisów (8 %). Jak czytać pojedynczy wpis i ocenić, czy dotyczy Twojej strony, opisaliśmy w tekście <a href="/blog/luka-we-wtyczce-wordpress-jak-czytac-cve/">o czytaniu wpisów CVE</a>.</p>
 
-<h2>Co zrobić w kwadrans</h2>
+<h2 id="co-zrobic">Co zrobić w kwadrans</h2>
 <ol>
 <li><strong>Otwórz listę wtyczek i usuń nieużywane.</strong> Wyłączona wtyczka nadal leży na serwerze i jej pliki bywają dostępne z zewnątrz. Mniej wtyczek to mniej wpisów, które kiedykolwiek będą Cię dotyczyć.</li>
 <li><strong>Włącz automatyczne aktualizacje wtyczek.</strong> W panelu: Wtyczki → kolumna „Automatyczne aktualizacje”. Poprawka wgrana w dniu wydania zamyka okno, w którym automaty szukają starych wersji.</li>
@@ -62,7 +63,7 @@
 <p>Więcej ustawień, które ograniczają skutki luki, zanim wyjdzie poprawka, jest w tekście <a href="/blog/wordpress-10-ustawien-bezpieczenstwa/">10 ustawień bezpieczeństwa WordPressa</a>.</p>
 
 <section class="fullbox" id="skan">
-<h2>Sprawdź swoją stronę – za darmo, w minutę</h2>
+<h2 id="sprawdz-strone">Sprawdź swoją stronę – za darmo, w minutę</h2>
 <p>Darmowy szybki skan Webskan odczytuje wersje WordPressa, wtyczek i motywu widoczne z zewnątrz i porównuje je z bazą 54 tys. opublikowanych luk. Do tego szybkość strony na telefonie, HTTPS, nagłówki bezpieczeństwa i podstawy SEO. Bez e-maila, bez rejestracji. Z zewnątrz nie widać wszystkich wtyczek – listę rozstrzygającą masz w panelu administracyjnym.</p>
 <form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="pl"><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="url" inputmode="url" placeholder="https://twojafirma.pl" required maxlength="500" aria-label="Adres strony"><button class="btn" type="submit">Skanuj za darmo</button></form>
 <p class="note"><a href="/#cena">Webskan Monitor</a> (49 zł/mies.) sprawdza to codziennie i wysyła alert, gdy wtyczka lub system strony ma nową lukę.</p>

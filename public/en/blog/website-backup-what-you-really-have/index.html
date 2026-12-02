@@ -27,6 +27,7 @@
 <p class="eyebrow">Blog · 7 November 2026 · 9 min read</p>
 <h1>Website backup: what you really have, what you don't, and a 15-minute check</h1>
 <p class="lead">Ask a business owner “do you have a backup of your website?” and the answer is almost always “yes”. The trouble is that “yes” usually means one of three things: “the host does backups, I think”, “the developer has the files on their laptop” or “there is a ZIP from 2023 somewhere”. None of these is a backup in the sense that saves a business after a hack, a failed update or someone deleting half the product catalogue. Below: what a backup must contain, what hosts actually promise (with quotes), how many copies to keep and where, and a 15-minute check that shows whether you have anything to go back to.</p>
+<p class="postjump" role="navigation" aria-label="On this page"><a href="#must-contain">What it must contain</a><a href="#rule-321">3-2-1 rule</a><a href="#check">15-minute check</a><a href="#questions">Questions to ask</a><a href="#quick-check">Quick check</a></p>
 
 <h2>Three things owners mistake for a backup</h2>
 <ol>
@@ -35,7 +36,7 @@
 <li><strong>“There is a ZIP on my drive.”</strong> A copy with no date, no database and no proof it even unpacks is not a backup – it is hope. The WordPress handbook recommends backing up the automatic backups “with a manual backup once in a while to guarantee that the process is working”. A backup nobody has ever opened has unknown value.</li>
 </ol>
 
-<h2>What a website backup must contain</h2>
+<h2 id="must-contain">What a website backup must contain</h2>
 <p>The WordPress documentation puts it in one sentence: “There are two parts to backing up your WordPress site: Database and Files. You need both to be able to fully restore a typical WordPress site.” The same holds for every CMS and shop platform you host yourself (Joomla, PrestaShop, WooCommerce, Magento).</p>
 <ul>
 <li><strong>The database</strong> – content, products, orders, users, plugin settings, menus. This is the part the developer usually does not have and that cannot be recreated by hand.</li>
@@ -53,7 +54,7 @@
 </ul>
 <p>The common shape: a short window, restoring takes skills or money, and responsibility for the data is yours. The WordPress handbook says the same from the other side: “Most hosts back up the entire server, including your site, but it takes time to request a copy of your site from their backups, and a speedy recovery is critical. You need to learn how to back up your own site files and restore them.”</p>
 
-<h2>The 3-2-1 rule in plain words</h2>
+<h2 id="rule-321">The 3-2-1 rule in plain words</h2>
 <p>The US cybersecurity agency CISA (formerly US-CERT) defines the 3-2-1 rule as: “3 – Keep 3 copies of any important file: 1 primary and 2 backups. 2 – Keep the files on 2 different media types to protect against different types of hazards. 1 – Store 1 copy offsite.” For a business website in 2026 that means:</p>
 <ul>
 <li><strong>3 copies:</strong> the live site on the server (primary) + an automatic backup from a plugin or the hosting panel + a copy outside the hosting account.</li>
@@ -62,7 +63,7 @@
 </ul>
 <p><strong>How often?</strong> WordPress: “For smaller websites with fewer posts, backups should be made once a week”, “for high-activity websites with a lot of posts, backups should be made daily”, and back up the database “always before an upgrade”. A simpler rule for a shop: as often as orders arrive that you cannot afford to lose. Keep “at least 3–5 recent WordPress backups” – one may be corrupted, and a hack noticed after a week needs a copy older than a week. CISA adds a line that applies to every business: “Maintain offline, encrypted backups of data and regularly test your backups.”</p>
 
-<h2>The 15-minute check: do you have anything to go back to?</h2>
+<h2 id="check">The 15-minute check: do you have anything to go back to?</h2>
 <ol>
 <li><strong>Find the latest backup (3 min).</strong> Log in to the hosting panel and look for “Backups”. If you have a backup plugin in WordPress (UpdraftPlus, BackWPup, Duplicator, Jetpack VaultPress), open its list. Write down the date of the newest copy. If there is none from today or yesterday, the check is over – you have your answer.</li>
 <li><strong>Check what is inside (5 min).</strong> Download the newest backup and unpack it. Look for two things: a database file (<code>.sql</code> or <code>.sql.gz</code>) and the uploads folder (<code>wp-content/uploads</code> or its equivalent). No <code>.sql</code> file means a backup without content or orders. Open the <code>.sql</code> file in a text editor and search for yesterday's post title or the last order number – if it is not there, the backup is old or incomplete.</li>
@@ -84,7 +85,7 @@
 </tbody>
 </table>
 
-<h2>Questions for your host and developer (copy and paste)</h2>
+<h2 id="questions">Questions for your host and developer (copy and paste)</h2>
 <ul>
 <li>How often do you back up my site and how long do you keep the copies? Do they include the database?</li>
 <li>Can I restore a backup myself from the panel, or is it a support ticket? What does it cost and how long does it take?</li>
@@ -97,7 +98,7 @@
 <p>A backup is invisible from the outside – we cannot tell whether you have one. We look at what customers and Google can see, and at what changes. The <a href="/en/#pricing">in-depth audit</a> flags server headers that reveal software versions (they make the attack that will make you need a backup easier) and publicly accessible files that should never sit under your website's address: database dumps, backup archives, configuration files and a <code>.git</code> repository – a backup inside the web root is a data leak, not a safeguard. <a href="/en/#pricing">Webskan Monitor</a> checks the site every day, stores a screenshot of the home page and compares it with yesterday's: when the site starts returning errors, shows empty content, redirects elsewhere or looks significantly different, you get an e-mail the same day – which is exactly the day a pre-incident backup still exists.</p>
 
 <section class="fullbox">
-<h2>A quick picture, free</h2>
+<h2 id="quick-check">A quick picture, free</h2>
 <p>The free Webskan quick scan checks your site the way a customer's phone sees it: certificate and https redirect, basic security headers, performance and SEO. No e-mail, no sign-up, results in about 30 seconds.</p>
 <form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="en"><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="url" inputmode="url" placeholder="https://yourcompany.com" required maxlength="500" aria-label="Website address"><button class="btn" type="submit">Scan for free</button></form>
 <p class="note">Want someone to compare your site with yesterday's every day and write only when something changes? <a href="/en/#pricing">Webskan Monitor</a> ($15/month); 30 days of Monitor included with the <a href="/en/#pricing">in-depth audit</a> ($69).</p>

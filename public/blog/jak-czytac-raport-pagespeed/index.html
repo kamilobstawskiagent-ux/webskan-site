@@ -27,6 +27,7 @@
 <p class="eyebrow">Blog · 7 listopada 2026 · 9 min czytania</p>
 <h1>Jak czytać raport PageSpeed Insights (bez&nbsp;programisty)</h1>
 <p class="lead">Wklejasz adres swojej strony w <a href="https://pagespeed.web.dev/" rel="noopener">pagespeed.web.dev</a>, widzisz czerwone 38 i czterdzieści linijek technicznych komunikatów. Ten tekst mówi, co w tym raporcie czytać, w jakiej kolejności i co spokojnie pominąć – tak, żeby po dziesięciu minutach było jasne, czy masz problem, jak duży i komu go zlecić.</p>
+<p class="postjump" role="navigation" aria-label="Na tej stronie"><a href="#telefon">Telefon, nie komputer</a><a href="#wynik">Znaczenie wyniku</a><a href="#trzy-liczby">Trzy liczby</a><a href="#co-pominac">Co pominąć</a><a href="#lista-zadan">Lista zadań</a></p>
 
 <h2>To są dwa raporty w jednym</h2>
 <p>Najważniejsza rzecz, której PageSpeed nie tłumaczy wprost: na jednej stronie dostajesz <strong>dwa różne pomiary</strong>, które potrafią sobie przeczyć.</p>
@@ -39,10 +40,10 @@
 </table>
 <p>Dlatego zdarza się, że klienci „zaliczają” Core Web Vitals, a wynik laboratoryjny jest pomarańczowy – albo odwrotnie. Google sam pisze, że dane terenowe to historia z realnych urządzeń i sieci, a laboratorium to kontrolowany, jednorazowy test. <strong>Dla decyzji biznesowej liczy się góra, dla listy zadań – dół.</strong></p>
 
-<h2>Patrz na „Telefon”, nie na „Komputer”</h2>
+<h2 id="telefon">Patrz na „Telefon”, nie na „Komputer”</h2>
 <p>Zakładki na górze raportu przełączają urządzenie. Wynik na komputerze jest prawie zawsze lepszy i prawie zawsze nieistotny: większość ruchu firmowych stron idzie z telefonów, Google indeksuje wersję mobilną, a pomiar laboratoryjny symuluje słaby telefon celowo. Jeśli chcesz zapamiętać jedną liczbę z raportu, niech to będzie <strong>wynik mobilny</strong>. Dlaczego telefon tak bardzo różni się od laptopa, opisaliśmy w tekście <a href="/blog/dlaczego-strona-jest-wolna-na-telefonie/">o wolnej stronie na telefonie</a>.</p>
 
-<h2>Co znaczy wynik 0–100</h2>
+<h2 id="wynik">Co znaczy wynik 0–100</h2>
 <p>Duża liczba w kółku to średnia ważona pięciu pomiarów laboratoryjnych. Według dokumentacji Lighthouse (wersja 10 i nowsze) wagi są takie:</p>
 <table class="vitals headers">
 <thead><tr><th>Pomiar</th><th>Waga</th><th>Co czuje użytkownik</th></tr></thead>
@@ -56,7 +57,7 @@
 </table>
 <p>Przedziały są trzy: <strong>0–49 czerwony</strong> (słabo), <strong>50–89 pomarańczowy</strong> (do poprawy), <strong>90–100 zielony</strong> (dobrze). Dwie rzeczy, które oszczędzą Ci nerwów: po pierwsze, <strong>ten sam adres uruchomiony dwa razy może dać wynik różniący się o kilka punktów</strong> – to normalne, serwer Google i Twój serwer mają lepsze i gorsze chwile; nie reaguj na różnicę 72 → 68. Po drugie, wynik 100 jest zarezerwowany dla stron prawie bez skryptów; dla firmowej strony z formularzem, mapą i analityką realnym celem jest zielony zakres, nie setka.</p>
 
-<h2>Trzy liczby, które decydują o werdykcie Google</h2>
+<h2 id="trzy-liczby">Trzy liczby, które decydują o werdykcie Google</h2>
 <p>W sekcji z danymi prawdziwych użytkowników trzy pomiary są oznaczone jako Core Web Vitals. Progi „dobry” są takie same dla wszystkich stron na świecie:</p>
 <ul>
 <li><strong>LCP do 2,5 s</strong> – największy element widoczny w ciągu dwóch i pół sekundy.</li>
@@ -81,7 +82,7 @@
 </tbody>
 </table>
 
-<h2>Co możesz pominąć</h2>
+<h2 id="co-pominac">Co możesz pominąć</h2>
 <ul>
 <li><strong>„Szacowane oszczędności” nie sumują się.</strong> Jeśli przy pięciu zaleceniach widzisz 1,2 s + 0,8 s + 0,6 s…, nie znaczy to, że po wszystkich poprawkach strona będzie szybsza o 3 s. Zalecenia nakładają się na siebie; traktuj te liczby jako kolejność, nie jako obietnicę.</li>
 <li><strong>Pozostałe trzy kółka</strong> (ułatwienia dostępu, sprawdzone metody, SEO) to przydatne, ale płytkie testy automatyczne jednej strony. Zielone SEO w PageSpeed nie znaczy, że strona jest dobrze widoczna w Google – znaczy, że ma tytuł, opis i da się ją zaindeksować.</li>
@@ -89,7 +90,7 @@
 <li><strong>Strona główna jako jedyny test.</strong> Sprawdź też stronę z ofertą, cennikiem i kontaktem – to tam klienci podejmują decyzję, a tam często jest gorzej (galerie, mapy, formularze).</li>
 </ul>
 
-<h2>Jak zamienić raport w listę zadań</h2>
+<h2 id="lista-zadan">Jak zamienić raport w listę zadań</h2>
 <ol>
 <li><strong>Zapisz punkt wyjścia.</strong> Zrzut ekranu górnej sekcji (prawdziwi użytkownicy) i wyniku mobilnego, z datą. Bez tego nie sprawdzisz, czy ktoś coś poprawił.</li>
 <li><strong>Zapisz, które z trzech liczb Core Web Vitals są poza zielenią.</strong> To definiuje problem: złe LCP to zwykle obrazy i serwer, złe INP to skrypty, złe CLS to szablon.</li>

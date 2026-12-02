@@ -25,8 +25,9 @@
 <p class="eyebrow">Blog · 27 listopada 2026 · 4 min czytania</p>
 <h1>Podrobiony e-mail „od sklepu”: 565 domen, trzy czwarte bez polityki DMARC, która go zatrzyma</h1>
 <p class="lead">Wiadomość z adresu <code>sklep@twojsklep.pl</code> może wysłać każdy, nie tylko Ty. O tym, czy skrzynka klienta ją przyjmie, decydują dwa wpisy w ustawieniach domeny: SPF i DMARC. Sprawdziliśmy je dla 565 małych polskich sklepów internetowych. SPF ma prawie każdy. Politykę DMARC, która każe podrobioną wiadomość zatrzymać, ma 133, czyli mniej niż co czwarty.</p>
+<p class="postjump" role="navigation" aria-label="Na tej stronie"><a href="#wyniki">Wyniki</a><a href="#co-wynika">Co z tego wynika</a><a href="#sprawdz-domene">Sprawdź domenę</a><a href="#jak-naprawic">Jak to naprawić</a><a href="#metoda">Metoda</a></p>
 
-<h2>Co pokazało sprawdzenie</h2>
+<h2 id="wyniki">Co pokazało sprawdzenie</h2>
 <table class="vitals headers">
 <thead><tr><th>Rekord DMARC domeny sklepu</th><th>Sklepy</th><th>Udział</th></tr></thead>
 <tbody>
@@ -44,7 +45,7 @@
 <p><strong>SPF</strong> to lista serwerów, które mogą wysyłać pocztę w imieniu domeny. <strong>DMARC</strong> mówi skrzynce odbiorcy, co zrobić z wiadomością, która podaje Twoją domenę jako nadawcę, ale ani sprawdzenie SPF, ani podpis DKIM nie potwierdzają, że wysłano ją z tej domeny. Możliwe są trzy polecenia: <code>none</code> (nic nie rób), <code>quarantine</code> (odłóż do spamu), <code>reject</code> (odrzuć).</p>
 <p>Sam SPF nie wystarcza. Sprawdza adres techniczny wiadomości, a nie ten, który klient widzi w polu „Od”. Dopiero DMARC wiąże jedno z drugim.</p>
 
-<h2>Co z tego wynika</h2>
+<h2 id="co-wynika">Co z tego wynika</h2>
 <h3>1. Trzy czwarte sklepów zostawia decyzję skrzynce odbiorcy</h3>
 <p>432 z 565 domen (76 %) nie ma polityki <code>quarantine</code> ani <code>reject</code>. Wiadomość „Twoje zamówienie wymaga dopłaty” wysłana z podrobionego adresu takiego sklepu nie zostanie odrzucona z powodu DMARC. Czy trafi do klienta, zależy wtedy od filtrów jego poczty.</p>
 <h3>2. Polityka <code>none</code> ma sens tylko z raportami</h3>
@@ -54,12 +55,12 @@
 <h3>4. Domena bez skrzynek też potrzebuje wpisu</h3>
 <p>15 domen nie ma rekordu MX, a jedna wprost deklaruje, że poczty nie przyjmuje. 14 z tych 16 nie ma rekordu DMARC. Podszyć się można także pod domenę, w której nikt nie ma skrzynki. Jeśli z takiej domeny naprawdę nic nie wychodzi, także potwierdzenia zamówień, polityka <code>reject</code> niczego nie zepsuje.</p>
 
-<h2>Sprawdź swoją domenę</h2>
+<h2 id="sprawdz-domene">Sprawdź swoją domenę</h2>
 <p>Jedno polecenie w terminalu (macOS, Linux):</p>
 <pre><code>dig +short TXT _dmarc.twojsklep.pl</code></pre>
 <p>W Windows: <code>nslookup -type=TXT _dmarc.twojsklep.pl</code>. Pusta odpowiedź oznacza brak rekordu. W odpowiedzi szukaj pola <code>p=</code>.</p>
 
-<h2>Jak dojść do polityki, która chroni</h2>
+<h2 id="jak-naprawic">Jak dojść do polityki, która chroni</h2>
 <ol>
 <li><strong>Zacznij od obserwacji z raportami.</strong> W panelu domeny dodaj rekord TXT o nazwie <code>_dmarc</code> i treści <code>v=DMARC1; p=none; rua=mailto:dmarc@twojsklep.pl</code>. Jeśli rekord już jest, zmień go, nie dodawaj drugiego.</li>
 <li><strong>Przez dwa do czterech tygodni czytaj raporty.</strong> Pokażą wszystkie systemy, które wysyłają pocztę z Twojej domeny: skrzynkę firmową, platformę sklepu, newsletter, program do faktur. Każdy z nich musi przechodzić SPF albo podpisywać wiadomości DKIM w Twojej domenie. Instrukcję ma zwykle dostawca danego systemu.</li>
@@ -73,7 +74,7 @@
 <form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="pl"><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="url" inputmode="url" placeholder="https://twojafirma.pl" required maxlength="500" aria-label="Adres strony"><button class="btn" type="submit">Skanuj za darmo</button></form>
 </section>
 
-<h2>Metoda i zastrzeżenia</h2>
+<h2 id="metoda">Metoda i zastrzeżenia</h2>
 <p>Zestawienie wszystkich naszych pomiarów, z próbą, datą i metodą: <a href="/badania/">Małe polskie sklepy internetowe w liczbach</a>.</p>
 <ul>
 <li>Lista: 567 domen małych polskich sklepów internetowych, tych samych co w zestawieniu o <a href="/blog/security-txt-527-sklepow/">security.txt</a>; układana ręcznie według branż, bez dużych sieci. Dwie domeny już nie istnieją w DNS, zostało 565.</li>

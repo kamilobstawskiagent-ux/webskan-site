@@ -25,12 +25,13 @@
 <p class="eyebrow">Blog · 21 listopada 2026 · 7 min czytania</p>
 <h1>Luka we wtyczce WordPressa: jak czytać wpis CVE, zanim wpadniesz w panikę</h1>
 <p class="lead">Wtyczka bezpieczeństwa, skaner albo wykonawca mówi: „ta wtyczka ma 6 znanych luk”. Brzmi groźnie. Tyle że taki komunikat znaczy zwykle tylko jedno: publiczne bazy mają sześć wpisów, których zakres wersji obejmuje wersję zainstalowaną na stronie. Czy którykolwiek z nich da się na tej stronie wykorzystać – to osobne pytanie. W listopadzie, przygotowując raporty dla pięciu stron na WordPressie, porównaliśmy kilkadziesiąt takich wpisów z oficjalnymi rekordami CVE, zdanie po zdaniu. Poniżej pięć pytań, które z tego wyszły, z prawdziwymi przykładami.</p>
+<p class="postjump" role="navigation" aria-label="Na tej stronie"><a href="#czym-cve">Czym jest CVE</a><a href="#piec-pytan">Pięć pytań</a><a href="#kolejnosc">Co robić najpierw</a><a href="#sprawdz-strone">Sprawdź stronę</a></p>
 
-<h2>Najpierw: czym jest wpis CVE</h2>
+<h2 id="czym-cve">Najpierw: czym jest wpis CVE</h2>
 <p>CVE to publiczny rejestr znanych luk w oprogramowaniu. Każda luka dostaje numer (np. <code>CVE-2024-44000</code>), opis, zakres wersji, których dotyczy, i zwykle ocenę powagi w skali 0–10 (CVSS). Rekord można przeczytać za darmo na <a href="https://www.cve.org/" rel="noopener">cve.org</a> – wystarczy wpisać numer. Skanery i wtyczki bezpieczeństwa robią prostą rzecz: biorą wersję wtyczki i sprawdzają, w ilu rekordach mieści się w zakresie.</p>
 <p>To porównanie numerów wersji, nie test strony. Dlatego wynik „6 wpisów” jest dobrym powodem, żeby zaktualizować wtyczkę, i słabym powodem, żeby twierdzić, że strona „jest dziurawa”.</p>
 
-<h2>1. Skąd wiadomo, jaką mam wersję?</h2>
+<h2 id="piec-pytan">1. Skąd wiadomo, jaką mam wersję?</h2>
 <p>W panelu WordPressa (Wtyczki → Zainstalowane) wersja jest pewna. Z zewnątrz już nie zawsze. Narzędzie, które nie ma dostępu do panelu, czyta ją z publicznych plików: z <code>readme.txt</code> wtyczki albo z dopisku <code>?ver=</code> przy adresach skryptów i stylów.</p>
 <p>Pierwsze źródło jest zwykle wiarygodne. Drugie bywa mylące: motywy i wtyczki wpisują tam czasem własny numer albo numer WordPressa. Na jednej ze sprawdzanych stron adres pliku jQuery kończył się na <code>?ver=3.6.3</code>, a w samym pliku była wersja 3.6.4. Na innej wtyczka dostała wersję „1.0.0” z dopisku przy jednym pliku – i cały wpis o luce wisiał na numerze, którego nikt nie potwierdził.</p>
 <p><strong>Co zrobić:</strong> zanim przejmiesz się wpisem, porównaj wersję z raportu z wersją w panelu. Jeśli się różnią, liczy się panel.</p>
@@ -62,7 +63,7 @@
 <p>To jedyne pytanie, na które istnieje publiczna, twarda odpowiedź. CISA prowadzi <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener">katalog luk czynnie wykorzystywanych</a> (KEV): trafiają tam tylko te, dla których są dowody ataków. 20 listopada 2026 r. katalog miał 1790 pozycji; wtyczki WordPressa to wśród nich nieliczne przypadki – m.in. File Manager, Duplicator i Social Warfare.</p>
 <p>Wpis z tej listy to inna kategoria niż pozostałe: aktualizacja jeszcze dziś, a jeśli strona długo działała na podatnej wersji – sprawdzenie, czy nie została już przejęta (<a href="/blog/strona-zhakowana-jak-poznac/">jak to poznać</a>). Brak wpisu na liście nie znaczy, że luka jest bezpieczna – znaczy tylko, że nie ma publicznego potwierdzenia ataków.</p>
 
-<h2>Co z tego wynika: kolejność działań</h2>
+<h2 id="kolejnosc">Co z tego wynika: kolejność działań</h2>
 <table class="vitals headers">
 <thead><tr><th>Sytuacja</th><th>Co zrobić</th><th>Kiedy</th></tr></thead>
 <tbody>
@@ -79,7 +80,7 @@
 <p>Po tym przeglądzie zmieniliśmy własne sformułowania. Raport Webskan nie pisze, że lukę „da się wykorzystać”, bo z zewnątrz tego nie wiemy. Pisze, w ilu wpisach publiczne bazy obejmują wykrytą wersję, który wpis jest oceniony najwyżej i czy jego opis wskazuje warunek. Wśród ustaleń o znanych lukach wagę „ważne” dostaje tylko wpis z katalogu KEV oraz WordPress w wersji, którą WordPress.org sam oznacza jako niebezpieczną; reszta to „warto poprawić”. Wersji odczytanej wyłącznie z dopisku <code>?ver=</code> nie podajemy jako ustalonej. Cały wzór jest na stronie <a href="/bezpieczenstwo/">Jak liczymy wskaźnik bezpieczeństwa</a>.</p>
 
 <section class="fullbox" id="skan">
-<h2>Sprawdź, co widać z zewnątrz na Twojej stronie</h2>
+<h2 id="sprawdz-strone">Sprawdź, co widać z zewnątrz na Twojej stronie</h2>
 <p>Darmowy skan Webskan rozpoznaje WordPressa, wtyczki i motywy widoczne w kodzie strony, porównuje ich wersje z publicznymi bazami luk i pokazuje wskaźnik bezpieczeństwa – razem z szybkością na telefonie, HTTPS i nagłówkami. Bez e-maila, bez rejestracji. Czyta tylko to, co strona sama publikuje; niczego nie próbuje wykorzystać.</p>
 <form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="pl"><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="url" inputmode="url" placeholder="https://twojastrona.pl" required maxlength="500" aria-label="Adres strony"><button class="btn" type="submit">Skanuj za darmo</button></form>
 <p class="note"><a href="/#cena">Audyt pogłębiony</a> (249 zł) sprawdza całą witrynę – do 30 podstron – i obejmuje ponowne sprawdzenie po poprawkach oraz 30 dni <a href="/#cena">Webskan Monitora</a>, który daje znać, gdy pojawi się nowy wpis dotyczący Twojej strony.</p>

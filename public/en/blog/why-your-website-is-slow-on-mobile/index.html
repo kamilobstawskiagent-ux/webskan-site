@@ -27,12 +27,13 @@
 <p class="eyebrow">Blog · 5 November 2026 · 7 min read</p>
 <h1>Why your website is slow on mobile (and&nbsp;what to do about&nbsp;it)</h1>
 <p class="lead">“It's fast for me” is the most common reaction from an owner who sees a red PageSpeed score. And it is usually true: on a work laptop, on fibre, with the site already cached from last time. Your customer opens the same page on a three-year-old phone, on a bus, for the first time. This article explains where the gap comes from, what most often ruins the score on small-business sites, and where to start.</p>
+<p class="postjump" role="navigation" aria-label="On this page"><a href="#five-causes">Five causes</a><a href="#check-yourself">Check yourself</a><a href="#fix-order">Fix order</a><a href="#what-not">What not to do</a><a href="#test-site">Test your site</a></p>
 
 <h2>A phone is not a small laptop</h2>
 <p>Three things stack up. First, the <strong>processor</strong>: a typical mid-range Android phone runs a page's scripts four to eight times slower than a laptop. Every slider, visitor counter, chat widget and cookie plugin is code the phone has to chew through before it lets anyone tap anything. Second, the <strong>network</strong>: 4G in a city centre can be quick, but it has high latency and wild swings, and every extra file is another round trip. Third, the <strong>first visit</strong>: you have the site in your browser's cache; the customer downloads everything from scratch.</p>
 <p>Google knows this, which is why it has judged sites by their mobile version since 2018 (mobile-first indexing), and why <a href="/en/blog/core-web-vitals-explained/">Core Web Vitals</a> are driven mainly by measurements from real users' phones. The “Desktop” score in PageSpeed is nice to look at, but rankings and conversions follow the other one.</p>
 
-<h2>The five causes we see most often</h2>
+<h2 id="five-causes">The five causes we see most often</h2>
 <p>This is not theory. It is what keeps coming up in our scans of service businesses, small shops and clinics, ordered by how often it appears.</p>
 <table class="vitals headers">
 <thead><tr><th>Cause</th><th>How it shows in PageSpeed</th><th>What to do</th><th>Who does it</th></tr></thead>
@@ -46,7 +47,7 @@
 </table>
 <p>They almost always come together. A typical page-builder business site has a 2 MB hero photo, eight plugins, three fonts and an embedded map, and takes 7–9 seconds to load on a phone while looking fine on the owner's laptop.</p>
 
-<h2>How to check it yourself in two minutes</h2>
+<h2 id="check-yourself">How to check it yourself in two minutes</h2>
 <ol>
 <li>Go to <a href="https://pagespeed.web.dev/" rel="noopener">pagespeed.web.dev</a>, paste your address and wait. Look at the <strong>“Mobile”</strong> tab, not “Desktop”.</li>
 <li>If there is a “Discover what your real users are experiencing” section at the top, those are measurements from your customers' phones over the last 28 days, and they are what Google uses. If it is missing, the site has too little traffic and you are left with the lab measurement below.</li>
@@ -55,7 +56,7 @@
 </ol>
 <p>Our <a href="/en/">free quick scan</a> does the same in one step (a mobile Lighthouse run) and adds the security and SEO checks PageSpeed does not mention.</p>
 
-<h2>What order to fix things in</h2>
+<h2 id="fix-order">What order to fix things in</h2>
 <p>If the budget is limited, and it usually is, order matters. This is the sequence that gives the most for the least in practice:</p>
 <ol>
 <li><strong>Images.</strong> The cheapest fix with the biggest effect. Shrinking a hero photo from 3 MB to 150 kB alone can cut 2–4 seconds on 4G.</li>
@@ -65,7 +66,7 @@
 <li><strong>Hosting.</strong> Only if TTFB is still above a second after the four steps above. Moving hosts without doing 1–4 rarely changes much.</li>
 </ol>
 
-<h2>What not to do</h2>
+<h2 id="what-not">What not to do</h2>
 <ul>
 <li><strong>Don't buy a “speed plugin” blind.</strong> Good caching plugins help, but they will not fix a 4 MB photo or twenty scripts. Diagnose first, then pick the tool.</li>
 <li><strong>Don't chase 100.</strong> The difference between 92 and 100 is invisible to a customer; the difference between 35 and 75 is enormous. The goal is the green Core Web Vitals range, not a perfect score.</li>
@@ -74,7 +75,7 @@
 </ul>
 
 <section class="fullbox">
-<h2>See what is slowing your site down on mobile</h2>
+<h2 id="test-site">See what is slowing your site down on mobile</h2>
 <p>The free Webskan quick scan measures your page the way a customer's phone sees it (Lighthouse mobile) and shows the biggest problems alongside security and SEO checks. No e-mail, no sign-up, results in about 30 seconds.</p>
 <form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="en"><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="url" inputmode="url" placeholder="https://yourcompany.com" required maxlength="500" aria-label="Website address"><button class="btn" type="submit">Scan for free</button></form>
 <p class="note">Need a prioritised list for your webmaster with the expected gain for each item? The <a href="/en/#pricing">in-depth Webskan audit</a> ($69, re-check after your fixes included) covers mobile and desktop performance with the exact files to fix, plus technical SEO, security, accessibility and broken links, in one PDF report, usually within 1–2 hours.</p>

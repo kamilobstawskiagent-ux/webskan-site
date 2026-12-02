@@ -27,8 +27,9 @@
 <p class="eyebrow">Blog · 7 listopada 2026 · 9 min czytania</p>
 <h1>Strona zhakowana: jak to poznać, co sprawdzić w 10 minut i co zrobić najpierw</h1>
 <p class="lead">Włamanie na firmową stronę rzadko wygląda jak w filmie. Nikt nie podmienia strony głównej na czaszkę. Zamiast tego strona działa jak zwykle, tylko w Google pojawia się kilkaset podstron o lekach i kasynach, klienci z telefonu lądują w sklepie z podróbkami, a formularz kontaktowy rozsyła spam z Twojej domeny. Właściciel dowiaduje się ostatni – od klienta, od hostingu albo z czerwonego ekranu w Chrome. Poniżej: dziewięć objawów, które możesz zauważyć sam, test w 10 minut (w tym jak zobaczyć stronę tak, jak widzi ją Google), pierwsze kroki w dobrej kolejności i jak wrócić do wyników wyszukiwania.</p>
+<p class="postjump" role="navigation" aria-label="Na tej stronie"><a href="#dziewiec-objawow">Dziewięć objawów</a><a href="#test">Test w 10 minut</a><a href="#co-najpierw">Co zrobić najpierw</a><a href="#kto-naprawia">Kto naprawia</a><a href="#szybki-test">Szybki test</a></p>
 
-<h2>Dziewięć objawów, które widać bez logowania na serwer</h2>
+<h2 id="dziewiec-objawow">Dziewięć objawów, które widać bez logowania na serwer</h2>
 <ol>
 <li><strong>W Google są podstrony, których nikt u Ciebie nie tworzył.</strong> Wpisz <code>site:twojafirma.pl</code> – jeśli wśród wyników są adresy w obcym języku, o lekach, hazardzie, tanich butach albo „darmowych kodach”, ktoś dopisał je do Twojej strony. Google nazywa to wstrzykiwaniem adresów URL (<em>URL injection</em>): włamywacz tworzy nowe strony „często zawierające spamerskie słowa lub linki”.</li>
 <li><strong>Strona przekierowuje gdzie indziej – ale nie zawsze.</strong> Typowo: tylko z telefonu, tylko po wejściu z Google, tylko za pierwszym razem. Właściciel wchodzi z zakładki na komputerze i wszystko działa. Google opisuje przekierowania ustawiane m.in. „przez modyfikację plików konfiguracyjnych serwera”.</li>
@@ -41,7 +42,7 @@
 <li><strong>Spam widzi tylko Google.</strong> Według Google „wielu hakerów wprowadza zmiany widoczne tylko dla maszyn Google”: linki renderowane tylko wtedy, gdy odwiedzający przychodzi z Google, ukryte przed zalogowanym właścicielem. To zwane jest maskowaniem (<em>cloaking</em>) i dlatego „wszystko wygląda dobrze” nic nie znaczy.</li>
 </ol>
 
-<h2>Test w 10 minut</h2>
+<h2 id="test">Test w 10 minut</h2>
 <ol>
 <li><strong><code>site:twojafirma.pl</code> w oknie incognito.</strong> Przejrzyj kilka stron wyników. Potem to samo z dopiskiem słów, których na Twojej stronie być nie powinno: <code>site:twojafirma.pl viagra</code>, <code>site:twojafirma.pl casino</code>, <code>site:twojafirma.pl cheap</code>. Każdy wynik to dowód.</li>
 <li><strong>Wejdź na stronę tak, jak klient:</strong> z telefonu, przez wyszukiwarkę Google, nie z zakładki. Sprawdź stronę główną i dwie podstrony. Zwróć uwagę na mignięcie innego adresu przed załadowaniem.</li>
@@ -56,7 +57,7 @@ Wynik większy od zera przy stronie, która nie ma nic wspólnego z kasynami, oz
 <li><strong>Zapisz wszystkie znaleziska</strong> – adresy, zrzuty, daty. Przyda się hostingowi, wykonawcy i w prośbie o ponowne sprawdzenie.</li>
 </ol>
 
-<h2>Co zrobić najpierw – w tej kolejności</h2>
+<h2 id="co-najpierw">Co zrobić najpierw – w tej kolejności</h2>
 <ol>
 <li><strong>Powiadom hosting.</strong> Większość hostingów ma procedurę: skan plików, logi dostępu, informacja, przez co weszli. Poproś o kopię logów z ostatnich 30 dni, zanim zostaną nadpisane.</li>
 <li><strong>Zmień wszystkie hasła z czystego komputera:</strong> panel hostingu, FTP/SFTP, panel CMS (wszyscy administratorzy), baza danych, konto e-mail powiązane ze stroną. Włącz weryfikację dwuetapową tam, gdzie się da. Jeśli hasła były używane gdzie indziej – tam też.</li>
@@ -67,7 +68,7 @@ Wynik większy od zera przy stronie, która nie ma nic wspólnego z kasynami, oz
 <li><strong>Poproś o ponowne sprawdzenie.</strong> Dopiero gdy wszystkie problemy z raportu są naprawione na wszystkich stronach, kliknij w Search Console „Poproś o sprawdzenie” i opisz, co było i co zostało zrobione – Google chce w prośbie dokładnego opisu problemu, kroków naprawy i efektu. Czas: „od kilku dni do kilku tygodni”. Nie wysyłaj prośby ponownie przed decyzją – przedwczesne, powtarzane prośby mogą skończyć się statusem recydywisty i dłuższym czekaniem.</li>
 </ol>
 
-<h2>Objaw → przyczyna → kto naprawia</h2>
+<h2 id="kto-naprawia">Objaw → przyczyna → kto naprawia</h2>
 <table class="vitals headers">
 <thead><tr><th>Co widzisz</th><th>Najczęstsza przyczyna</th><th>Kto naprawia i ile to pracy</th></tr></thead>
 <tbody>
@@ -95,7 +96,7 @@ Wynik większy od zera przy stronie, która nie ma nic wspólnego z kasynami, oz
 <p>Nie skanujemy plików na serwerze ani nie usuwamy złośliwego kodu – od tego jest hosting, wykonawca i wtyczki bezpieczeństwa. Patrzymy na stronę z zewnątrz, jak klient i jak Google. <a href="/#cena">Audyt pogłębiony</a> wykrywa rzeczy, które ułatwiają włamanie albo są jego śladem: nagłówki serwera zdradzające wersje oprogramowania, brakujące nagłówki bezpieczeństwa (w tym Content-Security-Policy), formularze wysyłane przez niezaszyfrowane połączenie, mixed content, adres kanoniczny wskazujący inną domenę, blokadę indeksowania i błędne strony. <strong>Webskan Monitor</strong> sprawdza dostępność co minutę, a raz dziennie porównuje stronę główną z poprzednim dniem i wysyła alert, gdy strona zaczyna przekierowywać na inny adres, traci tytuł albo adres kanoniczny wskazuje obcą domenę, zwraca prawie pustą treść, przestaje przekierowywać na https, albo gdy jej wygląd zmienił się znacząco (ponad jedna trzecia pikseli; w e-mailu są zrzuty wczoraj/dziś, a treść alertu wprost każe sprawdzić, czy to nie włamanie). Czego Monitor nie zobaczy: spamu renderowanego tylko dla Googlebota ani podstron, których nie ma w nawigacji – do tego służy punkt 3 i 4 testu wyżej.</p>
 
 <section class="fullbox">
-<h2>Szybki obraz za darmo</h2>
+<h2 id="szybki-test">Szybki obraz za darmo</h2>
 <p>Darmowy szybki skan Webskan sprawdza stronę tak, jak widzi ją telefon klienta: certyfikat i przekierowanie na https, podstawowe nagłówki bezpieczeństwa, wydajność i SEO. Bez e-maila, bez rejestracji, wynik w ok. 30 sekund.</p>
 <form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="pl"><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="url" inputmode="url" placeholder="https://twojafirma.pl" required maxlength="500" aria-label="Adres strony"><button class="btn" type="submit">Skanuj za darmo</button></form>
 <p class="note">Chcesz, żeby ktoś codziennie porównywał stronę z wczorajszą i pisał, gdy coś się zmieni? <a href="/#cena">Webskan Monitor</a> (49 zł/mies.); 30 dni Monitora w cenie <a href="/#cena">audytu pogłębionego</a> (249 zł).</p>

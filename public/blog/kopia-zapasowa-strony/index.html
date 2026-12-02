@@ -27,6 +27,7 @@
 <p class="eyebrow">Blog · 7 listopada 2026 · 9 min czytania</p>
 <h1>Kopia zapasowa strony: co naprawdę masz, a czego nie – i jak to sprawdzić w 15 minut</h1>
 <p class="lead">Pytanie „czy macie kopię zapasową strony?” prawie zawsze dostaje odpowiedź „tak”. Problem w tym, że to „tak” znaczy zwykle jedno z trzech: „hosting chyba robi kopie”, „wykonawca ma pliki na dysku” albo „mam gdzieś stary ZIP z 2023”. Żadna z tych rzeczy nie jest kopią zapasową w sensie, który ratuje firmę po włamaniu, nieudanej aktualizacji albo omyłkowym usunięciu połowy produktów. Poniżej: co kopia musi zawierać, co faktycznie obiecują hostingi (z cytatami), ile kopii i gdzie je trzymać, oraz test w 15 minut, który pokazuje, czy po awarii masz do czego wrócić.</p>
+<p class="postjump" role="navigation" aria-label="Na tej stronie"><a href="#co-w-kopii">Co musi być w kopii</a><a href="#zasada-321">Zasada 3-2-1</a><a href="#test">Test w 15 minut</a><a href="#pytania">Pytania do hostingu</a><a href="#szybki-test">Szybki test</a></p>
 
 <h2>Trzy rzeczy, które właściciele mylą z kopią zapasową</h2>
 <ol>
@@ -35,7 +36,7 @@
 <li><strong>„Mam ZIP na dysku.”</strong> Kopia bez daty, bez bazy danych i bez sprawdzenia, czy się rozpakowuje, to nie kopia – to nadzieja. Dokumentacja WordPressa zaleca, by kopie automatyczne „co jakiś czas zabezpieczyć kopią ręczną, aby mieć gwarancję, że proces działa”. Innymi słowy: kopia, której nikt nigdy nie otworzył, ma nieznaną wartość.</li>
 </ol>
 
-<h2>Co musi zawierać kopia strony</h2>
+<h2 id="co-w-kopii">Co musi zawierać kopia strony</h2>
 <p>Dokumentacja WordPressa ujmuje to w jednym zdaniu: są „dwie części kopii zapasowej witryny WordPress: baza danych i pliki. Potrzebujesz obu, aby w pełni przywrócić typową witrynę”. To samo dotyczy każdego CMS-a i sklepu (Joomla, PrestaShop, WooCommerce, Shoper na własnym serwerze).</p>
 <ul>
 <li><strong>Baza danych</strong> – treści, produkty, zamówienia, użytkownicy, ustawienia wtyczek, menu. To jest ta część, której wykonawca zwykle nie ma i której nie da się odtworzyć ręcznie.</li>
@@ -56,7 +57,7 @@
 </table>
 <p>Zasady mogą się zmienić i różnią się między pakietami – przed podjęciem decyzji sprawdź własną umowę i regulamin. Ale schemat jest ten sam u wszystkich: krótkie okno, przywracanie wymaga wiedzy lub kosztuje, odpowiedzialność za dane jest po Twojej stronie.</p>
 
-<h2>Zasada 3-2-1 po ludzku</h2>
+<h2 id="zasada-321">Zasada 3-2-1 po ludzku</h2>
 <p>Amerykańska agencja CISA (wcześniej US-CERT) opisuje regułę 3-2-1 tak: „3 – trzymaj 3 kopie każdego ważnego pliku: 1 podstawową i 2 zapasowe. 2 – trzymaj pliki na 2 różnych rodzajach nośników. 1 – przechowuj 1 kopię poza siedzibą”. Dla strony firmowej w 2026 wygląda to tak:</p>
 <ul>
 <li><strong>3 kopie:</strong> strona na serwerze (podstawowa) + kopia automatyczna z wtyczki lub panelu hostingu + kopia poza hostingiem.</li>
@@ -65,7 +66,7 @@
 </ul>
 <p><strong>Jak często?</strong> WordPress: „dla mniejszych witryn z niewielką liczbą wpisów kopie powinny być robione raz w tygodniu”, „dla witryn o dużej aktywności – codziennie”, a bazę danych „zawsze przed aktualizacją”. Prostsza reguła dla sklepu: tak często, jak często wpływają zamówienia, których nie chcesz stracić. Trzymaj „co najmniej 3–5 ostatnich kopii” – jedna może być uszkodzona, a włamanie zauważone po tygodniu wymaga kopii starszej niż tydzień.</p>
 
-<h2>Test w 15 minut: czy masz do czego wrócić</h2>
+<h2 id="test">Test w 15 minut: czy masz do czego wrócić</h2>
 <ol>
 <li><strong>Znajdź ostatnią kopię (3 min).</strong> Zaloguj się do panelu hostingu i poszukaj zakładki „Kopie zapasowe”/„Backup”. Jeśli masz wtyczkę do kopii w WordPressie (UpdraftPlus, BackWPup, Duplicator, Jetpack VaultPress), otwórz jej listę kopii. Zapisz datę ostatniej. Jeśli nie ma żadnej z dzisiaj lub wczoraj – test skończony, wynik znasz.</li>
 <li><strong>Sprawdź, co jest w środku (5 min).</strong> Pobierz najnowszą kopię i rozpakuj. Szukaj dwóch rzeczy: pliku bazy danych (<code>.sql</code> lub <code>.sql.gz</code>) i katalogu z wgranymi plikami (<code>wp-content/uploads</code> lub odpowiednika). Brak pliku <code>.sql</code> = kopia bez treści i zamówień. Otwórz plik <code>.sql</code> w edytorze i poszukaj tytułu wczorajszego wpisu lub numeru ostatniego zamówienia – jeśli go nie ma, kopia jest stara albo niepełna.</li>
@@ -87,7 +88,7 @@
 </tbody>
 </table>
 
-<h2>Pytania do hostingu i wykonawcy (do wklejenia)</h2>
+<h2 id="pytania">Pytania do hostingu i wykonawcy (do wklejenia)</h2>
 <ul>
 <li>Jak często robicie kopie mojej strony i jak długo je trzymacie? Czy obejmują bazę danych?</li>
 <li>Czy mogę sam przywrócić kopię z panelu, czy to zgłoszenie do supportu? Ile kosztuje i ile trwa?</li>
@@ -100,7 +101,7 @@
 <p>Kopii zapasowej nie widać z zewnątrz – nie sprawdzimy, czy ją masz. Patrzymy na to, co widać od strony klienta i Google, i na to, co się zmienia. W <a href="/#cena">audycie pogłębionym</a> wykrywamy nagłówki zdradzające wersje oprogramowania serwera (ułatwiają dobór ataku, po którym kopia stanie się potrzebna) oraz publicznie dostępne pliki, których nie powinno być pod adresem strony: zrzuty bazy, archiwa kopii, pliki konfiguracyjne i repozytorium <code>.git</code> – kopia zapasowa leżąca w katalogu strony to wyciek danych, nie zabezpieczenie. <a href="/#cena">Webskan Monitor</a> codziennie sprawdza stronę, zapisuje zrzut strony głównej i porównuje go z wczorajszym: gdy strona zacznie zwracać błędy, wyświetlać pustą treść, przekierowywać gdzie indziej albo wyglądać znacząco inaczej, dostajesz e-mail tego samego dnia – a to właśnie dzień, w którym kopia sprzed awarii jeszcze istnieje.</p>
 
 <section class="fullbox">
-<h2>Szybki obraz za darmo</h2>
+<h2 id="szybki-test">Szybki obraz za darmo</h2>
 <p>Darmowy szybki skan Webskan sprawdza stronę tak, jak widzi ją telefon klienta: certyfikat i przekierowanie na https, podstawowe nagłówki bezpieczeństwa, wydajność i SEO. Bez e-maila, bez rejestracji, wynik w ok. 30 sekund.</p>
 <form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="pl"><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="url" inputmode="url" placeholder="https://twojafirma.pl" required maxlength="500" aria-label="Adres strony"><button class="btn" type="submit">Skanuj za darmo</button></form>
 <p class="note">Chcesz, żeby ktoś codziennie porównywał stronę z wczorajszą i pisał, gdy coś się zmieni? <a href="/#cena">Webskan Monitor</a> (49 zł/mies.); 30 dni Monitora w cenie <a href="/#cena">audytu pogłębionego</a> (249 zł).</p>

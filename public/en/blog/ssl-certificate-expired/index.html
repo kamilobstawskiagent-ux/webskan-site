@@ -27,6 +27,7 @@
 <p class="eyebrow">Blog · 7 November 2026 · 8 min read</p>
 <h1>Your SSL certificate is expiring: what customers see, how to check the date and how to never repeat it</h1>
 <p class="lead">At midnight the certificate expires and a website that has worked for three years turns into a full-screen red warning. The server is still running, the hosting dashboard is green, and customers bounce off the door because their browser tells them this place is dangerous. Below: exactly what they see, why automatic renewal fails, how to check the expiry date in a minute, and what to do so this article never applies to you again – especially now that certificates have started living shorter lives.</p>
+<p class="postjump" role="navigation" aria-label="On this page"><a href="#why-fails">Why renewal fails</a><a href="#check-date">Check the date</a><a href="#who-fixes">Who fixes it</a><a href="#never-repeat">Never repeat it</a><a href="#quick-check">Quick check</a></p>
 
 <h2>What happens one minute after expiry</h2>
 <ul>
@@ -37,7 +38,7 @@
 <li><strong>Google does not drop the site immediately</strong>, but its crawler cannot fetch it. The longer the outage, the more pages fall out of the index, and recovery takes longer than the fix itself.</li>
 </ul>
 
-<h2>Why renewal fails: eight reasons</h2>
+<h2 id="why-fails">Why renewal fails: eight reasons</h2>
 <ol>
 <li><strong>The automation broke quietly after a DNS, hosting or CDN change.</strong> Renewal requires the issuer to confirm you control the domain. After a move, the old server keeps dutifully renewing a certificate nobody uses, while the new one never received its own.</li>
 <li><strong>The certificate was bought manually by an agency that no longer looks after you.</strong> Expiry reminders go to an inbox nobody reads, and the login to the issuer's panel left with the contact.</li>
@@ -49,7 +50,7 @@
 <li><strong>Lifetimes are shrinking and “once a year” no longer exists.</strong> The industry body of browsers and issuers (the CA/Browser Forum) adopted a schedule: the maximum certificate lifetime dropped from 398 days to <strong>200 days from 15 March 2026</strong>, falls to <strong>100 days from 15 March 2027</strong>, and to <strong>47 days from 15 March 2029</strong>. Let's Encrypt certificates are valid for 90 days (renewal every 60 recommended), and six-day certificates are available on request. The conclusion is simple: whoever renews by hand from a calendar will lose to the calendar within two years.</li>
 </ol>
 
-<h2>How to check the expiry date in 60 seconds</h2>
+<h2 id="check-date">How to check the expiry date in 60 seconds</h2>
 <ol>
 <li><strong>In a desktop browser.</strong> Click the icon next to the address (padlock or site settings), then “Connection is secure” and “Certificate is valid” (Chrome), or “More information” → “View certificate” (Firefox). You are looking for two dates, “Valid from” and “Valid to”, and the issuer's name.</li>
 <li><strong>Read “Valid from”, not only “Valid to”.</strong> If the issuer is Let's Encrypt, ZeroSSL or your host's “auto SSL”, the certificate lives 90 days and should be renewed after 60. A “from” date 80 days ago means the automation has already failed – you have a few days before customers notice.</li>
@@ -62,7 +63,7 @@ The <code>notAfter</code> line is the expiry date.</li>
 <li><strong>Write the result down with date and issuer</strong> in one place for all names. That is your inventory – you will need it at every hosting or contractor change.</li>
 </ol>
 
-<h2>Symptom → cause → who fixes it</h2>
+<h2 id="who-fixes">Symptom → cause → who fixes it</h2>
 <table class="vitals headers">
 <thead><tr><th>What you see</th><th>Most common cause</th><th>Who fixes it and how much work</th></tr></thead>
 <tbody>
@@ -76,7 +77,7 @@ The <code>notAfter</code> line is the expiry date.</li>
 </tbody>
 </table>
 
-<h2>How to never repeat it</h2>
+<h2 id="never-repeat">How to never repeat it</h2>
 <ul>
 <li><strong>Automation instead of a calendar.</strong> Choose hosting with automatic certificates (Let's Encrypt or its own “auto SSL”), or put the site behind a service like Cloudflare that manages certificates itself. With 200-day – soon 100- and 47-day – lifetimes, manual renewal is not a saving, it is a postponed outage.</li>
 <li><strong>An independent early warning.</strong> A reminder from your host does not help when the host is the problem. You need something external that looks at the certificate every day and writes to you 14 and 7 days before the end. Let's Encrypt suggests, for example, the free Red Sift Certificates Lite plan; Webskan Monitor does it too (below).</li>
@@ -90,7 +91,7 @@ The <code>notAfter</code> line is the expiry date.</li>
 <p>The <a href="/en/#pricing">in-depth audit</a> checks the certificate on the audited addresses: validity, name match, the redirect from http to https and mixed content, and if less than 21 days of validity remain you get it as a separate finding with a recommendation. <strong>Webskan Monitor</strong> looks at the certificate every day and e-mails you 14, 7, 3 and 1 day before expiry, and immediately when the certificate becomes invalid; it also watches the expiry date of the domain itself (30, 14 and 7 days ahead). What we do not do: we do not renew certificates for you – that is your host's or developer's job, and our e-mail tells you where to look.</p>
 
 <section class="fullbox">
-<h2>A quick picture, free</h2>
+<h2 id="quick-check">A quick picture, free</h2>
 <p>The free Webskan quick scan checks your site the way a customer's phone sees it: certificate and https redirect, basic security headers, performance and SEO. No e-mail, no sign-up, result in about 30 seconds.</p>
 <form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="en"><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="url" inputmode="url" placeholder="https://yourcompany.com" required maxlength="500" aria-label="Website address"><button class="btn" type="submit">Scan for free</button></form>
 <p class="note">Want someone to watch the certificate, the domain and uptime for you? <a href="/en/#pricing">Webskan Monitor</a> ($15/month) checks the certificate and domain every day and uptime every minute. 30 days of Monitor are included with the <a href="/en/#pricing">in-depth audit</a> ($69).</p>

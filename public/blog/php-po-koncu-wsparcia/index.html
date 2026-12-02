@@ -25,8 +25,9 @@
 <p class="eyebrow">Blog · 17 listopada 2026 · 7 min czytania</p>
 <h1>PHP po końcu wsparcia: połowa sklepów, które zdradzają wersję, ma przestarzałą. Jak sprawdzić swoją</h1>
 <p class="lead">Większość sklepów i stron firmowych w Polsce działa na PHP – to język, w którym napisane są WordPress, WooCommerce i PrestaShop. Każda wersja PHP dostaje poprawki bezpieczeństwa przez cztery lata, potem przestaje. W naszych listopadowych skanach 51 małych sklepów samo podaje, na której wersji działa. 26 z nich – na takiej, dla której poprawki już nie wychodzą. Poniżej liczby, sposób sprawdzenia własnej strony w dwie minuty i bezpieczna kolejność aktualizacji.</p>
+<p class="postjump" role="navigation" aria-label="Na tej stronie"><a href="#skany">Co pokazały skany</a><a href="#sprawdz-php">Sprawdź wersję PHP</a><a href="#jak-podniesc">Jak podnieść wersję</a><a href="#sprawdz-strone">Sprawdź stronę</a></p>
 
-<h2>Co pokazały skany</h2>
+<h2 id="skany">Co pokazały skany</h2>
 <p>W listopadzie 2026 r. przeskanowaliśmy strony główne 547 małych polskich sklepów internetowych. Serwer może w odpowiedzi dołączyć nagłówek <code>X-Powered-By</code> z dokładną wersją PHP – nie musi, i większość tego nie robi. 17 listopada sprawdziliśmy ponownie sklepy, które go wysyłały: 51 nadal podaje wersję. Rozkład wygląda tak:</p>
 <table class="vitals headers">
 <thead><tr><th>Wersja PHP</th><th>Sklepy</th><th>Poprawki bezpieczeństwa</th></tr></thead>
@@ -65,7 +66,7 @@
 </ul>
 <p>Dla porządku: część hostingów i dystrybucji Linuksa sama przenosi poprawki bezpieczeństwa do starszych wersji, czasem jako płatną usługę. Numer wersji nie dowodzi więc, że strona ma lukę. Jeśli jednak nie wiesz na pewno, że Twój hosting to robi – przyjmij, że nie robi.</p>
 
-<h2>Jak sprawdzić wersję PHP na swojej stronie</h2>
+<h2 id="sprawdz-php">Jak sprawdzić wersję PHP na swojej stronie</h2>
 <h3>WordPress i WooCommerce</h3>
 <p>W panelu: <em>Narzędzia → Kondycja witryny → zakładka Informacje → Serwer</em>, wiersz „Wersja PHP”. Jeśli wersja jest przestarzała, ta sama strona pokaże ostrzeżenie w zakładce <em>Status</em>.</p>
 <h3>PrestaShop</h3>
@@ -78,7 +79,7 @@
 <p>Odpowiedź w rodzaju <code>X-Powered-By: PHP/7.4.33</code> oznacza, że wersję widzi każdy. Brak odpowiedzi znaczy tylko, że serwer jej nie ogłasza – wersję trzeba wtedy sprawdzić w panelu.</p>
 <p>Jednej metody nie polecamy: wgrywania na serwer pliku <code>info.php</code> z funkcją <code>phpinfo()</code>. Pokazuje wersję, ale też całą konfigurację serwera, i bardzo często zostaje na stałe. W naszych skanach to jeden z dwóch najczęstszych <a href="/blog/publicznie-dostepne-pliki-na-stronie/">publicznie dostępnych plików</a>, a z ośmiu sklepów, którym o nim napisaliśmy, <a href="/blog/17-sklepow-odsloniety-plik-po-tygodniu/">usunął go jeden</a>.</p>
 
-<h2>Jak podnieść wersję bez awarii</h2>
+<h2 id="jak-podniesc">Jak podnieść wersję bez awarii</h2>
 <p>Zmiana wersji PHP w panelu hostingu trwa minutę i – co ważne – da się ją w minutę cofnąć. Ryzyko nie leży w samym przełączeniu, tylko w starych wtyczkach i motywach, które na nowej wersji mogą zgłosić błąd. Dlatego kolejność ma znaczenie:</p>
 <ol>
 <li><strong>Zrób kopię plików i bazy</strong> – i sprawdź, że da się ją pobrać. Jak to zrobić porządnie, opisujemy w tekście <a href="/blog/kopia-zapasowa-strony/">Kopia zapasowa strony</a>.</li>
@@ -93,7 +94,7 @@
 <p>Nagłówek <code>X-Powered-By</code> nikomu nie jest potrzebny. Wyłącza go ustawienie <code>expose_php = Off</code> w konfiguracji PHP (w wielu panelach jako przełącznik w „Ustawieniach PHP”). To kosmetyka – ukrycie numeru nie zastępuje aktualizacji – ale nie ma powodu podawać go każdemu, kto zapyta.</p>
 
 <section class="fullbox" id="skan">
-<h2>Sprawdź swoją stronę – za darmo, w minutę</h2>
+<h2 id="sprawdz-strone">Sprawdź swoją stronę – za darmo, w minutę</h2>
 <p>Darmowy szybki skan Webskan sprawdza szybkość strony na telefonie, HTTPS i nagłówki bezpieczeństwa, podstawy SEO oraz kilkadziesiąt typowych adresów plików, których nie powinno być widać z zewnątrz – w tym <code>info.php</code>. Bez e-maila, bez rejestracji.</p>
 <form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="pl"><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="url" inputmode="url" placeholder="https://twojsklep.pl" required maxlength="500" aria-label="Adres strony"><button class="btn" type="submit">Skanuj za darmo</button></form>
 <p class="note"><a href="/#cena">Audyt pogłębiony</a> (249 zł) sprawdza całą witrynę – do 30 podstron – i wskazuje między innymi nagłówki zdradzające wersję oprogramowania; obejmuje ponowne sprawdzenie po poprawkach i 30 dni <a href="/#cena">Webskan Monitora</a>.</p>

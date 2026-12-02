@@ -27,12 +27,13 @@
 <p class="eyebrow">Blog · 6 listopada 2026 · 9 min czytania</p>
 <h1>WordPress: 10 ustawień bezpieczeństwa na godzinę</h1>
 <p class="lead">Włamania na firmowe strony na WordPressie rzadko są dziełem geniusza. Prawie zawsze to automat, który przeczesuje internet w poszukiwaniu kilku tych samych dziur: nieaktualnej wtyczki, konta „admin” ze słabym hasłem, otwartego logowania bez limitu prób. Poniżej dziesięć ustawień, które te drogi zamykają. Żadne nie wymaga programisty, większość to jeden przełącznik w panelu, a całość da się zrobić w godzinę.</p>
+<p class="postjump" role="navigation" aria-label="Na tej stronie"><a href="#dziesiec-ustawien">Dziesięć ustawień</a><a href="#kopia">Kopia zapasowa</a><a href="#czego-nie-robic">Czego nie robić</a><a href="#plan-godziny">Plan na godzinę</a><a href="#sprawdz-strone">Sprawdź stronę</a></p>
 
 <h2>Skąd biorą się włamania na WordPressa</h2>
 <p>WordPress napędza około czterdziestu procent stron w internecie, więc jest celem domyślnym – nie dlatego, że jest słaby, tylko dlatego, że jest wszędzie. Sam rdzeń jest dobrze pilnowany i łata się sam. Prawie wszystkie luki ujawniane w ekosystemie (według corocznych raportów Patchstack ponad 90 %) dotyczą <strong>wtyczek i motywów</strong>. Drugi wektor to <strong>logowanie</strong>: słabe hasło, brak drugiego składnika, nieograniczone próby. Trzeci – <strong>zaniedbana konfiguracja</strong>: edytor plików w panelu, katalog uploads wykonujący PHP, kopie zapasowe, których nikt nie sprawdził.</p>
 <p>Dobra wiadomość: automat, który włamuje się do 10 000 stron dziennie, nie walczy z żadną konkretną. Jeśli Twoja strona nie ma trzech najczęstszych dziur, skrypt idzie dalej. Nie musisz być twierdzą – wystarczy, że nie jesteś najłatwiejszym celem na liście.</p>
 
-<h2>1. Automatyczne aktualizacje wtyczek i motywów</h2>
+<h2 id="dziesiec-ustawien">1. Automatyczne aktualizacje wtyczek i motywów</h2>
 <p><em>Gdzie:</em> Wtyczki → zainstalowane → kolumna „Automatyczne aktualizacje” → włącz dla każdej; to samo w Wygląd → Motywy.</p>
 <p>Rdzeń WordPressa aktualizuje się sam od lat (wydania poprawkowe od wersji 3.7, a nowe instalacje od 5.6 także wydania główne). Wtyczki i motywy – <strong>nie, dopóki tego nie włączysz</strong>. Tymczasem okno między publikacją łatki a masowym atakiem na niezałatane strony to często kilkanaście godzin. Włącz automatyczne aktualizacje dla wszystkiego, a wyjątki (np. wtyczka sklepu z własnymi modyfikacjami) aktualizuj ręcznie raz w tygodniu, nie „kiedyś”.</p>
 <p>Druga połowa tego punktu: <strong>usuń</strong> nieużywane wtyczki i motywy, nie tylko je wyłącz. Pliki wyłączonej wtyczki nadal leżą na serwerze i nadal można je wywołać – dziura w nieaktywnej wtyczce jest wciąż dziurą. Zostaw jeden motyw zapasowy z rodziny Twenty, resztę skasuj.</p>
@@ -53,7 +54,7 @@
 <pre><code>add_filter( 'xmlrpc_enabled', '__return_false' );</code></pre>
 <p>albo zablokuj dostęp do <code>xmlrpc.php</code> na poziomie serwera / Cloudflare. Sprawdzisz w minutę: wejdź na <code>twojadomena.pl/xmlrpc.php</code> – jeśli widzisz „XML-RPC server accepts POST requests only”, jest włączony.</p>
 
-<h2>5. Kopia zapasowa poza serwerem – i jeden test odtworzenia</h2>
+<h2 id="kopia">5. Kopia zapasowa poza serwerem – i jeden test odtworzenia</h2>
 <p><em>Gdzie:</em> wtyczka UpdraftPlus / BackWPup / Duplicator; cel: Dysk Google, Dropbox, S3 – byle nie ten sam serwer.</p>
 <p>Kopia zapasowa to jedyne zabezpieczenie, które działa <em>po</em> włamaniu. Trzy zasady: <strong>codziennie</strong> (baza danych) i co najmniej raz w tygodniu (pliki), <strong>poza serwerem</strong> (kopia w tym samym koncie hostingowym ginie razem ze stroną – przy włamaniu, awarii dysku i przy nieopłaconej fakturze), <strong>przetestowana</strong>: raz na kwartał odtwórz kopię na subdomenie testowej albo lokalnie. Kopia, której nikt nie próbował odtworzyć, to nadzieja, nie kopia. „Hosting robi backupy” nie zwalnia z tego punktu – to jego kopia, na jego warunkach, w jego terminach.</p>
 
@@ -82,7 +83,7 @@ Require all denied
 <p><em>Gdzie:</em> panel hostingu → wersja PHP; w WordPressie Narzędzia → Stan witryny.</p>
 <p>WordPress działa na PHP, a PHP ma daty ważności: wersja 8.1 przestała dostawać poprawki bezpieczeństwa z końcem 2025 r., 8.2 traci je z końcem 2026 r. Strona na starym PHP jest podatna na błędy, których nikt już nie naprawi – a przełączenie wersji w panelu hostingu to jedno kliknięcie (zrób kopię, przełącz na 8.3 lub nowszą, poklikaj po stronie; jeśli coś się wysypie, winna jest zwykle jedna stara wtyczka). Raz w miesiącu wejdź w <strong>Narzędzia → Stan witryny</strong>: WordPress sam wypisze nieaktywne motywy, stare PHP, brak HTTPS, wyłączone automatyczne aktualizacje i kilka innych rzeczy z tej listy.</p>
 
-<h2>Czego nie robić</h2>
+<h2 id="czego-nie-robic">Czego nie robić</h2>
 <ul>
 <li><strong>Nie instaluj trzech wtyczek bezpieczeństwa naraz.</strong> Jedna (Wordfence, Solid Security, SecuPress – dowolna porządna) wystarczy; dwie potrafią się blokować, a każda to kolejny kod do utrzymania.</li>
 <li><strong>Nie zastępuj 2FA „ukryciem” adresu logowania.</strong> Zmiana <code>/wp-login.php</code> na <code>/tajne-wejscie</code> odsiewa najgłupsze boty, ale nie jest zabezpieczeniem – adres wycieka w linkach, e-mailach i w kodzie strony.</li>
@@ -90,7 +91,7 @@ Require all denied
 <li><strong>Nie ufaj zielonej kłódce.</strong> Certyfikat szyfruje połączenie. Nie łata wtyczek, nie pilnuje hasła, nie robi kopii.</li>
 </ul>
 
-<h2>Plan na godzinę</h2>
+<h2 id="plan-godziny">Plan na godzinę</h2>
 <ol>
 <li><strong>0–10 min:</strong> aktualizacje automatyczne włączone, nieużywane wtyczki i motywy usunięte (1).</li>
 <li><strong>10–25 min:</strong> nowe konto administratora, stare „admin” skasowane, role przejrzane, 2FA włączone (2, 3).</li>
@@ -101,7 +102,7 @@ Require all denied
 <p>Nagłówki bezpieczeństwa i test odtworzenia kopii zostaw na drugi wieczór – ale wpisz je do kalendarza, nie „na kiedyś”.</p>
 
 <section class="fullbox">
-<h2>Sprawdź, co z tej listy widać z zewnątrz</h2>
+<h2 id="sprawdz-strone">Sprawdź, co z tej listy widać z zewnątrz</h2>
 <p>Darmowy szybki skan Webskan sprawdza to, co widzi każdy automat atakujący: HTTPS i przekierowania, nagłówki bezpieczeństwa, wycieki wersji serwera i wydajność na telefonie. Bez e-maila, bez rejestracji, wynik w ok. 30 sekund.</p>
 <form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="pl"><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="url" inputmode="url" placeholder="https://twojafirma.pl" required maxlength="500" aria-label="Adres strony"><button class="btn" type="submit">Skanuj za darmo</button></form>
 <p class="note">Chcesz, żeby ktoś pilnował tego codziennie? <a href="/#cena">Webskan Monitor</a> (49 zł/mies.) sprawdza codziennie certyfikat i domenę, nagłówki, przypadkowy noindex i zmianę wyglądu strony głównej – i pisze tylko wtedy, gdy coś się pogorszy. <a href="/#cena">Audyt pogłębiony</a> (249 zł) przechodzi całą witrynę i oddaje plan poprawek w PDF, z ponownym sprawdzeniem po poprawkach.</p>

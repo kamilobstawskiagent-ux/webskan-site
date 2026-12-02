@@ -27,12 +27,13 @@
 <p class="eyebrow">Blog · 5 listopada 2026 · 8 min czytania</p>
 <h1>Nagłówki bezpieczeństwa HTTP po ludzku</h1>
 <p class="lead">Każdy skaner bezpieczeństwa – także nasz darmowy szybki skan – wytyka firmowym stronom „brakujące nagłówki”. Brzmi groźnie, ale to zwykle sześć linijek konfiguracji, które da się dodać w godzinę. Ten tekst tłumaczy, co każda z nich robi, przed czym chroni Twoich klientów i jak ją włączyć bez psucia strony.</p>
+<p class="postjump" role="navigation" aria-label="Na tej stronie"><a href="#szesc-naglowkow">Sześć nagłówków</a><a href="#jak-wlaczyc">Jak je włączyć</a><a href="#co-usunac">Co usunąć</a><a href="#sprawdz-strone">Sprawdź stronę</a></p>
 
 <h2>Czym w ogóle jest „nagłówek HTTP”</h2>
 <p>Kiedy przeglądarka pobiera Twoją stronę, serwer odsyła nie tylko treść, ale też krótką metryczkę: kilkanaście linijek typu „to jest HTML”, „zapamiętaj na godzinę”, „serwer: nginx”. To są nagłówki. Użytkownik ich nie widzi, ale przeglądarka czyta je i stosuje się do nich. Część z nich to instrukcje bezpieczeństwa: „nie pozwól, żeby ktoś wyświetlił tę stronę w ramce”, „łącz się ze mną tylko szyfrowanym połączeniem”.</p>
 <p>Jeśli takich instrukcji nie ma, przeglądarka zakłada najbardziej liberalne ustawienia – te z lat dziewięćdziesiątych. Strona działa, ale Twoi klienci są bardziej narażeni na kilka klasycznych ataków. Dlatego skanery (Mozilla Observatory, securityheaders.com, Lighthouse, Webskan) punktują za ich brak, a klienci firmowi i audytorzy coraz częściej o nie pytają.</p>
 
-<h2>Sześć nagłówków, które liczą się najbardziej</h2>
+<h2 id="szesc-naglowkow">Sześć nagłówków, które liczą się najbardziej</h2>
 <table class="vitals headers">
 <thead><tr><th>Nagłówek</th><th>Co mówi przeglądarce</th><th>Przed czym chroni</th><th>Ryzyko włączenia</th></tr></thead>
 <tbody>
@@ -61,7 +62,7 @@
 </ol>
 <p>Jeśli pełna polityka to za dużo na raz, sensowny pierwszy krok to sama dyrektywa <code>frame-ancestors 'self'</code> (nowoczesny odpowiednik X-Frame-Options) plus <code>upgrade-insecure-requests</code>. Już to podnosi wynik w skanerach i nie ma prawa niczego zepsuć.</p>
 
-<h2>Jak je włączyć – trzy najczęstsze sytuacje</h2>
+<h2 id="jak-wlaczyc">Jak je włączyć – trzy najczęstsze sytuacje</h2>
 <h3>1. Strona za Cloudflare (albo innym CDN)</h3>
 <p>Najprościej. W panelu Cloudflare: <em>Rules → Transform Rules → Modify Response Header</em>, dodaj statyczne nagłówki dla całej domeny. HSTS ma osobny przełącznik w <em>SSL/TLS → Edge Certificates</em>. Zmiany działają od razu i nie dotykasz serwera.</p>
 <h3>2. WordPress na zwykłym hostingu</h3>
@@ -83,7 +84,7 @@ add_header Referrer-Policy "strict-origin-when-cross-origin" always;
 add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;</code></pre>
 <p>Słowo <code>always</code> jest ważne: bez niego nginx pomija nagłówki na stronach błędów, a skanery to wychwytują.</p>
 
-<h2>Dwa nagłówki, które warto usunąć</h2>
+<h2 id="co-usunac">Dwa nagłówki, które warto usunąć</h2>
 <p>Skanery patrzą też w drugą stronę: na to, czego serwer zdradza za dużo. Nagłówki <code>Server: Apache/2.4.29 (Ubuntu)</code> czy <code>X-Powered-By: PHP/7.4.3</code> mówią napastnikowi dokładnie, jakie dziury sprawdzić. Sama nazwa („nginx”, „cloudflare”) to nic strasznego; numer wersji – już tak, zwłaszcza gdy jest stara. W PHP wyłącza to dyrektywa <code>expose_php = Off</code>, w Apache <code>ServerTokens Prod</code>, w nginx <code>server_tokens off;</code>. Na hostingu współdzielonym często nie masz do tego dostępu – wtedy napisz do supportu albo schowaj serwer za CDN.</p>
 
 <h2>Czego się nie bać</h2>
@@ -94,7 +95,7 @@ add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
 </ul>
 
 <section class="fullbox">
-<h2>Sprawdź, których nagłówków brakuje Twojej stronie</h2>
+<h2 id="sprawdz-strone">Sprawdź, których nagłówków brakuje Twojej stronie</h2>
 <p>Darmowy szybki skan Webskan sprawdza wszystkie sześć nagłówków, przekierowanie na HTTPS, wycieki wersji serwera i do tego wydajność na telefonie. Bez e-maila, bez rejestracji, wynik w ok. 30 sekund.</p>
 <form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="pl"><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="url" inputmode="url" placeholder="https://twojafirma.pl" required maxlength="500" aria-label="Adres strony"><button class="btn" type="submit">Skanuj za darmo</button></form>
 <p class="note">Potrzebujesz gotowej listy dla webmastera lub hostingu? <a href="/#cena">Audyt pogłębiony Webskan</a> (249 zł, z ponownym sprawdzeniem po poprawkach) obejmuje certyfikat, przekierowania, wszystkie nagłówki i wycieki informacji o serwerze – razem z wydajnością, SEO technicznym, dostępnością i zepsutymi linkami, w jednym raporcie PDF z priorytetami.</p>

@@ -25,12 +25,13 @@
 <p class="eyebrow">Blog · 17 listopada 2026 · 6 min czytania</p>
 <h1>Napisaliśmy do 17 sklepów, że mają publicznie dostępny plik. Po tygodniu zamknęły go 4</h1>
 <p class="lead">Przy okazji <a href="/blog/skan-255-sklepow-internetowych/">skanu stron głównych małych sklepów internetowych</a> znaleźliśmy pliki, których nie powinno być widać z zewnątrz: wydruki konfiguracji PHP, logi błędów, panel do bazy danych. Do 17 sklepów wysłaliśmy po jednej krótkiej wiadomości: co to za plik, pod jakim adresem i jak go zamknąć. Dziś sprawdziliśmy, co się z tymi plikami stało. Wynik: 4 zamknięte, 13 otwartych, 0 odpowiedzi.</p>
+<p class="postjump" role="navigation" aria-label="Na tej stronie"><a href="#wyniki">Wyniki</a><a href="#co-dla-ciebie">Co z tego wynika</a><a href="#sprawdz-strone">Sprawdź swoją stronę</a><a href="#metoda">Metoda</a></p>
 
 <h2>Co dokładnie zrobiliśmy</h2>
 <p>Między 11 a 13 listopada 2026 r. wysłaliśmy 17 wiadomości na adres kontaktowy podany na stronie sklepu (zwykle <code>sklep@</code>, <code>kontakt@</code> albo <code>biuro@</code>). Każda dotyczyła jednego pliku i miała tę samą budowę: adres pliku, dwa zdania o tym, co plik zdradza, instrukcja zamknięcia w dwóch–trzech krokach i zdanie, że to jedyna wiadomość w tej sprawie i nie trzeba na nią odpisywać. Przed wysłaniem każdy plik został sprawdzony ręcznie: czy odpowiada kodem 200 i czy treść rzeczywiście jest tym, na co wygląda.</p>
 <p>17 listopada sprawdziliśmy te same adresy jeszcze raz, czyli po 4–6 dniach od wysyłki. Za „zamknięty” uznajemy tylko plik, który odpowiada błędem 403 lub 404. Za „otwarty” – taki, który nadal zwraca tę samą treść (sprawdzaliśmy treść, nie sam kod odpowiedzi). Nazw sklepów nie podajemy.</p>
 
-<h2>Wyniki</h2>
+<h2 id="wyniki">Wyniki</h2>
 <table class="vitals headers">
 <thead><tr><th>Rodzaj pliku</th><th>Wysłane</th><th>Zamknięte</th><th>Nadal otwarte</th></tr></thead>
 <tbody>
@@ -56,7 +57,7 @@
 <h2>3. Szesnaście z 17 sklepów nie podaje adresu do takich zgłoszeń</h2>
 <p>Istnieje na to prosty standard: plik <code>/.well-known/security.txt</code> (RFC 9116), w którym strona podaje, dokąd pisać w sprawach bezpieczeństwa. Miał go jeden sklep z 17 – i jest to jeden z czterech, które zamknęły plik (choć nasza wiadomość poszła akurat na adres ogólny, więc nie wiemy, czy to miało znaczenie). Pozostałe szesnaście nie zostawia innej drogi niż skrzynka do zamówień. W małej firmie nie chodzi o „dział bezpieczeństwa” – wystarczy, żeby taki e-mail trafił do osoby, która ma dostęp do serwera.</p>
 
-<h2>Co z tego wynika dla Ciebie</h2>
+<h2 id="co-dla-ciebie">Co z tego wynika dla Ciebie</h2>
 <h3>Sprawdź, czy sam nie masz takiego pliku</h3>
 <p>Osiem adresów do wpisania w przeglądarce i gotowe reguły dla Apache, nginx i WordPressa są w tekście <a href="/blog/publicznie-dostepne-pliki-na-stronie/">Publicznie dostępne pliki na stronie</a>. Zajmuje to pięć minut. Szybciej: formularz poniżej sprawdza kilkadziesiąt takich adresów naraz.</p>
 <h3>Ustal, kto dostaje wiadomości „techniczne”</h3>
@@ -70,13 +71,13 @@ Expires: 2027-11-17T00:00:00.000Z</code></pre>
 <p>Ostrożność wobec obcych e-maili o „problemie ze stroną” jest zdrowa. Uczciwe zgłoszenie da się sprawdzić samodzielnie i bez klikania w cokolwiek: podaje konkretny adres na <em>Twojej</em> domenie, który możesz wpisać ręcznie w przeglądarce. Nie zawiera załączników, nie prosi o hasło ani o płatność, nie grozi terminem. Jeśli pod podanym adresem rzeczywiście widać plik – problem jest prawdziwy niezależnie od tego, kto napisał.</p>
 
 <section class="fullbox" id="skan">
-<h2>Sprawdź swoją stronę – za darmo, w minutę</h2>
+<h2 id="sprawdz-strone">Sprawdź swoją stronę – za darmo, w minutę</h2>
 <p>Darmowy szybki skan Webskan sprawdza kilkadziesiąt typowych nazw plików konfiguracyjnych, logów, kopii i repozytoriów – i patrzy na treść odpowiedzi, nie tylko na kod HTTP. Do tego szybkość na telefonie, przekierowanie i HSTS, nagłówki bezpieczeństwa i podstawy SEO. Bez e-maila, bez rejestracji.</p>
 <form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="pl"><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="url" inputmode="url" placeholder="https://twojsklep.pl" required maxlength="500" aria-label="Adres strony"><button class="btn" type="submit">Skanuj za darmo</button></form>
 <p class="note">Szybki skan patrzy na stronę główną i typowe adresy plików. <a href="/#cena">Audyt pogłębiony</a> (249 zł) sprawdza całą witrynę – do 30 podstron, bezpieczeństwo, szybkość, dostępność i błędy widoczne dla klientów – z ponownym sprawdzeniem po poprawkach i 30 dniami <a href="/#cena">Webskan Monitora</a> w cenie.</p>
 </section>
 
-<h2>Metoda i zastrzeżenia</h2>
+<h2 id="metoda">Metoda i zastrzeżenia</h2>
 <p>Zestawienie wszystkich naszych pomiarów, z próbą, datą i metodą: <a href="/badania/">Małe polskie sklepy internetowe w liczbach</a>.</p>
 <ul>
 <li>Sklepy pochodzą z naszych skanów stron głównych małych polskich sklepów internetowych z listopada 2026 r.; wiadomość dostał każdy sklep z potwierdzonym plikiem, dla którego znaleźliśmy adres kontaktowy i do którego wcześniej nie pisaliśmy.</li>

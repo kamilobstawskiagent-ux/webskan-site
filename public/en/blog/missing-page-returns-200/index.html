@@ -27,8 +27,9 @@
 <p class="eyebrow">Blog · 22 November 2026 · 5 min read</p>
 <h1>We asked 527 small shops for a page that does not exist. 35 answered 200 OK</h1>
 <p class="lead">Every HTTP response carries a status code. People never see it; search engines, link checkers and uptime monitors read nothing else. On 22 November we requested one made-up URL from each of 527 small Polish online shops. A missing page should answer 404. Thirty-five shops answered 200 – “here is your page”.</p>
+<p class="postjump" role="navigation" aria-label="On this page"><a href="#numbers">The numbers</a><a href="#test-sites">Test your sites</a><a href="#fixing">Fixing it</a><a href="#check-site">Check a site</a></p>
 
-<h2>The numbers</h2>
+<h2 id="numbers">The numbers</h2>
 <p>Each shop got one request for a random path such as <code>/strona-ktorej-nie-ma-x7k2p9qa</code>, and we followed redirects. Ten shops could not be assessed: nine served a bot-verification screen to our client and one redirected to nowhere. That leaves 517.</p>
 <table class="vitals headers">
 <thead><tr><th>Response to a URL that does not exist</th><th>Shops</th><th>Share</th></tr></thead>
@@ -53,7 +54,7 @@
 <h3>Visitors lose the thread</h3>
 <p>Someone follows a link to a specific product and lands on the homepage with no explanation. A real error page says the page is gone and offers search and categories. A homepage does neither.</p>
 
-<h2>Test every site you maintain</h2>
+<h2 id="test-sites">Test every site you maintain</h2>
 <p>One site, one command:</p>
 <pre><code>curl -s -o /dev/null -w "%{http_code}\n" https://example.com/no-such-page-12345</code></pre>
 <p><code>404</code> or <code>410</code> is correct, <code>200</code> is a soft 404, <code>301</code>/<code>302</code> means a redirect – add <code>-L</code> to see where it ends. For a list of sites, this script probes both path shapes and follows redirects:</p>
@@ -77,7 +78,7 @@ done &lt; &quot;$1&quot;</code></pre>
 <pre><code>ok https://webskan.com/no-such-page-24448 -&gt; 404 0 https://webskan.com/no-such-page-24448
 SOFT-404 https://shop.example/no-such-page-9411 -&gt; 200 1 https://shop.example/</code></pre>
 
-<h2>Fixing it</h2>
+<h2 id="fixing">Fixing it</h2>
 <ul>
 <li><strong>Turn off “redirect 404s to the homepage”.</strong> It was the most common pattern in our data (19 of 35) and usually comes from an option in a redirect or SEO plugin, a theme setting or the shop platform. A 301 is right only when the old URL has a specific successor.</li>
 <li><strong>Serve the error page at the failing URL, without a redirect.</strong> If the site sends visitors to <code>/404.html</code> or <code>/page-404/</code>, that page exists, so the server truthfully answers 200. In Apache, point to a local path: <code>ErrorDocument 404 /404.html</code>. With a full URL starting with <code>https://</code>, Apache – per its own documentation – sends a redirect and the client never receives the original error status. The nginx equivalent is <code>error_page 404 /404.html;</code>.</li>
@@ -86,7 +87,7 @@ SOFT-404 https://shop.example/no-such-page-9411 -&gt; 200 1 https://shop.example
 </ul>
 
 <section class="fullbox">
-<h2>Check a site now</h2>
+<h2 id="check-site">Check a site now</h2>
 <p>The free Webskan quick scan runs Lighthouse, security headers, basic SEO checks and a probe for files that should not be public on any public site. No sign-up; results in about 30 seconds. The quick scan does not judge 404 handling – use the script above for that.</p>
 <form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="en"><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="url" inputmode="url" placeholder="https://yourproject.com" required maxlength="500" aria-label="Website address"><button class="btn" type="submit">Scan for free</button></form>
 <p class="note">Shipping sites with a coding agent? Give it the <a href="/developers/">Webskan MCP server</a> – free for 2 whole-site audits a day, <a href="/developers/#teams">Developer plan</a> for 30. The whole-site audit opens a missing URL in a real mobile browser and reports what it gets: <a href="/developers/findings/"><code>journey.404.soft</code>, <code>journey.404.redirect</code>, <code>journey.404.shows_home</code></a>.</p>

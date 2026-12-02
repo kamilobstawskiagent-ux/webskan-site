@@ -27,12 +27,13 @@
 <p class="eyebrow">Blog · 5 listopada 2026 · 7 min czytania</p>
 <h1>Core Web Vitals po ludzku: LCP, INP i CLS</h1>
 <p class="lead">Google ocenia wygodę Twojej strony trzema liczbami. Nie trzeba być programistą, żeby je zrozumieć – i żeby wiedzieć, komu i co zlecić do poprawy. Ten tekst tłumaczy każdą z nich na przykładach z typowej firmowej strony.</p>
+<p class="postjump" role="navigation" aria-label="Na tej stronie"><a href="#trzy-wskazniki">Trzy wskaźniki</a><a href="#sprawdz-sam">Sprawdź sam</a><a href="#od-czego-zaczac">Od czego zacząć</a><a href="#sprawdz-strone">Sprawdź stronę</a></p>
 
 <h2>Skąd w ogóle te trzy liczby</h2>
 <p>Core Web Vitals (po polsku „podstawowe wskaźniki internetowe”) to zestaw pomiarów, które Google zbiera z prawdziwych przeglądarek Chrome użytkowników odwiedzających Twoją stronę. Nie są to opinie, tylko czasy i odległości zmierzone na telefonach i komputerach ludzi, którzy naprawdę u Ciebie byli. Google publikuje je w <a href="https://pagespeed.web.dev/" rel="noopener">PageSpeed Insights</a> i w Search Console, w raporcie „Podstawowe wskaźniki internetowe”.</p>
 <p>Dlaczego warto się tym przejmować? Z dwóch powodów. Po pierwsze, od 2021 r. wskaźniki są jednym z sygnałów rankingowych Google. Sam w sobie to sygnał słaby – dobra treść nadal wygrywa z szybką pustą stroną – ale przy podobnej treści konkurentów robi różnicę. Po drugie, i ważniejsze: te same rzeczy, które psują wskaźniki, psują sprzedaż. Strona, która ładuje się 6 sekund na telefonie, traci dużą część odwiedzających, zanim cokolwiek zobaczą.</p>
 
-<h2>Trzy wskaźniki w jednym zdaniu każdy</h2>
+<h2 id="trzy-wskazniki">Trzy wskaźniki w jednym zdaniu każdy</h2>
 <table class="vitals">
 <thead><tr><th>Wskaźnik</th><th>Co mierzy</th><th>Dobrze</th><th>Źle</th></tr></thead>
 <tbody>
@@ -74,7 +75,7 @@
 </ul>
 <p>Co zlecić: wymiary dla obrazów i osadzeń, <code>font-display: swap</code> z dopasowanym fontem zastępczym (albo po prostu font systemowy), paski informacyjne jako warstwa nad treścią, nie nad nią „w dokumencie”.</p>
 
-<h2>Jak to sprawdzić samemu w 2 minuty</h2>
+<h2 id="sprawdz-sam">Jak to sprawdzić samemu w 2 minuty</h2>
 <ol>
 <li>Wejdź na <a href="https://pagespeed.web.dev/" rel="noopener">pagespeed.web.dev</a>, wpisz adres swojej strony, wybierz zakładkę „Telefon”.</li>
 <li>Sekcja u góry, „Sprawdź, jak radzą sobie prawdziwi użytkownicy”, to dane z terenu. Jeśli jej nie ma, strona ma za mało ruchu, żeby Google zebrało próbkę – wtedy liczy się tylko dolna część, czyli pomiar laboratoryjny.</li>
@@ -82,7 +83,7 @@
 </ol>
 <p>Jeśli masz Search Console, zajrzyj do raportu „Podstawowe wskaźniki internetowe” – pokazuje, które grupy podstron zawodzą, a nie tylko stronę główną. Często okazuje się, że strona główna jest w porządku, a problem mają wszystkie wpisy na blogu, bo mają ten sam ciężki szablon.</p>
 
-<h2>Od czego zacząć, gdy wszystko jest na czerwono</h2>
+<h2 id="od-czego-zaczac">Od czego zacząć, gdy wszystko jest na czerwono</h2>
 <p>Kolejność, która w praktyce daje najwięcej za najmniej pracy:</p>
 <ol>
 <li><strong>Obrazy</strong> – kompresja, właściwe rozmiary, wymiary w HTML. Jedna popołudniowa robota, poprawia LCP i CLS naraz.</li>
@@ -93,7 +94,7 @@
 <p>Czego nie robić: nie instalować trzech wtyczek „optymalizujących” naraz w nadziei, że któraś pomoże. Każda z nich dokłada własny kod, a konflikty między nimi to klasyczny sposób, żeby strona przestała działać na telefonie w piątek wieczorem.</p>
 
 <section class="fullbox">
-<h2>Sprawdź swoją stronę</h2>
+<h2 id="sprawdz-strone">Sprawdź swoją stronę</h2>
 <p>Darmowy szybki skan Webskan uruchamia Lighthouse na symulowanym telefonie i pokazuje wynik wydajności, kluczowe pomiary oraz listę podstawowych problemów. Bez e-maila, bez rejestracji, wynik w ok. 30 sekund.</p>
 <form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="pl"><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="url" inputmode="url" placeholder="https://twojafirma.pl" required maxlength="500" aria-label="Adres strony"><button class="btn" type="submit">Skanuj za darmo</button></form>
 <p class="note">Potrzebujesz konkretnej listy poprawek do przekazania webmasterowi? <a href="/#cena">Audyt pogłębiony Webskan</a> (249 zł, z ponownym sprawdzeniem po poprawkach) obejmuje Core Web Vitals na telefonie i komputerze, SEO techniczne, dostępność, bezpieczeństwo i zepsute linki – w jednym raporcie PDF, z priorytetami.</p>

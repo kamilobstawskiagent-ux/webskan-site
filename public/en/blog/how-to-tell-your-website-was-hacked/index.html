@@ -27,8 +27,9 @@
 <p class="eyebrow">Blog · 7 November 2026 · 9 min read</p>
 <h1>How to tell your website has been hacked: nine symptoms, a 10-minute check and what to do first</h1>
 <p class="lead">A hack of a small-business website rarely looks like the movies. Nobody replaces your home page with a skull. Instead the site works as usual, except that Google lists a few hundred pages about pills and casinos under your domain, phone visitors land in a counterfeit shop, and your contact form sends spam from your domain. The owner is the last to know – from a customer, from the host, or from a red screen in Chrome. Below: nine symptoms you can spot yourself, a 10-minute check (including how to see the site the way Google sees it), first steps in the right order, and how to get back into search results.</p>
+<p class="postjump" role="navigation" aria-label="On this page"><a href="#nine-symptoms">Nine symptoms</a><a href="#check">10-minute check</a><a href="#do-first">What to do first</a><a href="#who-fixes">Who fixes it</a><a href="#quick-check">Quick check</a></p>
 
-<h2>Nine symptoms you can see without logging in to the server</h2>
+<h2 id="nine-symptoms">Nine symptoms you can see without logging in to the server</h2>
 <ol>
 <li><strong>Google lists pages you never created.</strong> Search for <code>site:yourcompany.com</code> – if the results include addresses in a foreign language, about pills, gambling, cheap shoes or “free codes”, someone has added them to your site. Google calls this URL injection: the hacker creates new pages “often containing spammy words or links”.</li>
 <li><strong>The site redirects elsewhere – but not always.</strong> Typically only on phones, only when arriving from Google, only the first time. The owner opens a bookmark on a desktop and everything works. Google describes redirects set up, among other ways, “by modifying your server's configuration file(s)”.</li>
@@ -41,7 +42,7 @@
 <li><strong>Only Google sees the spam.</strong> According to Google, “many hackers make changes that are visible only to Google machines”: links rendered only when the visitor comes from Google, hidden from the logged-in owner. This is called cloaking, and it is why “everything looks fine” means nothing.</li>
 </ol>
 
-<h2>The 10-minute check</h2>
+<h2 id="check">The 10-minute check</h2>
 <ol>
 <li><strong><code>site:yourcompany.com</code> in an incognito window.</strong> Page through a few result pages. Then repeat with words that should not be on your site: <code>site:yourcompany.com viagra</code>, <code>site:yourcompany.com casino</code>, <code>site:yourcompany.com cheap</code>. Every hit is evidence.</li>
 <li><strong>Visit the site like a customer:</strong> on a phone, via a Google search, not from a bookmark. Check the home page and two subpages. Watch for a different address flashing before the page loads.</li>
@@ -56,7 +57,7 @@ A result above zero on a site that has nothing to do with casinos means injected
 <li><strong>Write down everything you found</strong> – addresses, screenshots, dates. Your host, your developer and the review request will need it.</li>
 </ol>
 
-<h2>What to do first – in this order</h2>
+<h2 id="do-first">What to do first – in this order</h2>
 <ol>
 <li><strong>Notify your host.</strong> Most hosts have a procedure: file scan, access logs, information on how they got in. Ask for a copy of the last 30 days of logs before they are overwritten.</li>
 <li><strong>Change every password from a clean computer:</strong> hosting panel, FTP/SFTP, CMS (all administrators), database, the e-mail account tied to the site. Turn on two-factor authentication wherever possible. If the passwords were reused elsewhere – there too.</li>
@@ -67,7 +68,7 @@ A result above zero on a site that has nothing to do with casinos means injected
 <li><strong>Request a review.</strong> Only when all issues in the report are fixed on all pages, click “Request Review” in Search Console and describe what happened and what you did – Google wants the request to explain the exact issue, the steps taken to fix it and the outcome. Timing: “from a few days to a few weeks”. Do not resubmit before a decision – premature, repeated requests can get you flagged as a repeat offender and waiting longer.</li>
 </ol>
 
-<h2>Symptom → cause → who fixes it</h2>
+<h2 id="who-fixes">Symptom → cause → who fixes it</h2>
 <table class="vitals headers">
 <thead><tr><th>What you see</th><th>Most common cause</th><th>Who fixes it and how much work</th></tr></thead>
 <tbody>
@@ -95,7 +96,7 @@ A result above zero on a site that has nothing to do with casinos means injected
 <p>We do not scan files on your server or remove malicious code – that is the job of your host, your developer and security plugins. We look at the site from outside, like a customer and like Google. The <a href="/en/#pricing">in-depth audit</a> finds things that make a hack easier or are its trace: server headers revealing software versions, missing security headers (including Content-Security-Policy), forms submitted over an unencrypted connection, mixed content, a canonical address pointing to another domain, indexing blocks and error pages. <strong>Webskan Monitor</strong> checks uptime every minute and once a day compares the home page with the previous day, alerting you when the site starts redirecting to another host, loses its title or its canonical points to a foreign domain, returns almost no content, stops redirecting to https, or when its appearance changes significantly (more than a third of the pixels; the e-mail carries yesterday/today screenshots and the alert text explicitly tells you to check for a hack). What Monitor will not see: spam rendered only for Googlebot or pages that are not in the navigation – that is what steps 3 and 4 of the check above are for.</p>
 
 <section class="fullbox">
-<h2>A quick picture, free</h2>
+<h2 id="quick-check">A quick picture, free</h2>
 <p>The free Webskan quick scan checks your site the way a customer's phone sees it: certificate and https redirect, basic security headers, performance and SEO. No e-mail, no sign-up, result in about 30 seconds.</p>
 <form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="en"><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="url" inputmode="url" placeholder="https://yourcompany.com" required maxlength="500" aria-label="Website address"><button class="btn" type="submit">Scan for free</button></form>
 <p class="note">Want someone to compare your site with yesterday's every day and write when something changes? <a href="/en/#pricing">Webskan Monitor</a> ($15/month); 30 days of Monitor are included with the <a href="/en/#pricing">in-depth audit</a> ($69).</p>

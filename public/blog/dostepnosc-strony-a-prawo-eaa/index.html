@@ -27,13 +27,14 @@
 <p class="eyebrow">Blog · 6 listopada 2026 · 9 min czytania</p>
 <h1>Dostępność strony a prawo: czy Polski Akt o Dostępności dotyczy Twojej firmy</h1>
 <p class="lead">Od 28 czerwca 2025 r. obowiązuje ustawa, która po raz pierwszy każe <em>prywatnym</em> firmom dbać o dostępność cyfrową: sklepów, systemów rezerwacji, bankowości, e-booków. Wokół niej narosło sporo straszenia („każda strona musi być zgodna z WCAG, bo kara”). Ten tekst porządkuje, kogo przepisy naprawdę dotyczą, kogo zwalniają, co konkretnie trzeba zrobić i dlaczego dostępność opłaca się także tym, których ustawa nie obejmuje.</p>
+<p class="postjump" role="navigation" aria-label="Na tej stronie"><a href="#czy-dotyczy">Czy to Ciebie dotyczy</a><a href="#bledy">Najczęstsze błędy</a><a href="#co-grozi">Co grozi</a><a href="#plan-tygodnia">Plan na tydzień</a><a href="#sprawdz-strone">Sprawdź stronę</a></p>
 <p class="note">To nie jest porada prawna. Opisujemy stan prawny na listopad 2026 r. w uproszczeniu; w razie wątpliwości co do własnej sytuacji skonsultuj się z prawnikiem.</p>
 
 <h2>Skąd to się wzięło</h2>
 <p>Źródłem jest unijny <strong>European Accessibility Act</strong> (dyrektywa 2019/882), w Polsce wdrożony ustawą z 26 kwietnia 2024 r. <em>o zapewnianiu spełniania wymagań dostępności niektórych produktów i usług przez podmioty gospodarcze</em>, potocznie: <strong>Polski Akt o Dostępności</strong> (PAD). Przepisy stosuje się od <strong>28 czerwca 2025 r.</strong></p>
 <p>Ważne rozróżnienie: od 2019 r. istnieje osobna ustawa o dostępności cyfrowej, ale dotyczy ona wyłącznie podmiotów publicznych (urzędów, szkół, szpitali). PAD to pierwszy akt, który sięga do sektora prywatnego – choć nie do całego.</p>
 
-<h2>Czy to dotyczy Twojej strony? Trzy pytania</h2>
+<h2 id="czy-dotyczy">Czy to dotyczy Twojej strony? Trzy pytania</h2>
 <h3>1. Czy świadczysz jedną z objętych usług?</h3>
 <p>Ustawa nie mówi „każda strona WWW ma być dostępna”. Wymienia konkretne rodzaje usług i produktów. Dla typowej firmy liczą się przede wszystkim <strong>usługi handlu elektronicznego</strong>, zdefiniowane jako usługi oferowane lub świadczone na odległość przez strony internetowe i aplikacje mobilne, drogą elektroniczną, na indywidualne żądanie konsumenta <strong>w celu zawarcia umowy</strong>. Oprócz tego objęte są m.in. bankowość detaliczna, e-booki i czytniki, usługi telekomunikacyjne, dostęp do mediów audiowizualnych oraz elementy transportu pasażerskiego (strony, aplikacje, e-bilety).</p>
 <p>W praktyce:</p>
@@ -58,7 +59,7 @@
 <p>Sama ustawa formułuje wymagania funkcjonalnie („postrzegalna, funkcjonalna, zrozumiała, solidna”). Konkret daje norma zharmonizowana <strong>EN 301 549</strong> (obecnie wskazana wersja V3.2.1 z 2021 r.), której rozdział o stronach WWW i aplikacjach odpowiada wprost wytycznym <strong>WCAG 2.1 na poziomie AA</strong>. Jeśli Twoja strona spełnia WCAG 2.1 AA, domniemywa się, że spełnia wymagania ustawy. To ten sam poziom, który od lat obowiązuje urzędy, więc wiedza i narzędzia już istnieją.</p>
 <p>Poza samą stroną są obowiązki informacyjne: w regulaminie (lub równoważnym dokumencie) trzeba podać, jak usługa spełnia wymagania dostępności, a jeśli ich nie spełnia – zawiadomić o tym organ nadzoru wraz z planem naprawy.</p>
 
-<h2>Najczęstsze błędy, które znajdujemy na firmowych stronach</h2>
+<h2 id="bledy">Najczęstsze błędy, które znajdujemy na firmowych stronach</h2>
 <p>WCAG ma kilkadziesiąt kryteriów, ale większość stron przegrywa na tych samych kilku. Tabela pokazuje, co to jest, kogo wyklucza i jak trudno to naprawić.</p>
 <table class="vitals headers">
 <thead><tr><th>Problem</th><th>Na czym polega</th><th>Kogo wyklucza</th><th>Naprawa</th></tr></thead>
@@ -77,7 +78,7 @@
 <p>Narzędzia takie jak axe-core (używa go Lighthouse i nasz audyt) wykrywają niezawodnie około <strong>30–40% kryteriów</strong>: kontrast, brakujące <code>alt</code>, etykiety, nazwy przycisków, strukturę nagłówków, atrybuty języka, poprawność ARIA. To jest dokładnie ta część, która najczęściej zawodzi i którą najłatwiej naprawić, więc od niej warto zacząć.</p>
 <p>Automat <strong>nie oceni</strong>, czy tekst alternatywny ma sens („IMG_2034.jpg” poprawnie wypełnia atrybut), czy kolejność fokusu jest logiczna, czy komunikaty o błędach da się zrozumieć, czy film ma dobre napisy. Do tego potrzebny jest test ręczny: przejście przez ścieżkę zakupu samą klawiaturą i z czytnikiem ekranu (na Windows darmowy NVDA, na Macu wbudowany VoiceOver, na telefonie TalkBack lub VoiceOver). Jeśli Twoja strona ma jedną kluczową ścieżkę (koszyk → płatność), taki test to godzina pracy.</p>
 
-<h2>Co grozi za brak dostępności</h2>
+<h2 id="co-grozi">Co grozi za brak dostępności</h2>
 <p>Nadzór nad usługami handlu elektronicznego sprawuje Minister Cyfryzacji, a system koordynuje Prezes Zarządu PFRON. Konsument, który trafi na barierę, może zgłosić to organowi. Procedura jest stopniowa: najpierw <strong>wezwanie</strong> do usunięcia naruszeń w wyznaczonym terminie, a dopiero przy braku reakcji <strong>kara pieniężna</strong> (ustawa przewiduje kary do dziesięciokrotności przeciętnego wynagrodzenia, nie więcej niż 10% obrotu) lub nakaz wycofania usługi. Innymi słowy: nikt nie dostanie kary za pojedynczy brakujący <code>alt</code> w dniu kontroli, ale zignorowane wezwanie już kosztuje.</p>
 <p>Większym ryzykiem niż kara jest zwykle rynek: zamówienia publiczne i duzi klienci B2B coraz częściej wymagają oświadczenia o dostępności, a platformy i marketplace’y przerzucają obowiązki na sprzedawców w regulaminach.</p>
 
@@ -89,7 +90,7 @@
 <li><strong>Mikro nie znaczy na zawsze.</strong> Firma, która dziś ma 8 osób, za dwa lata może mieć 12 – i wtedy przepisy zaczną ją obowiązywać bez okresu przejściowego.</li>
 </ul>
 
-<h2>Od czego zacząć: plan na tydzień</h2>
+<h2 id="plan-tygodnia">Od czego zacząć: plan na tydzień</h2>
 <ol>
 <li><strong>Ustal, czy podlegasz</strong> (trzy pytania wyżej). Jeśli tak, zapisz to w regulaminie razem z informacją, jak zapewniasz dostępność.</li>
 <li><strong>Zrób test automatyczny</strong> strony głównej, karty produktu, koszyka i płatności. Spisz błędy według częstości, nie według kolejności w raporcie.</li>
@@ -100,7 +101,7 @@
 </ol>
 
 <section class="fullbox">
-<h2>Sprawdź, jak Twoja strona wypada w teście dostępności</h2>
+<h2 id="sprawdz-strone">Sprawdź, jak Twoja strona wypada w teście dostępności</h2>
 <p>Audyt pogłębiony Webskan uruchamia axe-core na stronie głównej i podstronach, sprawdza kontrast, teksty alternatywne, etykiety formularzy, strukturę nagłówków i atrybuty ARIA, a wyniki dostajesz w raporcie PDF z listą poprawek uporządkowaną od najważniejszych – razem z wydajnością na telefonie, SEO technicznym i bezpieczeństwem. 249 zł, raport zwykle w ciągu 1–2 godzin; w cenie ponowne sprawdzenie po poprawkach i 30 dni Webskan Monitora.</p>
 <p><a class="btn" href="/#zamow">Zamów audyt pogłębiony – 249&nbsp;zł</a></p>
 <p class="note">Chcesz najpierw zobaczyć szybki obraz? <a href="/">Darmowy szybki skan</a> pokaże ocenę dostępności z Lighthouse i najczęstsze błędy strony głównej w ok. 30 sekund, bez e-maila i rejestracji.</p>

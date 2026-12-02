@@ -27,6 +27,7 @@
 <p class="eyebrow">Blog · 7 listopada 2026 · 8 min czytania</p>
 <h1>Profil Firmy w Google a Twoja strona: co musi się zgadzać i jak to sprawdzić w 15 minut</h1>
 <p class="lead">Dla wielu małych firm wizytówka w Google (Profil Firmy, dawniej Google Moja Firma) przynosi więcej telefonów niż sama strona: pokazuje się w mapach i w wynikach „w pobliżu”, ma przycisk „Zadzwoń” i „Wskazówki dojazdu”. Problem w tym, że wizytówkę ktoś zakładał trzy lata temu, stronę przerabiano dwa razy, a numer telefonu zmienił się po drodze. Klient widzi jedno w Google, drugie na stronie i nie wie, czemu wierzyć – Google też. Poniżej: dziesięć miejsc, w których oba źródła muszą mówić to samo, test w 15 minut z telefonu i tabela, kto co naprawia.</p>
+<p class="postjump" role="navigation" aria-label="Na tej stronie"><a href="#dziesiec-miejsc">Dziesięć miejsc</a><a href="#test">Test w 15 minut</a><a href="#kto-naprawia">Kto naprawia</a><a href="#szybki-test">Szybki test</a></p>
 
 <h2>Dlaczego to ma znaczenie</h2>
 <ul>
@@ -36,7 +37,7 @@
 <li><strong>Weryfikacja i zawieszenia.</strong> Przy weryfikacji nagraniem wideo Google wymaga, by nazwa widoczna na nagraniu (szyld, trwały element lokalu) zgadzała się z nazwą w profilu; przykładowy powód odrzucenia z pomocy Google: „nazwa firmy niewidoczna na witrynie”. Profile łamiące wytyczne – nazwa z hasłem reklamowym, adres biura wirtualnego – Google może zawiesić lub wyłączyć, a zawieszony profil znika z map razem z opiniami.</li>
 </ul>
 
-<h2>Dziesięć miejsc, w których profil i strona muszą się zgadzać</h2>
+<h2 id="dziesiec-miejsc">Dziesięć miejsc, w których profil i strona muszą się zgadzać</h2>
 <ol>
 <li><strong>Nazwa firmy.</strong> Jedna, ta sama pisownia: w profilu, w tytule strony głównej, w stopce, w regulaminie. Bez dopisków typu „Najlepszy hydraulik Kraków 24h” w nazwie profilu – wytyczne wprost zakazują haseł reklamowych, opisów usług, lokalizacji, godzin, numerów telefonu i adresów WWW w nazwie i ostrzegają, że grozi za to zawieszenie.</li>
 <li><strong>Numer telefonu.</strong> Ten sam numer w profilu i w nagłówku lub stopce strony, zapisany jako klikalny link (<code>tel:</code>). Google zaleca numer lokalny zamiast centralnej infolinii, wymaga, by numer był pod bezpośrednią kontrolą firmy, i zabrania numerów oraz adresów, które przekierowują do innych stron lub numerów niż rzeczywista firma. Jeden numer w profilu i na stronie, ten sam co do cyfry.</li>
@@ -50,7 +51,7 @@
 <li><strong>Linki w profilu: rezerwacja, menu, zamówienia.</strong> Przycisk „Zarezerwuj” prowadzący do nieaktualnego systemu albo „Menu” do PDF-a z zeszłorocznymi cenami to te same błędy, co martwy numer – tylko trudniej je zauważyć, bo działają u kogoś innego. Wytyczne dodają: link do menu nie może prowadzić bezpośrednio do zewnętrznego serwisu zamówień lub dostaw.</li>
 </ol>
 
-<h2>Test w 15 minut, z telefonu</h2>
+<h2 id="test">Test w 15 minut, z telefonu</h2>
 <ol>
 <li><strong>Wpisz w Google nazwę firmy i miasto</strong> w oknie incognito. Zapisz, co widzisz w wizytówce: nazwę, adres, telefon, godziny, link. To wersja, którą widzą klienci – nie panel.</li>
 <li><strong>Kliknij „Zadzwoń”.</strong> Kto odbiera, po ilu sygnałach, czy to na pewno Twoja firma. Zrób to samo z numerem ze strony kontaktowej.</li>
@@ -62,7 +63,7 @@
 <li><strong>Zapisz wynik na jednej kartce</strong>: nazwa, adres, telefon, godziny, adres strony – w wersji obowiązującej. Od dziś każda zmiana zaczyna się od tej kartki, a kończy w obu miejscach.</li>
 </ol>
 
-<h2>Objaw → przyczyna → kto naprawia</h2>
+<h2 id="kto-naprawia">Objaw → przyczyna → kto naprawia</h2>
 <table class="vitals headers">
 <thead><tr><th>Co widzisz</th><th>Najczęstsza przyczyna</th><th>Kto naprawia i ile to pracy</th></tr></thead>
 <tbody>
@@ -89,7 +90,7 @@
 <p>Webskan ogląda stronę, nie Twój profil w Google – do profilu nie mamy dostępu i nie prosimy o niego. Po stronie witryny <a href="/#cena">audyt pogłębiony</a> sprawdza to, co w tym tekście dotyczy strony: czy numer telefonu i adres e-mail są klikalne, czy jest formularz kontaktowy i czy działa, czy wersje <code>www</code> i bez <code>www</code> przekierowują na jedną, czy adres kanoniczny wskazuje właściwą stronę, czy certyfikat i przekierowanie na <code>https</code> są w porządku, oraz czy strona ma dane strukturalne i czy są poprawnym JSON-em (nie oceniamy jednak, czy ich treść zgadza się z Twoją wizytówką – to punkt 6 testu powyżej). Porównanie profilu ze stroną zrób sam według listy wyżej; zajmuje kwadrans i nie wymaga narzędzi.</p>
 
 <section class="fullbox">
-<h2>Szybki obraz za darmo</h2>
+<h2 id="szybki-test">Szybki obraz za darmo</h2>
 <p>Darmowy szybki skan Webskan sprawdza stronę tak, jak widzi ją telefon klienta po kliknięciu linku z wizytówki: certyfikat i przekierowanie na https, podstawowe nagłówki bezpieczeństwa, wydajność i SEO. Bez e-maila, bez rejestracji, wynik w ok. 30 sekund.</p>
 <form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="pl"><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="url" inputmode="url" placeholder="https://twojafirma.pl" required maxlength="500" aria-label="Adres strony"><button class="btn" type="submit">Skanuj za darmo</button></form>
 <p class="note">Chcesz pełnej listy ustaleń z zaleceniami i ponownym sprawdzeniem po poprawkach? <a href="/#cena">Audyt pogłębiony</a> (249 zł) z 30 dniami <a href="/#cena">Webskan Monitora</a> w cenie.</p>

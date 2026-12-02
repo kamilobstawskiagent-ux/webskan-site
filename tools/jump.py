@@ -16,13 +16,32 @@ JUMP={
  'en/research/small-polish-online-shops':[('Summary','zestawienie'),('Shop measurements','pomiary'),('WordPress vulnerabilities','register'),('Method','metoda'),('Citing','cytowanie')],
  'en/research':[('Summary','summary'),('Last 12 months','record'),('Used in attacks','exploited'),('Bundled libraries','bundled'),('Method','method'),('Citing','citing')],
 }
+# Zwykłe wpisy bloga: etykiety w tools/jump-labels.json ({"posts":{ścieżka:[{label,id,h2,has_id}]}}), h2 dopasowywane po pełnym tekście.
+import json
+_lab=os.path.join(os.path.dirname(os.path.abspath(__file__)),'jump-labels.json')
+H2TXT={}
+if os.path.exists(_lab):
+    for p,its in json.load(open(_lab))['posts'].items():
+        if p in JUMP: continue
+        JUMP[p]=[(it['label'],it['id']) for it in its]
+        H2TXT[p]={it['id']:it['h2'] for it in its}
+def _plain(x): return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>','',x))).strip()
+def setids(s,path):
+    for i,txt in H2TXT.get(path,{}).items():
+        if f'id="{i}"' in s: continue
+        ms=[m for m in re.finditer(r'<h2([^>]*)>(.*?)</h2>',s,flags=re.S) if _plain(m.group(2))==_plain(txt)]
+        assert len(ms)==1,(path,txt,len(ms))
+        m=ms[0]; assert 'id=' not in m.group(1),(path,txt)
+        s=s[:m.start()]+f'<h2 id="{i}"{m.group(1)}>'+s[m.start()+3+len(m.group(1))+1:]
+    return s
 TOTOP='<script src="/totop.js" defer></script>'
 def totop(s):
     if TOTOP in s: return s
     return s.replace('</body>',TOTOP+'</body>',1)
 for path,items in JUMP.items():
     f=os.path.join(S,path,'index.html'); s=open(f).read()
-    s=re.sub(r'\n?<p class="postjump">.*?</p>','',s,flags=re.S)
+    s=re.sub(r'\n?<p class="postjump"[^>]*>.*?</p>','',s,flags=re.S)
+    s=setids(s,path)
     for it in items:
         if len(it)==3:
             label,i,start=it

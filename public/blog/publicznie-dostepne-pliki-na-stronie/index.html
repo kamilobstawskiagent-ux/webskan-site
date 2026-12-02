@@ -25,11 +25,12 @@
 <p class="eyebrow">Blog · 12 listopada 2026 · 8 min czytania</p>
 <h1>Publicznie dostępne pliki na stronie: phpinfo, logi, .git, kopie bazy – jak sprawdzić i zamknąć</h1>
 <p class="lead">Strona działa, certyfikat jest, sklep sprzedaje – a pod adresem <code>twojsklep.pl/info.php</code> od trzech lat leży pełna konfiguracja serwera, pod <code>/wp-content/debug.log</code> 190 MB komunikatów o błędach, a pod <code>/.git/</code> cały kod strony z historią zmian. Nikt tego nie widzi, bo nikt tam nie wchodzi – poza skanerami, które robią to automatycznie, całą dobę. Gdy <a href="/blog/skan-255-sklepow-internetowych/">przeskanowaliśmy 255 małych sklepów internetowych</a>, taki plik miał co jedenasty. Poniżej: które adresy sprawdzić, co każdy plik zdradza i jak go zamknąć.</p>
+<p class="postjump" role="navigation" aria-label="Na tej stronie"><a href="#sprawdzenie">Sprawdzenie w 5 minut</a><a href="#co-zdradzaja">Co zdradzają</a><a href="#jak-zamknac">Jak zamknąć</a><a href="#sprawdz-strone">Sprawdź stronę</a><a href="#pytania">Pytania</a></p>
 
 <h2>Skąd się biorą takie pliki</h2>
 <p>Prawie nigdy z włamania. Zwykle to pozostałość po pracy nad stroną: wykonawca wgrał <code>info.php</code>, żeby sprawdzić wersję PHP na nowym hostingu, i zapomniał usunąć; ktoś włączył tryb debugowania w WordPressie i nigdy go nie wyłączył; strona była wdrażana przez <code>git pull</code> bezpośrednio w katalogu publicznym; przed migracją zrobiono kopię bazy „na chwilę” do <code>public_html/backup.sql</code>; panel Adminer wgrano, bo hosting nie miał phpMyAdmina. Każda z tych rzeczy ma sens przez godzinę. Problem w tym, że serwer WWW serwuje wszystko, co leży w katalogu publicznym, dopóki ktoś mu tego nie zabroni.</p>
 
-<h2>Sprawdzenie w 5 minut</h2>
+<h2 id="sprawdzenie">Sprawdzenie w 5 minut</h2>
 <p>Potrzebna jest tylko przeglądarka w trybie prywatnym (żeby nie korzystać z zalogowanej sesji). Pod każdym z poniższych adresów powinien pojawić się błąd <strong>403</strong> lub <strong>404</strong> (albo przekierowanie na stronę główną). Jeśli widać treść – plik jest publiczny.</p>
 <table class="vitals headers">
 <thead><tr><th>Adres do sprawdzenia</th><th>Co to jest</th></tr></thead>
@@ -46,7 +47,7 @@
 </table>
 <p>To lista najczęstszych nazw, nie wszystkich możliwych. Skaner, który sprawdza kilkadziesiąt wariantów naraz i rozpoznaje treść (a nie tylko kod odpowiedzi – wiele hostingów odpowiada „200” stroną błędu), jest w <a href="#skan">darmowym skanie Webskan</a> na dole tej strony.</p>
 
-<h2>Co każdy z tych plików zdradza</h2>
+<h2 id="co-zdradzaja">Co każdy z tych plików zdradza</h2>
 <h3>phpinfo.php / info.php</h3>
 <p>Jedna strona z pełną konfiguracją: dokładna wersja PHP i serwera, ścieżki na dysku (<code>/home/klient123/domains/…</code>), załadowane moduły, limity, czasem zmienne środowiskowe – a w nich bywają hasła do bazy i klucze API. Dla kogoś, kto szuka strony podatnej na konkretny błąd w konkretnej wersji, to gotowa odpowiedź na pytanie „czy warto tu próbować”.</p>
 <h3>Logi błędów (debug.log, error_log)</h3>
@@ -60,7 +61,7 @@
 <h3>.DS_Store</h3>
 <p>Najmniej groźny, ale wymowny: plik, który macOS tworzy w każdym katalogu otwartym w Finderze, zawiera listę plików i podkatalogów – także tych, których nazw nikt by nie zgadł (<code>stara-wersja/</code>, <code>kopia_2023.zip</code>). Jego obecność zwykle oznacza, że pliki wgrywano ręcznie i nikt nie przeglądał, co dokładnie trafiło na serwer.</p>
 
-<h2>Jak to zamknąć</h2>
+<h2 id="jak-zamknac">Jak to zamknąć</h2>
 <p>Dwa kroki, w tej kolejności: <strong>usunąć</strong> plik z katalogu publicznego (albo przenieść poza niego), a potem <strong>zabronić</strong> serwerowi serwowania takich plików w ogóle – żeby następny <code>info.php</code> też był niewidoczny. Katalog publiczny to zwykle <code>public_html</code>, <code>htdocs</code> lub <code>www</code> w menedżerze plików hostingu albo przez FTP/SFTP.</p>
 <h3>Apache (większość hostingów współdzielonych) – plik .htaccess</h3>
 <p>W głównym katalogu strony (tam, gdzie jest <code>index.php</code>) dopisać na początku pliku <code>.htaccess</code>:</p>
@@ -97,13 +98,13 @@ define('WP_DEBUG_DISPLAY', false);
 </ol>
 
 <section class="fullbox" id="skan">
-<h2>Sprawdź swoją stronę – za darmo, w minutę</h2>
+<h2 id="sprawdz-strone">Sprawdź swoją stronę – za darmo, w minutę</h2>
 <p>Darmowy szybki skan Webskan sprawdza kilkadziesiąt typowych nazw plików konfiguracyjnych, logów, kopii i repozytoriów – i patrzy na treść odpowiedzi, nie tylko na kod HTTP, więc strona błędu zwracana jako „200” nie da fałszywego alarmu. Do tego szybkość na telefonie, przekierowanie i HSTS, nagłówki bezpieczeństwa i podstawy SEO. Bez e-maila, bez rejestracji.</p>
 <form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="pl"><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="url" inputmode="url" placeholder="https://twojsklep.pl" required maxlength="500" aria-label="Adres strony"><button class="btn" type="submit">Skanuj za darmo</button></form>
 <p class="note">Szybki skan patrzy na stronę główną i typowe adresy plików. <a href="/#cena">Audyt pogłębiony</a> (249 zł) sprawdza całą witrynę – do 30 podstron, bezpieczeństwo, szybkość, dostępność i błędy widoczne dla klientów – z ponownym sprawdzeniem po poprawkach i 30 dniami <a href="/#cena">Webskan Monitora</a> w cenie.</p>
 </section>
 
-<h2>Najczęstsze pytania</h2>
+<h2 id="pytania">Najczęstsze pytania</h2>
 <h3>Hosting mówi, że „to normalne” albo że plik jest potrzebny</h3>
 <p>Żaden z wymienionych plików nie jest potrzebny do działania sklepu. Jeśli panel hostingu sam tworzy <code>info.php</code> lub <code>error_log</code>, reguła w <code>.htaccess</code> rozwiązuje problem bez kłótni z hostingiem.</p>
 <h3>Czy samo zablokowanie w .htaccess wystarczy, bez usuwania pliku?</h3>

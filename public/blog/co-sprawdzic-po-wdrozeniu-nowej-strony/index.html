@@ -27,8 +27,9 @@
 <p class="eyebrow">Blog · 6 listopada 2026 · 10 min czytania</p>
 <h1>Co sprawdzić po wdrożeniu nowej strony: checklista 24 punktów</h1>
 <p class="lead">Nowa strona wygląda świetnie, agencja wystawiła fakturę, wszyscy są zadowoleni. A potem okazuje się, że od trzech tygodni Google jej nie widzi, formularz kontaktowy wysyła maile w próżnię, a stare adresy z wizytówek prowadzą na „404”. To nie są rzadkie wpadki – to standardowy zestaw błędów wdrożeniowych, które widzimy niemal w każdym audycie świeżo uruchomionej strony. Poniżej lista rzeczy do sprawdzenia w pierwszym tygodniu, z instrukcją, jak każdą z nich zweryfikować samodzielnie w minutę.</p>
+<p class="postjump" role="navigation" aria-label="Na tej stronie"><a href="#dzien-pierwszy">Pierwszy dzień</a><a href="#https">HTTPS</a><a href="#formularze">Formularze i zgody</a><a href="#telefon">Telefon i szybkość</a><a href="#po-tygodniu">Po tygodniu</a><a href="#kto-odpowiada">Kto odpowiada</a></p>
 
-<h2>Dzień pierwszy: czy strona w ogóle jest widoczna</h2>
+<h2 id="dzien-pierwszy">Dzień pierwszy: czy strona w ogóle jest widoczna</h2>
 <ol>
 <li><strong>Czy ze stagingu nie został „noindex”.</strong> Wersje robocze blokuje się przed Google znacznikiem <code>&lt;meta name="robots" content="noindex"&gt;</code> albo wpisem w <code>robots.txt</code>; przy przenoszeniu na produkcję bardzo często zostaje. <em>Jak sprawdzić:</em> otwórz <code>twojadomena.pl/robots.txt</code> – nie powinno tam być <code>Disallow: /</code>; w kodzie strony głównej (Ctrl+U) wyszukaj „noindex”. W WordPressie: Ustawienia → Czytanie → odhaczone „Proś wyszukiwarki o nieindeksowanie”.</li>
 <li><strong>Przekierowania ze starych adresów.</strong> Jeśli strona istniała wcześniej, każdy stary adres podstrony (oferta, kontakt, wpisy na blogu) powinien przekierowywać kodem 301 na nowy odpowiednik. Bez tego tracisz pozycje w Google i ruch z linków, które przez lata trafiły do internetu i na wizytówki. <em>Jak sprawdzić:</em> weź 10 starych adresów z Search Console lub ze starej mapy strony i wklej je w przeglądarkę. Każdy ma wylądować na sensownej nowej stronie, nie na 404 i nie na stronie głównej.</li>
@@ -38,7 +39,7 @@
 <li><strong>Własna strona 404.</strong> Wpisz nieistniejący adres. Strona powinna zwracać kod 404 (nie 200 z napisem „nie znaleziono” – Google indeksuje takie „miękkie 404” jako śmieci) i prowadzić użytkownika dalej: menu, wyszukiwarka, kontakt.</li>
 </ol>
 
-<h2>HTTPS i bezpieczeństwo podstawowe</h2>
+<h2 id="https">HTTPS i bezpieczeństwo podstawowe</h2>
 <ol start="7">
 <li><strong>Certyfikat i przekierowanie na https.</strong> Kłódka na stronie głównej to za mało; sprawdź, czy wpisanie <code>http://</code> przenosi na <code>https://</code> i czy certyfikat obejmuje też wersję z <code>www</code>. <em>Jak sprawdzić:</em> wpisz adres z <code>http://</code> ręcznie; kliknij kłódkę i zobacz datę ważności certyfikatu – jeśli nie odnawia się automatycznie, wpisz przypomnienie do kalendarza.</li>
 <li><strong>Mixed content.</strong> Obrazki, skrypty lub czcionki ładowane po <code>http://</code> na stronie https – klasyka po migracji ze starej strony, bo adresy siedzą w treści. Przeglądarka blokuje je albo usuwa kłódkę. <em>Jak sprawdzić:</em> otwórz konsolę przeglądarki (F12 → Console) na kilku podstronach i poszukaj ostrzeżeń „Mixed Content”.</li>
@@ -47,7 +48,7 @@
 <li><strong>Kopia zapasowa.</strong> Zapytaj hosting lub agencję: jak często, gdzie i czy ktoś kiedykolwiek próbował ją odtworzyć. Kopia, której nikt nie testował, to życzenie, nie kopia.</li>
 </ol>
 
-<h2>Czy to działa: formularze, analityka, zgody</h2>
+<h2 id="formularze">Czy to działa: formularze, analityka, zgody</h2>
 <ol start="12">
 <li><strong>Formularz kontaktowy – wyślij testowe zgłoszenie.</strong> Z telefonu, nie z komputera agencji. Sprawdź, czy mail doszedł, do kogo, czy nie wpadł do spamu i czy odpowiedź „Dziękujemy” pojawia się na stronie. Najczęstsze awarie: hosting blokuje wysyłkę PHP, adres docelowy to skrzynka programisty, brak konfiguracji SPF/DKIM dla domeny, przez co wszystko ląduje w spamie.</li>
 <li><strong>SPF, DKIM, DMARC dla domeny.</strong> Jeśli strona wysyła maile (formularz, sklep, newsletter), domena potrzebuje tych trzech rekordów DNS – inaczej Gmail i Outlook odrzucają lub oznaczają jako spam. <em>Jak sprawdzić:</em> wyślij mail z formularza na konto Gmail → „Pokaż oryginał” → trzy linijki PASS.</li>
@@ -56,7 +57,7 @@
 <li><strong>Cele konwersji.</strong> Jeśli płacisz za reklamy, wyślij testowe zgłoszenie i sprawdź, czy konwersja pojawiła się w Google Ads / Analytics. Bez tego algorytm reklamowy optymalizuje w ciemno.</li>
 </ol>
 
-<h2>Telefon, szybkość, dostępność</h2>
+<h2 id="telefon">Telefon, szybkość, dostępność</h2>
 <ol start="17">
 <li><strong>Wynik PageSpeed na telefonie.</strong> Nowa strona z nowego szablonu bywa wolniejsza od starej, bo ma animacje, ciężkie czcionki i nieskompresowane zdjęcia z sesji. <em>Jak sprawdzić:</em> <a href="https://pagespeed.web.dev/" rel="noopener">pagespeed.web.dev</a>, zakładka „Telefon”; LCP poniżej 2,5 s to cel. Dlaczego strony są wolne na telefonie i co z tym zrobić: <a href="/blog/dlaczego-strona-jest-wolna-na-telefonie/">tutaj</a>.</li>
 <li><strong>Obrazy.</strong> Zdjęcie 4000×3000 px wyświetlane w okienku 400 px to najczęstsza pojedyncza przyczyna wolnej strony. Sprawdź wagę strony głównej (PageSpeed pokaże „Prawidłowo dobieraj rozmiar obrazów”) i czy CMS generuje wersje WebP/AVIF.</li>
@@ -72,10 +73,10 @@
 <li><strong>Teksty zastępcze i literówki.</strong> Wyszukaj w całej stronie „Lorem ipsum”, „tytuł wpisu”, „tutaj wstaw”, „example.com” i numer telefonu z szablonu. Sprawdź tytuły zakładek (<code>&lt;title&gt;</code>) na kilku podstronach – często wszystkie mają ten sam tytuł albo „Strona główna – Nowa witryna”.</li>
 </ol>
 
-<h2>Po tygodniu</h2>
+<h2 id="po-tygodniu">Po tygodniu</h2>
 <p>Wróć do Search Console: zakładka „Strony” pokaże, ile adresów Google zindeksował i dlaczego pominął resztę (najczęściej: przekierowania, duplikaty, „wykryta – obecnie niezindeksowana”). Zakładka „Podstawowe wskaźniki internetowe” zacznie pokazywać dane od prawdziwych użytkowników, gdy ruch jest wystarczający. Porównaj liczbę zgłoszeń z formularza i telefonów z okresem sprzed wdrożenia – spadek po nowej stronie to zwykle nie „gorszy sezon”, tylko któryś z punktów powyżej.</p>
 
-<h2>Kto za to odpowiada</h2>
+<h2 id="kto-odpowiada">Kto za to odpowiada</h2>
 <p>Większość tych punktów leży formalnie po stronie wykonawcy, ale w praktyce nikt ich nie sprawdza, jeśli zleceniodawca nie poprosi. Dobra praktyka: wpisać tę listę do umowy jako warunki odbioru i przejść ją wspólnie przed ostatnią płatnością. Agencja, która sama o to prosi, to dobry znak.</p>
 
 <section class="fullbox">

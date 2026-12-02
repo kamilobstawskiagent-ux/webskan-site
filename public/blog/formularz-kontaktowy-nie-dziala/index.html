@@ -27,6 +27,7 @@
 <p class="eyebrow">Blog · 7 listopada 2026 · 7 min czytania</p>
 <h1>Formularz kontaktowy nie działa? Jak to sprawdzić w 10 minut</h1>
 <p class="lead">To najczęstsza cicha awaria firmowej strony. Strona się ładuje, kłódka świeci, formularz pokazuje „Dziękujemy, wiadomość wysłana” – a zapytania od tygodni lądują w próżni. Nikt nie dzwoni z pretensją, bo klient myśli, że to Ty nie odpisujesz, i idzie do konkurencji. Poniżej osiem powodów, dla których tak się dzieje, test, który zrobisz sam w 10 minut, i tabela, która podpowie, kogo prosić o naprawę.</p>
+<p class="postjump" role="navigation" aria-label="Na tej stronie"><a href="#test">Test w 10 minut</a><a href="#kto-naprawia">Kto naprawia</a><a href="#jak-zapobiec">Jak zapobiec</a><a href="#szybki-test">Szybki test</a></p>
 
 <h2>Dlaczego formularz psuje się po cichu</h2>
 <p>Formularz to łańcuch: przeglądarka klienta → skrypt na stronie → serwer → wysyłka e-maila → serwer pocztowy odbiorcy → folder w Twojej skrzynce. Każde ogniwo może pęknąć osobno, a komunikat „wysłano” zwykle potwierdza tylko pierwsze dwa.</p>
@@ -41,7 +42,7 @@
 <li><strong>Strona z podziękowaniem zniknęła.</strong> Formularz przekierowuje po wysłaniu na stronę „/dziekujemy”, którą ktoś skasował przy porządkach. Klient widzi błąd 404 i wysyła drugi raz albo rezygnuje; przy okazji analityka przestaje liczyć zapytania.</li>
 </ol>
 
-<h2>Test w 10 minut, krok po kroku</h2>
+<h2 id="test">Test w 10 minut, krok po kroku</h2>
 <ol>
 <li><strong>Wyślij zgłoszenie testowe tak, jak klient.</strong> Z telefonu, w sieci komórkowej (nie firmowe Wi-Fi), z prywatnego adresu spoza firmowej domeny, np. z Gmaila. W treści wpisz coś łatwego do odnalezienia: „TEST FORMULARZA, 7 listopada, 14:05”. Zanotuj godzinę i to, co pokazała strona po kliknięciu „Wyślij”.</li>
 <li><strong>Sprawdź wszystkie miejsca, do których mogła trafić.</strong> Skrzynka główna, Spam/Wiadomości-śmieci, Oferty/Powiadomienia (Gmail dzieli pocztę na karty), a jeśli wtyczka zapisuje zgłoszenia na stronie – także jej lista zgłoszeń. Daj jej 5 minut; e-mail, który nie dotarł w 5 minut, zwykle nie dotrze wcale.</li>
@@ -53,7 +54,7 @@
 <li><strong>Zapisz wynik i powtórz za miesiąc.</strong> Test, który robi się raz, chroni raz. Wpisz go do kalendarza albo zleć komuś z zespołu na stałe – pierwszego dnia miesiąca, dwie minuty.</li>
 </ol>
 
-<h2>Objaw → przyczyna → kto naprawia</h2>
+<h2 id="kto-naprawia">Objaw → przyczyna → kto naprawia</h2>
 <table class="vitals headers">
 <thead><tr><th>Co widzisz</th><th>Najczęstsza przyczyna</th><th>Kto naprawia i ile to pracy</th></tr></thead>
 <tbody>
@@ -67,7 +68,7 @@
 </tbody>
 </table>
 
-<h2>Jak nie wrócić do tego za pół roku</h2>
+<h2 id="jak-zapobiec">Jak nie wrócić do tego za pół roku</h2>
 <ul>
 <li><strong>Zapisuj zgłoszenia na stronie, nie tylko w e-mailu.</strong> Większość wtyczek formularzy ma moduł zapisujący każde zgłoszenie w bazie strony. Gdy poczta zawiedzie, zgłoszenia nadal są – i masz dowód, od kiedy coś nie działa.</li>
 <li><strong>Wysyłaj z własnej domeny przez SMTP.</strong> Nadawcą powinien być adres w rodzaju <code>formularz@twojafirma.pl</code>, a adres klienta trafia do pola „Odpowiedz do”. Do tego rekordy SPF i DKIM dla domeny – ustawia się je raz, u dostawcy domeny lub poczty.</li>
@@ -80,7 +81,7 @@
 <p>Uczciwie: <strong>nie wysyłamy zgłoszeń przez Twój formularz</strong> – nie chcemy zaśmiecać skrzynek klientów testami. Nasz <a href="/#cena">audyt pogłębiony</a> sprawdza natomiast wszystko, co widać bez wysyłki: czy pola mają etykiety i czytelne komunikaty błędów, czy formularz działa na telefonie, czy ma ochronę przed spamem i informację o przetwarzaniu danych, czy strona podziękowania istnieje, czy w konsoli nie ma błędów i czy skrypty formularza w ogóle się ładują. Krok „wyślij test z telefonu” zostaje Tobie – zajmuje dwie minuty i jest w tabeli powyżej. Jeśli po wdrożeniu nowej strony chcesz przejść szerszą listę, mamy <a href="/blog/co-sprawdzic-po-wdrozeniu-nowej-strony/">checklistę 24 punktów</a>.</p>
 
 <section class="fullbox">
-<h2>Szybki obraz za darmo</h2>
+<h2 id="szybki-test">Szybki obraz za darmo</h2>
 <p>Darmowy szybki skan Webskan sprawdza stronę tak, jak widzi ją telefon klienta: wydajność, podstawowe bezpieczeństwo i SEO. Bez e-maila, bez rejestracji, wynik w ok. 30 sekund.</p>
 <form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="pl"><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="url" inputmode="url" placeholder="https://twojafirma.pl" required maxlength="500" aria-label="Adres strony"><button class="btn" type="submit">Skanuj za darmo</button></form>
 <p class="note">Chcesz mieć formularze, linki, certyfikat i wydajność sprawdzone w jednym raporcie z listą dla wykonawcy? <a href="/#cena">Audyt pogłębiony Webskan</a> (249 zł) obejmuje ponowne sprawdzenie po poprawkach i 30 dni Webskan Monitora, który pilnuje, czy strona w ogóle odpowiada.</p>

@@ -25,11 +25,12 @@
 <p class="eyebrow">Blog · 27 listopada 2026 · 6 min czytania</p>
 <h1>526 małych sklepów internetowych zmierzonych jednego dnia: szybkość, nagłówki bezpieczeństwa, podstawy SEO</h1>
 <p class="lead">W nocy 27 listopada 2026 r. zmierzyliśmy strony główne wszystkich sklepów z naszej listy: 567 domen, jeden komputer, jedno narzędzie, jeden wynik na sklep. Pełny wynik ma 526 sklepów. Mediana oceny szybkości na telefonie to 58/100, główna treść pojawia się po 8,7 sekundy, a komplet pięciu nagłówków bezpieczeństwa ma 8 sklepów.</p>
+<p class="postjump" role="navigation" aria-label="Na tej stronie"><a href="#szybkosc">Szybkość</a><a href="#bezpieczenstwo">Bezpieczeństwo</a><a href="#seo-dostepnosc">SEO i dostępność</a><a href="#co-sie-zmienilo">Co się zmieniło</a><a href="#sprawdz-sklep">Sprawdź swój sklep</a></p>
 
 <h2>Dlaczego jeszcze raz</h2>
 <p>Dwa tygodnie temu opisaliśmy <a href="/blog/skan-255-sklepow-internetowych/">255 sklepów</a> zmierzonych w trzy dni. To była pierwsza połowa listy. Teraz cała lista dostała ten sam pomiar jednego dnia, więc szybkość, nagłówki i podstawy SEO mają jedną próbę i jedną datę. Wynik jest podobny do poprzedniego, a różnice opisujemy niżej.</p>
 
-<h2>Szybkość na telefonie</h2>
+<h2 id="szybkosc">Szybkość na telefonie</h2>
 <table class="vitals headers">
 <thead><tr><th>Pomiar (telefon, łącze 4G)</th><th>Sklepy</th><th>Udział</th></tr></thead>
 <tbody>
@@ -45,7 +46,7 @@
 <p>Mediany: ocena wydajności 58/100, LCP 8,7 s, waga strony głównej 3,3 MB. Najcięższa strona główna ważyła 102 MB.</p>
 <p>LCP to moment, w którym na ekranie widać największy element strony, zwykle zdjęcie albo nagłówek. W tym pomiarze cztery sklepy na pięć przekraczają 4 sekundy. To wynik laboratoryjny: symulowany średni telefon i wolne łącze 4G, bez pamięci podręcznej. Klient z nowym telefonem i Wi-Fi zobaczy stronę szybciej. Taki pomiar dobrze nadaje się do porównywania sklepów między sobą, bo każdy był mierzony w tych samych warunkach. Skąd biorą się takie wyniki, opisujemy w tekście <a href="/blog/dlaczego-strona-jest-wolna-na-telefonie/">Dlaczego strona jest wolna na telefonie</a>.</p>
 
-<h2>Nagłówki bezpieczeństwa i HTTPS</h2>
+<h2 id="bezpieczenstwo">Nagłówki bezpieczeństwa i HTTPS</h2>
 <table class="vitals headers">
 <thead><tr><th>Strona główna nie wysyła nagłówka</th><th>Sklepy</th><th>Udział</th></tr></thead>
 <tbody>
@@ -61,7 +62,7 @@
 <p>Brak nagłówka to nie włamanie. Te nagłówki ograniczają skutki błędów: wstrzykniętego skryptu, osadzenia sklepu w cudzej ramce, wycieku adresu w odnośnikach. Większość to jedna linijka w konfiguracji serwera (CSP wymaga więcej pracy, a w sklepach abonamentowych decyduje platforma); opisujemy je w tekście <a href="/blog/naglowki-bezpieczenstwa-http/">Nagłówki bezpieczeństwa HTTP</a>.</p>
 <p>Adres <code>http://</code> nie przekierowuje na <code>https://</code> w 14 sklepach (3 %). 13 z nich wyświetla stronę bez szyfrowania, jeden przekierowuje pod adres, który nie zaczyna się od <code>https://</code>. Dwa sklepy nie odpowiedziały na zapytanie pod adres <code>http://</code> i tego nie liczymy jako błąd.</p>
 
-<h2>Podstawy SEO i dostępność strony głównej</h2>
+<h2 id="seo-dostepnosc">Podstawy SEO i dostępność strony głównej</h2>
 <table class="vitals headers">
 <thead><tr><th>Sprawdzenie strony głównej</th><th>Sklepy</th><th>Udział</th></tr></thead>
 <tbody>
@@ -87,7 +88,7 @@
 </ul>
 <p>Zostaje 526 sklepów i tylko one wchodzą do wszystkich tabel wyżej. Sklepów, które nas zablokowały, nie próbowaliśmy mierzyć inną drogą.</p>
 
-<h2>Co się zmieniło względem pomiaru 255 sklepów</h2>
+<h2 id="co-sie-zmienilo">Co się zmieniło względem pomiaru 255 sklepów</h2>
 <p>Większość udziałów różni się o kilka punktów procentowych: brak HSTS 77 % → 72 %, LCP powyżej 4 s 75 % → 80 %, brak meta description 24 % → 21 %. Brak nagłówka H1 został przy 40 %. Próba jest dwa razy większa, więc część różnic to po prostu inne sklepy.</p>
 <p>Dwie różnice są większe.</p>
 <ul>
@@ -97,7 +98,7 @@
 <p>Odsłoniętych plików (phpinfo, logi, katalog <code>.git</code>) tym razem nie szukaliśmy. Tamta liczba, 24 z 255 sklepów, zostaje przy swojej próbie i dacie.</p>
 
 <section class="fullbox" id="skan">
-<h2>Ten sam pomiar dla Twojego sklepu</h2>
+<h2 id="sprawdz-sklep">Ten sam pomiar dla Twojego sklepu</h2>
 <p>Darmowy szybki skan Webskan mierzy szybkość strony głównej na telefonie, HTTPS, nagłówki bezpieczeństwa, odsłonięte pliki i podstawy SEO. Bez e-maila, bez rejestracji.</p>
 <form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="pl"><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="url" inputmode="url" placeholder="https://twojafirma.pl" required maxlength="500" aria-label="Adres strony"><button class="btn" type="submit">Skanuj za darmo</button></form>
 </section>

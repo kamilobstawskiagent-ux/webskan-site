@@ -25,9 +25,10 @@
 <p class="eyebrow">Blog · 27 listopada 2026 · 5 min czytania</p>
 <h1>Zanim klient cokolwiek kliknie: 133 sklepy wysyłają do Google Analytics pomiar bez informacji o zgodzie, 109 uruchamia piksel Mety. Sprawdź swój sklep</h1>
 <p class="lead">Wczytaliśmy strony główne 526 małych polskich sklepów internetowych w czystej przeglądarce i nie kliknęliśmy niczego: ani banera zgód, ani żadnego przycisku. Zapisaliśmy, dokąd przeglądarka w tym czasie wysłała zapytania. W 133 sklepach (25 %) poszedł do Google Analytics pomiar bez żadnej informacji o zgodzie, w 109 (21 %) zdarzenie do piksela Mety; jedno lub drugie w 200 sklepach (38 %).</p>
+<p class="postjump" role="navigation" aria-label="Na tej stronie"><a href="#co-zobaczylismy">Co zobaczyliśmy</a><a href="#sprawdz-sklep">Sprawdź swój sklep</a><a href="#sprawdz-recznie">Sprawdź ręcznie</a><a href="#metoda">Metoda</a></p>
 <p>W 155 sklepach Google Analytics wysłał pomiary wyłącznie ze znacznikiem „zgody nie ma”. W zamyśle Google tak działa tryb zgody (Consent Mode) w wersji zaawansowanej: gdy zgoda jest domyślnie ustawiona na „nie” albo klient odmówi, strona wysyła pomiar, według Google bez plików cookie. Tych sklepów nie liczymy do powyższych 200, chyba że uruchamiają też piksel Mety. Razem jakiekolwiek zapytanie do Google Analytics albo piksela Mety wyszło z 318 sklepów (60 %).</p>
 
-<h2>Co zobaczyliśmy</h2>
+<h2 id="co-zobaczylismy">Co zobaczyliśmy</h2>
 <table class="vitals headers">
 <thead><tr><th>Przed jakimkolwiek kliknięciem</th><th>Sklepy</th><th>Udział</th></tr></thead>
 <tbody>
@@ -70,12 +71,12 @@
 </ul>
 
 <section class="fullbox" id="skan">
-<h2>Sprawdź swój sklep – za darmo, w minutę</h2>
+<h2 id="sprawdz-sklep">Sprawdź swój sklep – za darmo, w minutę</h2>
 <p>Darmowy szybki skan Webskan wczytuje stronę główną tak jak w tym pomiarze, bez żadnego kliknięcia, i pokazuje, czy w tym czasie wyszedł pomiar do Google Analytics (i z jakim znacznikiem zgody) oraz zdarzenie do piksela Mety. Do tego szybkość na telefonie, HTTPS, nagłówki bezpieczeństwa, ochrona poczty, odsłonięte pliki i podstawy SEO. Bez e-maila, bez rejestracji.</p>
 <form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="pl"><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="url" inputmode="url" placeholder="https://twojafirma.pl" required maxlength="500" aria-label="Adres strony"><button class="btn" type="submit">Skanuj za darmo</button></form>
 </section>
 
-<h2>Albo sprawdź ręcznie w dwie minuty</h2>
+<h2 id="sprawdz-recznie">Albo sprawdź ręcznie w dwie minuty</h2>
 <ol>
 <li>Otwórz sklep w oknie prywatnym przeglądarki Chrome i niczego nie klikaj.</li>
 <li>Naciśnij F12 (na Macu Cmd+Option+I), wybierz zakładkę Sieć (Network) i odśwież stronę.</li>
@@ -85,7 +86,7 @@
 </ol>
 <p>Jeśli coś wychodzi, a nie powinno: ustawienie jest w narzędziu banera zgód (większość ma przełącznik blokowania skryptów do czasu decyzji i integrację z trybem zgody Google) albo w Menedżerze tagów Google, gdzie każdy tag ma warunek zgody. Piksel Mety trzeba objąć tym samym warunkiem osobno.</p>
 
-<h2>Metoda i zastrzeżenia</h2>
+<h2 id="metoda">Metoda i zastrzeżenia</h2>
 <p>Zestawienie wszystkich naszych pomiarów, z próbą, datą i metodą: <a href="/badania/">Małe polskie sklepy internetowe w liczbach</a>.</p>
 <ul>
 <li>Próba: 526 sklepów z pełnym wynikiem <a href="/blog/pomiar-526-sklepow-internetowych/">pomiaru z 27 listopada 2026 r.</a>, z listy 567 domen małych polskich sklepów układanej ręcznie według branż, bez dużych sieci. To nie jest próba losowa.</li>

@@ -25,12 +25,13 @@
 <p class="eyebrow">Blog · 18 listopada 2026 · 6 min czytania</p>
 <h1>security.txt: sprawdziliśmy 527 sklepów. Plik ma 20, a tylko 3 napisały go same</h1>
 <p class="lead">Kiedy ktoś z zewnątrz zauważy na Twojej stronie coś niepokojącego – odsłonięty plik, błąd w formularzu, wyciek danych – musi wiedzieć, komu to zgłosić. Do tego służy <code>security.txt</code>: mały plik tekstowy pod stałym adresem, z jednym adresem kontaktowym. 18 listopada sprawdziliśmy, ile małych polskich sklepów internetowych go ma. Z 527 – dwadzieścia. A po przeczytaniu tych dwudziestu plików okazało się, że większości nie napisał sklep.</p>
+<p class="postjump" role="navigation" aria-label="Na tej stronie"><a href="#czym-jest">Czym jest security.txt</a><a href="#wyniki">Co pokazało sprawdzenie</a><a href="#sprawdz-sklep">Sprawdź sklep</a><a href="#poprawny-plik">Poprawny plik</a><a href="#sprawdz-strone">Sprawdź stronę</a></p>
 
-<h2>Czym jest security.txt</h2>
+<h2 id="czym-jest">Czym jest security.txt</h2>
 <p>To standard internetowy (RFC 9116 z 2022 r.). Plik leży zawsze pod tym samym adresem – <code>twojadomena.pl/.well-known/security.txt</code> – i ma dwa obowiązkowe wiersze: <code>Contact</code> (adres, na który zgłaszać problemy) oraz <code>Expires</code> (data, po której plik należy uznać za nieaktualny). Reszta jest opcjonalna. Osoba, która trafi na problem, nie musi wtedy zgadywać, czy pisać na adres z zakładki „Kontakt”, do biura obsługi klienta, czy przez formularz reklamacyjny.</p>
 <p>Dlaczego nas to obchodzi: w listopadzie <a href="/blog/17-sklepow-odsloniety-plik-po-tygodniu/">napisaliśmy do 17 sklepów o odsłoniętym pliku</a> na ich serwerze. Adresów szukaliśmy ręcznie na stronach kontaktowych. Do dziś plik zamknęło pięć sklepów, nie odpisał żaden – i nie wiemy, ile z tych wiadomości w ogóle dotarło do kogoś, kto mógł coś z nimi zrobić.</p>
 
-<h2>Co pokazało sprawdzenie</h2>
+<h2 id="wyniki">Co pokazało sprawdzenie</h2>
 <table class="vitals headers">
 <thead><tr><th>Stan pliku security.txt</th><th>Sklepy</th><th>Udział</th></tr></thead>
 <tbody>
@@ -63,7 +64,7 @@
 <h2>3. „Strona się otwiera” nie znaczy, że plik jest</h2>
 <p>55 sklepów pod adresem <code>/.well-known/security.txt</code> odpowiada kodem 200 – „wszystko w porządku” – ale zamiast pliku wysyła zwykłą stronę HTML: stronę główną albo stronę błędu. Przy ręcznym sprawdzaniu widać to od razu. Automat, który patrzy tylko na kod odpowiedzi, uzna, że plik istnieje. Dlatego liczyliśmy wyłącznie odpowiedzi, które zawierają wiersz <code>Contact</code>.</p>
 
-<h2>Sprawdź swój sklep w pół minuty</h2>
+<h2 id="sprawdz-sklep">Sprawdź swój sklep w pół minuty</h2>
 <p>Wpisz w przeglądarce: <code>twojsklep.pl/.well-known/security.txt</code>. Możliwe są trzy wyniki.</p>
 <ul>
 <li><strong>Strona błędu albo strona główna</strong> – pliku nie ma. Tak jest w 96 % sklepów; pięć minut pracy niżej.</li>
@@ -71,7 +72,7 @@
 <li><strong>Twój plik</strong> – sprawdź datę w wierszu <code>Expires</code> i to, czy adres nadal jest aktualny.</li>
 </ul>
 
-<h2>Poprawny plik w pięć minut</h2>
+<h2 id="poprawny-plik">Poprawny plik w pięć minut</h2>
 <p>Utwórz zwykły plik tekstowy o nazwie <code>security.txt</code> z taką treścią:</p>
 <pre><code>Contact: mailto:kontakt@twojsklep.pl
 Expires: 2027-11-18T00:00:00.000Z
@@ -88,7 +89,7 @@ Canonical: https://twojsklep.pl/.well-known/security.txt</code></pre>
 <p>Plik niczego nie zabezpiecza i nie jest zaproszeniem do testowania sklepu. Skraca tylko drogę wiadomości, którą ktoś i tak chce Ci wysłać. Jak odróżnić uczciwe zgłoszenie od próby naciągania, opisaliśmy w <a href="/blog/17-sklepow-odsloniety-plik-po-tygodniu/">tekście o 17 powiadomieniach</a>.</p>
 
 <section class="fullbox" id="skan">
-<h2>Sprawdź swoją stronę – za darmo, w minutę</h2>
+<h2 id="sprawdz-strone">Sprawdź swoją stronę – za darmo, w minutę</h2>
 <p>Najlepiej, żeby nie było czego zgłaszać. Darmowy szybki skan Webskan sprawdza kilkadziesiąt typowych adresów plików, których nie powinno być widać z zewnątrz (logi, kopie, <code>info.php</code>), a do tego szybkość strony na telefonie, HTTPS, nagłówki bezpieczeństwa i podstawy SEO. Bez e-maila, bez rejestracji. Samego pliku <code>security.txt</code> skan nie ocenia – to sprawdzisz sposobem opisanym wyżej.</p>
 <form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="pl"><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="url" inputmode="url" placeholder="https://twojsklep.pl" required maxlength="500" aria-label="Adres strony"><button class="btn" type="submit">Skanuj za darmo</button></form>
 <p class="note"><a href="/#cena">Audyt pogłębiony</a> (249 zł) sprawdza całą witrynę – do 30 podstron – i obejmuje ponowne sprawdzenie po poprawkach oraz 30 dni <a href="/#cena">Webskan Monitora</a>.</p>

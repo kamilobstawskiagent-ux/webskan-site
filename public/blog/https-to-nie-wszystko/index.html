@@ -27,11 +27,12 @@
 <p class="eyebrow">Blog · 6 listopada 2026 · 8 min czytania</p>
 <h1>HTTPS to nie wszystko: 7 rzeczy, które psują się mimo kłódki</h1>
 <p class="lead">„Mamy SSL, jest kłódka, temat zamknięty”. Tak brzmi najczęstsza odpowiedź właściciela firmowej strony na pytanie o bezpieczeństwo. Kłódka mówi tylko tyle, że <em>ta jedna</em> strona została załadowana szyfrowanym połączeniem z certyfikatem, któremu przeglądarka ufa. Nie mówi nic o tym, czy wersja http:// nadal wisi w sieci, czy certyfikat wygasa w przyszłym tygodniu, czy klient wpisujący adres bez „www” trafi tam, gdzie trzeba. Oto siedem rzeczy, które regularnie znajdujemy na stronach „z kłódką”.</p>
+<p class="postjump" role="navigation" aria-label="Na tej stronie"><a href="#siedem-problemow">Siedem problemów</a><a href="#lista-kontrolna">Lista kontrolna</a><a href="#sprawdz-auto">Sprawdź automatycznie</a></p>
 
 <h2>Co właściwie oznacza kłódka</h2>
 <p>Certyfikat TLS (potocznie „SSL”) robi dwie rzeczy: szyfruje dane między przeglądarką a serwerem i potwierdza, że serwer faktycznie odpowiada za domenę w pasku adresu. Tyle. Nie sprawdza, czy strona jest wolna od złośliwego kodu, czy formularz wysyła dane we właściwe miejsce, ani czy pozostałe adresy Twojej witryny też są chronione. Dlatego poniższe problemy są tak częste: każdy z nich współistnieje z poprawnie wyświetlaną kłódką.</p>
 
-<h2>Siedem problemów, które kłódka ukrywa</h2>
+<h2 id="siedem-problemow">Siedem problemów, które kłódka ukrywa</h2>
 <table class="vitals headers">
 <thead><tr><th>Problem</th><th>Jak go rozpoznać</th><th>Co się dzieje</th><th>Naprawa</th></tr></thead>
 <tbody>
@@ -78,7 +79,7 @@ server {
 <h2>7. Łańcuchy przekierowań</h2>
 <p>Pojedyncze przekierowanie jest niewidoczne. Problemem są łańcuchy, które powstają warstwami: hosting dokleja http→https, wtyczka SEO dokleja www→bez www, strona dokleja ukośnik na końcu, a wersja językowa dokleja <code>/pl/</code>. Na komputerze przy światłowodzie to kilkadziesiąt milisekund. Na telefonie w 4G każdy skok to osobne połączenie i łatwo zbiera się pół sekundy pustego ekranu, zanim przeglądarka w ogóle zacznie pobierać stronę (więcej w tekście <a href="/blog/dlaczego-strona-jest-wolna-na-telefonie/">dlaczego strona jest wolna na telefonie</a>). Zasada: z dowolnego starego adresu jedno przekierowanie prosto do adresu docelowego. Łańcuch zobaczysz w narzędziach deweloperskich (zakładka Sieć, pierwszy wiersz i kolejne z kodem 301/302) albo w wyniku naszego skanu.</p>
 
-<h2>Lista kontrolna na 5 minut</h2>
+<h2 id="lista-kontrolna">Lista kontrolna na 5 minut</h2>
 <ul>
 <li>Data ważności certyfikatu i czy odnawia się sam (zapytaj hosting wprost: „czy certyfikat odnawia się automatycznie?”).</li>
 <li>Cztery kombinacje adresu (http/https × www/bez) kończą w jednym miejscu, bez ostrzeżeń, jednym skokiem.</li>
@@ -88,7 +89,7 @@ server {
 </ul>
 
 <section class="fullbox">
-<h2>Sprawdź to automatycznie</h2>
+<h2 id="sprawdz-auto">Sprawdź to automatycznie</h2>
 <p>Darmowy szybki skan Webskan sprawdza ważność certyfikatu i liczbę dni do wygaśnięcia, przekierowanie z http na https, nagłówek HSTS i mixed content – razem z pozostałymi nagłówkami bezpieczeństwa i wydajnością na telefonie. Bez e-maila, wynik w ok. 30 sekund.</p>
 <form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="pl"><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="url" inputmode="url" placeholder="https://twojafirma.pl" required maxlength="500" aria-label="Adres strony"><button class="btn" type="submit">Skanuj za darmo</button></form>
 <p class="note"><a href="/#cena">Audyt pogłębiony Webskan</a> (249 zł, z ponownym sprawdzeniem po poprawkach) dokłada do tego wariant www, łańcuch przekierowań krok po kroku, dane certyfikatu (wystawca, objęte nazwy), wycieki wersji serwera oraz wydajność, SEO techniczne, dostępność i zepsute linki – w jednym raporcie PDF z listą poprawek w kolejności od najważniejszej.</p>

@@ -27,12 +27,13 @@
 <p class="eyebrow">Blog · 5 November 2026 · 7 min read</p>
 <h1>Core Web Vitals in plain English: LCP, INP and CLS</h1>
 <p class="lead">Google rates how your website feels with three numbers. You don't need to be a developer to understand them – or to know what to ask your developer to fix. This article explains each one with examples from a typical business website.</p>
+<p class="postjump" role="navigation" aria-label="On this page"><a href="#three-metrics">The three metrics</a><a href="#check-yourself">Check it yourself</a><a href="#where-to-start">Where to start</a><a href="#check-site">Check your site</a></p>
 
 <h2>Where these three numbers come from</h2>
 <p>Core Web Vitals are measurements that Google collects from real Chrome browsers of people visiting your site. They aren't opinions; they are times and distances measured on the phones and laptops of actual visitors. Google shows them in <a href="https://pagespeed.web.dev/" rel="noopener">PageSpeed Insights</a> and in the Search Console "Core Web Vitals" report.</p>
 <p>Why care? Two reasons. First, since 2021 the vitals have been one of Google's ranking signals. On its own it is a weak one – good content still beats a fast empty page – but when competitors have similar content, it tips the balance. Second, and more important: the things that hurt the vitals hurt sales. A page that takes six seconds to load on a phone loses a large share of visitors before they see anything.</p>
 
-<h2>The three metrics, one sentence each</h2>
+<h2 id="three-metrics">The three metrics, one sentence each</h2>
 <table class="vitals">
 <thead><tr><th>Metric</th><th>What it measures</th><th>Good</th><th>Poor</th></tr></thead>
 <tbody>
@@ -74,7 +75,7 @@
 </ul>
 <p>What to ask for: dimensions on images and embeds, <code>font-display: swap</code> with a matched fallback font (or simply a system font), notice bars as an overlay rather than part of the document flow.</p>
 
-<h2>How to check it yourself in 2 minutes</h2>
+<h2 id="check-yourself">How to check it yourself in 2 minutes</h2>
 <ol>
 <li>Go to <a href="https://pagespeed.web.dev/" rel="noopener">pagespeed.web.dev</a>, enter your address, pick the "Mobile" tab.</li>
 <li>The top section, "Discover what your real users are experiencing", is field data. If it's missing, your site has too little traffic for Google to have a sample – then only the lower part, the lab measurement, counts.</li>
@@ -82,7 +83,7 @@
 </ol>
 <p>If you have Search Console, open the "Core Web Vitals" report – it shows which groups of pages fail, not just the homepage. Very often the homepage is fine and every blog post fails, because they all share the same heavy template.</p>
 
-<h2>Where to start when everything is red</h2>
+<h2 id="where-to-start">Where to start when everything is red</h2>
 <p>The order that gives the most for the least work in practice:</p>
 <ol>
 <li><strong>Images</strong> – compression, proper sizes, dimensions in HTML. One afternoon's work, improves LCP and CLS at once.</li>
@@ -93,7 +94,7 @@
 <p>What not to do: don't install three "optimisation" plugins at once hoping one of them helps. Each adds its own code, and conflicts between them are the classic way to make a site stop working on phones on a Friday evening.</p>
 
 <section class="fullbox">
-<h2>Check your website</h2>
+<h2 id="check-site">Check your website</h2>
 <p>The free Webskan quick scan runs Lighthouse on a simulated phone and shows your performance score, the key measurements and a list of basic issues. No e-mail, no sign-up, result in about 30 seconds.</p>
 <form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="en"><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="url" inputmode="url" placeholder="https://yourcompany.com" required maxlength="500" aria-label="Website address"><button class="btn" type="submit">Scan for free</button></form>
 <p class="note">Need a concrete list of fixes to hand to your developer? The <a href="/en/#pricing">in-depth Webskan audit</a> ($69, re-check after your fixes included) covers Core Web Vitals on mobile and desktop, technical SEO, accessibility, security and broken links – in one prioritised PDF report.</p>

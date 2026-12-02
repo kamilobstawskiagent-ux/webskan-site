@@ -26,11 +26,12 @@
 <p class="eyebrow">Blog · 8 November 2026 · 8 min read · for developers</p>
 <h1>Make your coding agent verify every deploy: a CLAUDE.md block, a CI step and a definition of done</h1>
 <p class="lead">A green deploy proves that the files went up. It says nothing about whether the site works for a visitor on a phone, whether Google is allowed to index it, or whether <code>.env</code> went up with the files. Agents are good at finishing the task they were given, and “deploy” ends when the upload ends. This post gives you three pieces to paste so that the task ends one step later: after the live site has been checked. Everything below runs against the public URL only – no SDK, no repository access, and the free plan needs no account.</p>
+<p class="postjump" role="navigation" aria-label="On this page"><a href="#definition-of-done">Definition of done</a><a href="#claude-md">CLAUDE.md block</a><a href="#ci-step">CI step</a><a href="#gating">What to gate on</a><a href="#check-site">Check a site</a></p>
 
 <h2>Why “deployed” is not “done”</h2>
 <p>The tests ran against a local build. The deploy ran against a server. The visitor and the crawler see a third thing: the live site behind a CDN, with the production config, the production robots file and whatever the hosting panel added on top. The failures that slip through are boring and expensive – and they are the same ones every time: a <code>noindex</code> left over from staging, a title that still says “Vite App”, a form whose fields have no labels, a 404 page with no link out, a cart that cannot reach the checkout, a missing <code>Content-Security-Policy</code>, a <code>.git</code> directory served to the world. <a href="/en/blog/audit-the-site-your-agent-shipped/">The earlier post</a> explains why agent-built sites break in exactly these places. This one is about making the check automatic.</p>
 
-<h2>A definition of done for a live site</h2>
+<h2 id="definition-of-done">A definition of done for a live site</h2>
 <p>An agent follows a definition of done far more reliably than a wish like “make sure it works”. The table below is the one we use. Each line maps to finding ids that the <a href="/developers/">Webskan audit</a> returns, so the agent can verify a line by id instead of by opinion. The severity is what the audit assigns; the gate in the CI step below is “no <code>high</code>”.</p>
 <table class="vitals headers">
 <thead><tr><th>Done means</th><th>Finding ids that say it is not</th><th>Severity</th></tr></thead>
@@ -51,7 +52,7 @@
 </table>
 <p>Page-specific findings carry the page in the id after <code>@</code>, for example <code>ux.form.unlabelled_fields@/contact/</code> or <code>seo.title.missing@/</code>. That is what makes a re-check exact: the same id either comes back or it does not.</p>
 
-<h2>Piece 1: the CLAUDE.md block</h2>
+<h2 id="claude-md">Piece 1: the CLAUDE.md block</h2>
 <p>Put this in the project's <code>CLAUDE.md</code> (Claude Code), <code>AGENTS.md</code> (Codex and most other agents) or a Cursor rule. It assumes the Webskan MCP server is connected – one command: <code>claude mcp add --transport http webskan https://webskan.com/mcp</code>, or the <a href="/developers/#install">equivalent config</a> for your client. The block does three things: it moves the finish line after the audit, it tells the agent what to gate on, and it forbids the two mistakes agents make with audits (chasing a score, and re-running in a loop when a limit is hit).</p>
 <pre><code>## After every deploy
 
@@ -76,7 +77,7 @@
 - Put the `auditId` in the hand-off note.</code></pre>
 <p>If you install the <a href="https://github.com/kamilobstawskiagent-ux/webskan-claude-plugin" rel="noopener">Claude Code plugin</a> instead, the <code>/webskan:site-check</code> skill carries a longer version of the same rules; the block above is still worth having in the repo, because it is the project saying “this is part of done”, not a tool saying “I exist”.</p>
 
-<h2>Piece 2: the CI step (curl and jq, no SDK)</h2>
+<h2 id="ci-step">Piece 2: the CI step (curl and jq, no SDK)</h2>
 <p>The MCP endpoint is plain JSON-RPC over HTTP, so a CI job does not need an MCP client. The script below starts an audit, polls until it is finished, prints the high and medium findings with their ids, and exits with <code>1</code> when there is any high-severity finding (so the job fails) or <code>2</code> when the audit itself could not run (unreachable site, limit hit, timeout – which you probably want to see, but not to confuse with a failing site). Lines that start with <code>data:</code> are the server's Streamable HTTP framing; the <code>sed</code> strips it.</p>
 <pre><code>#!/usr/bin/env bash
 # Post-deploy audit with Webskan over plain HTTP (JSON-RPC).
@@ -140,7 +141,7 @@ webskan: papierikadr.webskan.com – 3 pages, findings high 4 · medium 11 · lo
   …</code></pre>
 <p>Four high findings: with the default <code>fail-on: high</code> this job fails, which is the point. The shop is our demo store, built with the defects we find most often, and the ids go straight into the issue tracker. If you want the diff after the fix as well, store the <code>auditId</code> as a job output and call <code>recheck_website</code> with it in the next run – the result then carries <code>diff.fixed</code>, <code>diff.open</code>, <code>diff.new</code> and <code>diff.unverified</code>, which reads well as a pull-request comment.</p>
 
-<h2>What to gate on, and what not to</h2>
+<h2 id="gating">What to gate on, and what not to</h2>
 <ul>
 <li><strong>Gate on <code>high</code> findings.</strong> They are the ones a visitor or a crawler is hitting right now: a page that errors, a site that blocks all robots, a missing title on the home page, mixed content, a certificate about to expire, a broken mobile menu. Zero is a reasonable bar for a production deploy.</li>
 <li><strong>Do not gate on the Lighthouse score.</strong> It moves by a few points between runs on the same site, more between environments. Gate on the concrete metric findings (<code>perf.lcp.mobile</code> above 4 s is <code>high</code>; between 2.5 and 4 s it is <code>medium</code>) and let the score be information.</li>
@@ -155,7 +156,7 @@ webskan: papierikadr.webskan.com – 3 pages, findings high 4 · medium 11 · lo
 <p>What we store: audit results for 30 days and scan results for 7, under the <code>auditId</code>. We never see the repository; every change is the agent's to make and to explain.</p>
 
 <section class="fullbox">
-<h2>Check a site now</h2>
+<h2 id="check-site">Check a site now</h2>
 <p>The free Webskan quick scan runs the exposed-file probe, Lighthouse, security headers and the basic SEO checks on any public site. No sign-up; results in about 30 seconds.</p>
 <form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="en"><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="url" inputmode="url" placeholder="https://yourproject.com" required maxlength="500" aria-label="Website address"><button class="btn" type="submit">Scan for free</button></form>
 <p class="note">Shipping sites with a coding agent? Give it the <a href="/developers/">Webskan MCP server</a> – free for 2 whole-site audits a day, <a href="/developers/#teams">Developer plan</a> for 30.</p>

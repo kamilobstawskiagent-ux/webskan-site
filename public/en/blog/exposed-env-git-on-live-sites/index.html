@@ -26,6 +26,7 @@
 <p class="eyebrow">Blog · 7 November 2026 · 8 min read · for developers</p>
 <h1>Your deploy just published .env: exposed .git, .env, SQL dumps and backups on live sites – and a 60-second check</h1>
 <p class="lead">Nothing in a typical deploy pipeline stops a <code>.env</code>, a <code>.git</code> directory or last week's <code>backup.sql</code> from going live together with the site. The server happily serves them, HTTP 200, to anyone who guesses the path – and the guessing is automated. This post covers how the files get there (agent-driven deploys make one of the paths more common, not less), what attackers do with them, a 60-second check that does not trust HTTP 200, and the fixes for nginx, Apache, Cloudflare and static hosts.</p>
+<p class="postjump" role="navigation" aria-label="On this page"><a href="#at-stake">What is at stake</a><a href="#check-60s">60-second check</a><a href="#if-exposed">If it is exposed</a><a href="#fixes">Fixes that hold</a><a href="#check-site">Check a site</a></p>
 
 <h2>How secrets end up in the web root</h2>
 <ul>
@@ -36,12 +37,12 @@
 <li><strong>Agent-driven deploys.</strong> A coding agent asked to “deploy this” will do the fastest thing that works. If that is <code>rsync -a ./ user@host:/var/www/site/</code>, the dotfiles go along. The agent does not know that <code>.env</code> is a secret unless the pipeline refuses to ship it. This is not an argument against agents; it is an argument for a post-deploy check that runs every time.</li>
 </ul>
 
-<h2>What is actually at stake</h2>
+<h2 id="at-stake">What is actually at stake</h2>
 <p>This is not a theoretical class of bug. In August 2024 Palo Alto Networks' Unit 42 described an extortion campaign built entirely on one request per domain – <code>http://&lt;target&gt;/.env</code>. The attackers “located these access keys by scanning and identifying exposed .env files hosted on unsecured web applications”, across “more than 230 million unique targets”. The result: “This campaign targeted 110,000 domains resulting in over 90,000 unique variables in the .env files.” Of those variables, Unit 42 writes, “7,000 belonged to organizations' cloud services” and 1,515 “were associated with social media platforms”; the files contained “hard-coded cloud provider access keys, software-as-a-service (SaaS) API keys and database login information”. The report stresses that this “did not result from vulnerabilities or misconfigurations in cloud providers' services” – the web servers simply served the file.</p>
 <p>The <code>.git</code> variant is older and just as common. In 2015 Internetwache scanned the Alexa top 1M and “found about 9700 public accessible Git repositories” – under 1 % of sites, which still means thousands of production code bases with “all previous revisions, but sometimes also configuration files with sensitive information”. They report “more than 100 projects” whose <code>.git/config</code> stored remote credentials as <code>protocol://user:password@host/repository</code>, and “a lot of AWS/Database/SMTP/FTP credentials in some repositories”. Tooling has only improved since: <a href="https://github.com/arthaud/git-dumper" rel="noopener">git-dumper</a> (“A tool to dump a git repository from a website”) reconstructs a working tree from an exposed <code>.git</code> even with directory listing off, and ends with <code>git checkout .</code>.</p>
 <p>The OWASP Web Security Testing Guide has had a dedicated test for this class of problem for years: WSTG-CONF-04, “Review Old Backup and Unreferenced Files for Sensitive Information”. Its summary is a precise description of the problem: “Web servers commonly accumulate unreferenced or forgotten files: renamed old versions, editor/manual backups” (<code>file~</code>, <code>file.old</code>, <code>.bak</code>, archives), and “they tend to be served as plain text/source rather than executed, exposing server-side code, credentials, and internal details”. Its extension table lists <code>.env</code> under “Credentials and secrets” as a file that “should generally never be publicly served”, and the remediation is blunt: “Data files, log files, configuration files, etc. should be stored in directories not accessible by the web server”.</p>
 
-<h2>The 60-second check (do not trust HTTP 200)</h2>
+<h2 id="check-60s">The 60-second check (do not trust HTTP 200)</h2>
 <p>A naive scanner requests <code>/.env</code> and reports a leak when the status is 200. That produces false positives on every site with a “soft 404” (a catch-all route that returns the home page for unknown paths) – which is most single-page apps and many CMS setups. Check the <em>content</em>, not the status. Each file type has a cheap signature:</p>
 <table class="vitals headers">
 <thead><tr><th>Path</th><th>Signature that confirms a real leak</th><th>Severity</th></tr></thead>
@@ -72,7 +73,7 @@ chk /phpinfo.php      'phpinfo\(\)'
 chk /wp-content/debug.log 'PHP (Warning|Fatal error|Notice)'</code></pre>
 <p>Silence means nothing matched. Run it against the site you just deployed and against the staging host – staging is where the <code>dump.sql</code> usually lives.</p>
 
-<h2>If something is exposed</h2>
+<h2 id="if-exposed">If something is exposed</h2>
 <ol>
 <li><strong>Remove the file or block the path first</strong> (configs below), then <strong>rotate every secret it contained</strong> – database passwords, API keys, app keys, SMTP credentials, cloud access keys. Deleting a file that has been downloadable for weeks does not un-download it.</li>
 <li>For an exposed <code>.git</code>, assume the <em>entire history</em> is public: secrets removed in a later commit are still in earlier ones. Rotate those too, and check whether the repository's remote URL in <code>.git/config</code> contains a token.</li>
@@ -80,7 +81,7 @@ chk /wp-content/debug.log 'PHP (Warning|Fatal error|Notice)'</code></pre>
 <li>Check access logs for the leaked paths to see whether anyone fetched them before you did.</li>
 </ol>
 
-<h2>Fixes that hold</h2>
+<h2 id="fixes">Fixes that hold</h2>
 <p><strong>nginx</strong> – deny dotfiles except ACME challenges, and deny common backup/dump extensions:</p>
 <pre><code>location ~ /\.(?!well-known/) { deny all; return 404; }
 location ~* \.(sql|sql\.gz|bak|old|save|orig|log|zip|tar|tar\.gz|tgz|env)$ { deny all; return 404; }
@@ -99,7 +100,7 @@ RedirectMatch 404 /\.git</code></pre>
 <p>Everything above works once. The leak comes back with the next “quick fix on the server”. The durable version is a post-deploy check that runs every time and fails loudly. <a href="/developers/">Webskan's MCP server</a> does this from the outside: <code>audit_website</code> probes the 28 paths from the table with the same content signatures (so soft-404 sites do not produce noise), reports each hit as a <code>sec.exposed-file</code> finding with the content type and size, and <code>recheck_website</code> tells you whether it is gone after the fix. The free <code>scan_website</code> runs the same probe in about a second. If you would rather script it yourself, the loop above is the whole idea – the point is that it runs after every deploy, not that it is ours.</p>
 
 <section class="fullbox">
-<h2>Check a site now</h2>
+<h2 id="check-site">Check a site now</h2>
 <p>The free Webskan quick scan runs the exposed-file probe, Lighthouse, security headers and the basic SEO checks on any public site. No sign-up; results in about 30 seconds.</p>
 <form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="en"><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="url" inputmode="url" placeholder="https://yourproject.com" required maxlength="500" aria-label="Website address"><button class="btn" type="submit">Scan for free</button></form>
 <p class="note">Shipping sites with a coding agent? Give it the <a href="/developers/">Webskan MCP server</a> – free for 2 whole-site audits a day, <a href="/developers/#teams">Developer plan</a> for 30.</p>
