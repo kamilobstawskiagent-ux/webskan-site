@@ -477,6 +477,8 @@ form.scanform input:focus-visible{outline:3px solid var(--ochre);outline-offset:
 .tools .mc-res{background:var(--bg);margin-top:4px}.tools .mc-res p{max-width:none}
 .tools .mc-out{max-width:760px}
 .tools .tmore{margin:28px 0 0;color:var(--mute)}
-@media (hover:hover){.tools .tjump a:hover{border-color:var(--brand2);background:#E4ECEA}}
+.tools .tsrc a,.tools .tmore a{color:var(--brand2);text-underline-offset:3px;padding-block:4px}
+.tools .mc-out:not(:empty){margin-bottom:16px}
+@media (hover:hover){.tools .tjump a:hover{border-color:var(--brand2);background:#E4ECEA}.tools .tsrc a:hover,.tools .tmore a:hover{color:var(--brand);text-decoration-thickness:2px}}
 @media (max-width:760px){.tools .tgrid{grid-template-columns:minmax(0,1fr)}.tools .tool{padding:22px 20px 24px}.tools .tjump{gap:8px}.tools .tjump a{padding:0 13px;font-size:14.5px}}
 @media (prefers-reduced-motion:reduce){.tools .tjump a{transition:none}}

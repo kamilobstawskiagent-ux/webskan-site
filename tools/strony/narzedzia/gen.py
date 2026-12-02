@@ -35,18 +35,18 @@ P=dict(
   lead='Everything you can check here right away, in one place. No account, no charge.',
   nav='<nav><a href="/en/blog/">Blog</a><a href="/en/research/list/">Research</a><a href="/en/#pricing">Pricing</a><a class="m-hide" href="/en/#faq">FAQ</a><a href="/narzedzia/" hreflang="pl">PL</a></nav>',
   home='/en/',jump='On this page',
-  more='The tools come out of our research. <a href="/en/research/list/">See the list of studies</a>.',
+  more='We build these tools alongside our research. <a href="/en/research/list/">See the list of studies</a>.',
   tools=[
    dict(id='site',k='Website',h='Check your own site',short='Website scan',
-    p='Enter the address. In 30 seconds you see four scores: speed, accessibility, security and visibility in Google, with the most important problems listed below them.',
+    p='Enter the address. In 30 seconds you will see four scores: speed, accessibility, security and visibility in Google, with the most important problems listed below them.',
     form='<form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="en">'+HONEY+'<input type="text" name="url" inputmode="url" placeholder="yourcompany.com" aria-label="Website address" required maxlength="500"><button class="btn" type="submit">Check the site</button></form>',
     facts=['free','no sign-up','no access to your site needed']),
-   dict(id='email',k='E-mail',h='Check whether someone can send e-mail pretending to be you',short='E-mail address protection',
-    p='Enter an e-mail address of a company or a public office. The part after the @ sign is enough. You will see whether a fake message from this domain should be stopped. We send nothing to this address: we only read the public instructions.',
-    form='<form class="scanform" id="mc-form" action="#email"><input type="text" id="mc-q" name="q" inputmode="email" autocomplete="off" placeholder="office@example.com" required maxlength="254" aria-label="E-mail address or domain"><button class="btn" type="submit">Check</button></form>\n<div id="mc-out" class="mc-out" aria-live="polite"></div>\n<noscript><p>The form requires JavaScript.</p></noscript>',
-    src='A tool from our study: <a href="/en/blog/can-someone-send-email-pretending-to-be-your-local-office/">723 of 2,746 Polish local government offices without full protection of their e-mail address</a>'),
+   dict(id='email',k='E-mail',h='Check whether someone can send <span class="nw">e-mail</span> pretending to be&nbsp;you',short='E-mail address protection',
+    p='Enter an e-mail address of a company or a public office. The part after the @ sign is enough. You will see whether a fake message from this domain should be stopped. We send nothing to this address: we only read the domain’s public settings.',
+    form='<form class="scanform" id="mc-form" action="#email"><input type="text" id="mc-q" name="q" inputmode="email" autocomplete="off" placeholder="office@example.com" required maxlength="254" aria-label="E-mail address or domain"><button class="btn" type="submit">Check</button></form>\n<div id="mc-out" class="mc-out" aria-live="polite"></div>\n<noscript><p>The form requires JavaScript. You can check the same thing in the CERT Polska service: <a href="https://bezpiecznapoczta.cert.pl/">bezpiecznapoczta.cert.pl</a>.</p></noscript>',
+    src='A tool from our study: <a href="/en/blog/can-someone-send-email-pretending-to-be-your-local-office/">723 of 2,746 Polish local government offices without full protection of their <span class="nw">e-mail</span> address</a>'),
    dict(id='dependencies',k='For developers',h='Check your application dependencies',short='Application dependencies',
-    p='Upload the dependency file of a Python or Node.js application, for example <code>requirements.txt</code> or <code>package-lock.json</code>. A few seconds later you see which packages have known security vulnerabilities and which version to update to.',
+    p='Upload the dependency file of a Python or Node.js application, for example <code>requirements.txt</code> or <code>package-lock.json</code>. A few seconds later you will see which packages have known security vulnerabilities and which version to update to.',
     btn=('Check dependencies','/en/dependencies/',None)),
    dict(id='mcp',k='For developers',h='A website audit for your AI agent',short='Audit for an AI agent',
     p='An MCP server: a coding agent such as Claude Code or Cursor checks the site it has just deployed, and checks it again after the fixes. The free plan works with no sign-up and no key.',
@@ -56,8 +56,10 @@ P=dict(
 FOOT=dict(
  pl='<footer>© 2026 Webskan · <a href="/blog/">Blog</a> · <a href="/badania/lista/">Badania</a> · <a href="/narzedzia/">Narzędzia</a> · <a href="/regulamin/">Regulamin</a> · <a href="/prywatnosc/">Polityka prywatności</a> · <a href="/developers/" hreflang="en">Dla programistów (EN)</a> · <a href="https://www.linkedin.com/company/webskan-com/" rel="noopener">LinkedIn</a> · kontakt: <a href="mailto:kontakt@webskan.com">kontakt@webskan.com</a></footer>',
  en='<footer>© 2026 Webskan · <a href="/en/blog/">Blog</a> · <a href="/en/research/list/">Research</a> · <a href="/en/tools/">Tools</a> · <a href="/en/terms/">Terms</a> · <a href="/en/privacy/">Privacy policy</a> · <a href="/developers/">For developers</a> · <a href="https://www.linkedin.com/company/webskan-com/" rel="noopener">LinkedIn</a> · contact: <a href="mailto:kontakt@webskan.com">kontakt@webskan.com</a></footer>')
+def nb(x): return re.sub(r'(?<![\w<"=/#-])([aiouwzAIOUWZ]) (?![^<]*>)',r'\1&nbsp;',x)
 def tool(t,i):
-    s=f'<section class="tool{" tool-main" if i==0 else ""}" id="{t["id"]}" aria-labelledby="{t["id"]}-h">\n<p class="tk">{t["k"]}</p>\n<h2 id="{t["id"]}-h">{t["h"]}</h2>\n<p>{t["p"]}</p>\n'
+    global PL
+    s=f'<section class="tool{" tool-main" if i==0 else ""}" id="{t["id"]}" aria-labelledby="{t["id"]}-h">\n<p class="tk">{t["k"]}</p>\n<h2 id="{t["id"]}-h">{t["h"]}</h2>\n<p>{nb(t["p"]) if PL else t["p"]}</p>\n'
     if 'form' in t: s+=t['form']+'\n'
     if 'facts' in t: s+='<p class="tfacts">'+''.join(f'<span>{f}</span>' for f in t['facts'])+'</p>\n'
     if 'btn' in t:
@@ -65,6 +67,8 @@ def tool(t,i):
     if 'src' in t: s+=f'<p class="tsrc">{t["src"]}</p>\n'
     return s+'</section>'
 for lang,L in P.items():
+    PL=lang=='pl'
+    if PL: L['lead']=nb(L['lead'])
     ld={"@context":"https://schema.org","@type":"CollectionPage","name":L['h1']+' – Webskan',"description":L['desc'],"url":L['url'],"inLanguage":lang,
         "publisher":{"@type":"Organization","name":"Webskan","url":"https://webskan.com/"},
         "mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"name":re.sub('<[^>]+>','',t['h']),"url":L['url']+'#'+t['id']} for i,t in enumerate(L['tools'])]}}

@@ -2,7 +2,7 @@
 <meta name="description" content="Free Webskan tools in one place: a website scan, an e-mail spoofing protection check, known vulnerabilities in application dependencies and an audit for AI agents."><link rel="canonical" href="https://webskan.com/en/tools/">
 <meta property="og:title" content="Useful tools – Webskan"><meta property="og:description" content="Free Webskan tools in one place: a website scan, an e-mail spoofing protection check, known vulnerabilities in application dependencies and an audit for AI agents."><meta property="og:type" content="website"><meta property="og:url" content="https://webskan.com/en/tools/"><meta property="og:image" content="https://webskan.com/og-en-ece907e5.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#0E3B43">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Useful tools – Webskan", "description": "Free Webskan tools in one place: a website scan, an e-mail spoofing protection check, known vulnerabilities in application dependencies and an audit for AI agents.", "url": "https://webskan.com/en/tools/", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Webskan", "url": "https://webskan.com/"}, "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Check your own site", "url": "https://webskan.com/en/tools/#site"}, {"@type": "ListItem", "position": 2, "name": "Check whether someone can send e-mail pretending to be you", "url": "https://webskan.com/en/tools/#email"}, {"@type": "ListItem", "position": 3, "name": "Check your application dependencies", "url": "https://webskan.com/en/tools/#dependencies"}, {"@type": "ListItem", "position": 4, "name": "A website audit for your AI agent", "url": "https://webskan.com/en/tools/#mcp"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Useful tools – Webskan", "description": "Free Webskan tools in one place: a website scan, an e-mail spoofing protection check, known vulnerabilities in application dependencies and an audit for AI agents.", "url": "https://webskan.com/en/tools/", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Webskan", "url": "https://webskan.com/"}, "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Check your own site", "url": "https://webskan.com/en/tools/#site"}, {"@type": "ListItem", "position": 2, "name": "Check whether someone can send e-mail pretending to be&nbsp;you", "url": "https://webskan.com/en/tools/#email"}, {"@type": "ListItem", "position": 3, "name": "Check your application dependencies", "url": "https://webskan.com/en/tools/#dependencies"}, {"@type": "ListItem", "position": 4, "name": "A website audit for your AI agent", "url": "https://webskan.com/en/tools/#mcp"}]}}</script>
 <link rel="alternate" hreflang="pl" href="https://webskan.com/narzedzia/"><link rel="alternate" hreflang="en" href="https://webskan.com/en/tools/"><link rel="alternate" hreflang="x-default" href="https://webskan.com/en/tools/">
 <link rel="stylesheet" href="/style.css"></head><body><div class="wrap"><header><a class="logo" href="/en/">web<span>skan</span></a><nav><a href="/en/blog/">Blog</a><a href="/en/research/list/">Research</a><a href="/en/#pricing">Pricing</a><a class="m-hide" href="/en/#faq">FAQ</a><a href="/narzedzia/" hreflang="pl">PL</a></nav></header>
 <main class="res tools"><section class="hero">
@@ -15,23 +15,23 @@
 <section class="tool tool-main" id="site" aria-labelledby="site-h">
 <p class="tk">Website</p>
 <h2 id="site-h">Check your own site</h2>
-<p>Enter the address. In 30 seconds you see four scores: speed, accessibility, security and visibility in Google, with the most important problems listed below them.</p>
+<p>Enter the address. In 30 seconds you will see four scores: speed, accessibility, security and visibility in Google, with the most important problems listed below them.</p>
 <form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="en"><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="url" inputmode="url" placeholder="yourcompany.com" aria-label="Website address" required maxlength="500"><button class="btn" type="submit">Check the site</button></form>
 <p class="tfacts"><span>free</span><span>no sign-up</span><span>no access to your site needed</span></p>
 </section>
 <section class="tool" id="email" aria-labelledby="email-h">
 <p class="tk">E-mail</p>
-<h2 id="email-h">Check whether someone can send e-mail pretending to be you</h2>
-<p>Enter an e-mail address of a company or a public office. The part after the @ sign is enough. You will see whether a fake message from this domain should be stopped. We send nothing to this address: we only read the public instructions.</p>
+<h2 id="email-h">Check whether someone can send <span class="nw">e-mail</span> pretending to be&nbsp;you</h2>
+<p>Enter an e-mail address of a company or a public office. The part after the @ sign is enough. You will see whether a fake message from this domain should be stopped. We send nothing to this address: we only read the domain’s public settings.</p>
 <form class="scanform" id="mc-form" action="#email"><input type="text" id="mc-q" name="q" inputmode="email" autocomplete="off" placeholder="office@example.com" required maxlength="254" aria-label="E-mail address or domain"><button class="btn" type="submit">Check</button></form>
 <div id="mc-out" class="mc-out" aria-live="polite"></div>
-<noscript><p>The form requires JavaScript.</p></noscript>
-<p class="tsrc">A tool from our study: <a href="/en/blog/can-someone-send-email-pretending-to-be-your-local-office/">723 of 2,746 Polish local government offices without full protection of their e-mail address</a></p>
+<noscript><p>The form requires JavaScript. You can check the same thing in the CERT Polska service: <a href="https://bezpiecznapoczta.cert.pl/">bezpiecznapoczta.cert.pl</a>.</p></noscript>
+<p class="tsrc">A tool from our study: <a href="/en/blog/can-someone-send-email-pretending-to-be-your-local-office/">723 of 2,746 Polish local government offices without full protection of their <span class="nw">e-mail</span> address</a></p>
 </section>
 <section class="tool" id="dependencies" aria-labelledby="dependencies-h">
 <p class="tk">For developers</p>
 <h2 id="dependencies-h">Check your application dependencies</h2>
-<p>Upload the dependency file of a Python or Node.js application, for example <code>requirements.txt</code> or <code>package-lock.json</code>. A few seconds later you see which packages have known security vulnerabilities and which version to update to.</p>
+<p>Upload the dependency file of a Python or Node.js application, for example <code>requirements.txt</code> or <code>package-lock.json</code>. A few seconds later you will see which packages have known security vulnerabilities and which version to update to.</p>
 <p class="tgo"><a class="btn sec" href="/en/dependencies/">Check dependencies</a></p>
 </section>
 <section class="tool" id="mcp" aria-labelledby="mcp-h">
@@ -41,7 +41,7 @@
 <p class="tgo"><a class="btn sec" href="/developers/">How to connect it</a></p>
 </section>
 </div>
-<p class="tmore">The tools come out of our research. <a href="/en/research/list/">See the list of studies</a>.</p>
+<p class="tmore">We build these tools alongside our research. <a href="/en/research/list/">See the list of studies</a>.</p>
 <script src="/poczta.js" defer></script>
 </main>
 <footer>© 2026 Webskan · <a href="/en/blog/">Blog</a> · <a href="/en/research/list/">Research</a> · <a href="/en/tools/">Tools</a> · <a href="/en/terms/">Terms</a> · <a href="/en/privacy/">Privacy policy</a> · <a href="/developers/">For developers</a> · <a href="https://www.linkedin.com/company/webskan-com/" rel="noopener">LinkedIn</a> · contact: <a href="mailto:kontakt@webskan.com">kontakt@webskan.com</a></footer></div><script src="/prefill.js" defer></script><script src="/totop.js" defer></script></body></html>

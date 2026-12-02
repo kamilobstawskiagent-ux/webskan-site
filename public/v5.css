@@ -256,8 +256,8 @@ footer a{color:#EAF2F1;text-underline-offset:3px}footer .w{display:flex;flex-wra
 .pages figure a{display:block}
 /* Karuzela badań na stronie głównej (2.12): kafelek z każdego badania, przycisk do listy. Generuje tools/strony/lista/gen.py */
 .rcar-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px 32px;flex-wrap:wrap}
-.rcar-more{display:inline-block;padding:11px 0;font:700 17px var(--disp);text-underline-offset:4px}.rcar-more i{font-style:normal;display:inline-block;margin-left:6px}
-.rcar-all{color:var(--brand2);font:700 17px var(--disp);text-underline-offset:4px;white-space:nowrap;padding-bottom:4px}
+.rcar-more{display:inline-block;padding:12px 0;font:700 17px var(--disp);text-underline-offset:4px}.rcar-more i{font-style:normal;display:inline-block;margin-left:6px}
+.rcar-all{color:var(--brand2);font:700 17px var(--disp);text-underline-offset:4px;white-space:nowrap;padding:12px 0 4px}
 .rcar-all i,.rc-go i{font-style:normal;display:inline-block;margin-left:6px}
 #pomiary,#research{padding-bottom:0}
 .rcar{margin-top:32px}
@@ -290,6 +290,6 @@ footer a{color:#EAF2F1;text-underline-offset:3px}footer .w{display:flex;flex-wra
 .rcar-track.drag{scroll-snap-type:none;cursor:grabbing}.rcar-track.drag .rc{pointer-events:none}
 @media (min-width:601px){.rc-c{min-height:4.35em}.rc-t{min-height:calc(3.66em + 17px)}}
 .rc-m span{display:block;width:100%}
-@media (max-width:900px){.rcar-track{grid-auto-columns:calc((100% - 32px)/2.16)}.rcar-all{padding:6px 0}}
+@media (max-width:900px){.rcar-track{grid-auto-columns:calc((100% - 32px)/2.16)}.rcar-all{padding:12px 0}}
 @media (max-width:600px){.rcar-track{grid-auto-columns:86%;margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px}.rcar-nav{flex-direction:row-reverse}}
 @media (prefers-reduced-motion:reduce){.rc,.rcar-b,.rcar-dots i{transition:none}}

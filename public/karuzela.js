@@ -39,19 +39,20 @@
     // W trakcie chwytu przyciąganie do kafelków jest wyłączone (klasa .drag), po puszczeniu jedziemy do najbliższego kafelka
     // z uwzględnieniem rozpędu. Kliknięcie kończące przeciągnięcie nie otwiera badania.
     var d = null, moved = false, unsnap = 0;
-    function settle() { clearTimeout(unsnap); tr.classList.remove('drag'); }
+    function settle() { clearTimeout(unsnap); tr.removeEventListener('scrollend', settle); tr.classList.remove('drag'); }
     tr.addEventListener('dragstart', function (e) { e.preventDefault(); });
     tr.addEventListener('pointerdown', function (e) {
       if (e.pointerType !== 'mouse' || e.button !== 0 || max() < 8) return;
-      d = { id: e.pointerId, x: e.clientX, left: tr.scrollLeft, on: false, px: e.clientX, pt: e.timeStamp, v: 0 };
+      d = { id: e.pointerId, x: e.clientX, y: e.clientY, left: tr.scrollLeft, on: false, px: e.clientX, pt: e.timeStamp, v: 0 };
       moved = false;
     });
     tr.addEventListener('pointermove', function (e) {
       if (!d || e.pointerId !== d.id) return;
       var dx = e.clientX - d.x;
       if (!d.on) {
+        if (Math.abs(e.clientY - d.y) > 10) moved = true; // ruch pionowy też nie jest kliknięciem
         if (Math.abs(dx) < 6) return;
-        d.on = true; moved = true; want = null; clearTimeout(unsnap);
+        d.on = true; moved = true; want = null; settle();
         tr.classList.add('drag');
         try { tr.setPointerCapture(d.id); } catch (err) {}
         var sel = window.getSelection && getSelection(); if (sel && sel.removeAllRanges) sel.removeAllRanges();
@@ -69,13 +70,22 @@
       var v = e.timeStamp - was.pt > 80 ? 0 : was.v; // postój przed puszczeniem = bez rozpędu
       var aim = tr.scrollLeft + Math.max(-1.2, Math.min(1.2, v)) * 260;
       want = Math.min(stops - 1, Math.max(0, Math.round(aim / step())));
+      var to = Math.min(max(), want * step());
+      if (Math.abs(to - tr.scrollLeft) < 2) { settle(); return; } // nic do przewinięcia: scrollend by nie przyszedł
       go(want);
       // przyciąganie wraca dopiero po dojechaniu, inaczej przeglądarka przeskakuje do kafelka bez animacji
       unsnap = setTimeout(settle, calm ? 30 : 700);
-      if ('onscrollend' in window) tr.addEventListener('scrollend', settle, { once: true });
+      if ('onscrollend' in window) tr.addEventListener('scrollend', settle);
     }
     tr.addEventListener('pointerup', end);
     tr.addEventListener('pointercancel', end);
+    // kafelek z fokusem klawiatury ma być cały widoczny (przyciąganie potrafi cofnąć przewinięcie przeglądarki)
+    tr.addEventListener('focusin', function (e) {
+      var li = e.target.closest && e.target.closest('li'); if (!li || d) return;
+      var a = li.getBoundingClientRect(), t = tr.getBoundingClientRect();
+      if (a.left >= t.left - 1 && a.right <= t.right + 1) return;
+      want = Math.min(stops - 1, [].indexOf.call(items, li)); go(want);
+    });
     tr.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
     tr.addEventListener('scroll', function () { clearTimeout(idle); idle = setTimeout(function () { want = null; }, 160); if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
     addEventListener('resize', build);
