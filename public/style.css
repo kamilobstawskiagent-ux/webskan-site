@@ -418,3 +418,23 @@ dialog.lightbox button{position:fixed;top:12px;right:12px;z-index:2;width:48px;h
 @media (max-width:640px){.post figure.pfig,.post figure.umapfig{padding:18px 14px}.post svg.umap .n{display:none}.post svg.umap .v{font-size:25px}}
 /* /badania/ lista badań: telefon */
 @media (max-width:640px){.res #rs-t tbody tr{display:flex;flex-direction:column;padding:16px 14px}.res #rs-t tbody tr[hidden]{display:none}.res #rs-t tbody th{font-weight:400;margin:0 0 8px}.res #rs-t tbody th a{font-size:17px;line-height:1.3}.res #rs-t .why{font-weight:400}.res #rs-t td,.res #rs-t td:nth-child(2),.res #rs-t td:nth-child(4){font:400 13.5px/1.5 var(--text);color:var(--mute);margin:0;text-align:left}.res #rs-t td.v{order:-1;font:800 22px/1.15 var(--disp);color:var(--brand);margin:0 0 4px;white-space:normal}.res #rs-t td.v::before{content:""}}
+/* listy badań (/badania/lista/, /en/research/list/): karty, cała karta jest linkiem */
+.res .rlist{list-style:none;margin:20px 0 8px;padding:0;display:grid;gap:14px}
+.res .rlist>li{margin:0;padding:0}.res .rlist>li[hidden]{display:none}
+.res .rcard{display:grid;grid-template-columns:230px minmax(0,1fr) auto;gap:0 28px;align-items:center;padding:24px 26px;background:var(--paper);border:1px solid var(--line);border-radius:18px;color:var(--ink);text-decoration:none;box-shadow:0 1px 2px rgba(14,59,67,.04);transition:border-color .18s ease,box-shadow .18s ease}
+.res .rcard:hover,.res .rcard:focus-visible{border-color:var(--brand2);box-shadow:0 10px 28px -14px rgba(14,59,67,.35)}
+.res .rcard:focus-visible{outline:2px solid var(--brand2);outline-offset:3px}
+.res .rres{display:block;padding-right:26px;border-right:1px solid #E8EDEC;align-self:stretch}
+.res .rres b{display:block;font:800 44px/1 var(--disp);letter-spacing:-.03em;color:var(--brand);white-space:nowrap}
+.res .rres span{display:block;margin-top:9px;font-size:14px;line-height:1.4;color:var(--soft)}
+.res .rbody{display:block;min-width:0}
+.res .rt{display:block;font:700 20px/1.25 var(--disp);letter-spacing:-.01em;color:var(--ink)}
+.res .rcard:hover .rt{color:var(--brand2)}
+.res .rmeta span.rlang{background:none;border:1px solid var(--line);text-transform:uppercase;letter-spacing:.04em;font-size:11px;line-height:1.65}
+.res .rd{display:block;margin-top:6px;font-size:15.5px;line-height:1.5;color:var(--soft);max-width:620px}
+.res .rmeta{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:14px}
+.res .rmeta span{padding:3px 10px;border-radius:999px;background:#EDF1F0;font:500 12px/1.5 var(--mono);color:var(--mute);white-space:nowrap}
+.res .rmeta span:first-child{background:#E1EEEC;color:var(--brand)}
+.res .rgo{font:400 22px/1 var(--text);color:#9AAAA8;transition:color .18s ease}
+.res .rcard:hover .rgo,.res .rcard:focus-visible .rgo{color:var(--brand2)}
+@media (max-width:760px){.res .rcard{grid-template-columns:minmax(0,1fr);gap:16px 0;padding:20px 18px}.res .rres{padding:0 0 16px;border-right:0;border-bottom:1px solid #E8EDEC}.res .rres b{font-size:40px}.res .rt{font-size:18.5px}.res .rgo{display:none}.res .rmeta span{white-space:normal}}
