@@ -46,7 +46,7 @@ body.tel .foot{left:0;right:0;text-align:center;font-size:26px;bottom:30px}
 .k-sklepy .mail2,.k-sklepy .btn{display:none}
 .k-sklepy .c1{top:118px}.k-sklepy .c2{top:186px;left:-18px}.k-sklepy .stamp{top:292px}
 body.tel.k-sklepy .head{display:block;position:absolute;left:0;right:0;top:34px;text-align:center}
-body.tel.k-sklepy .head h1{font-size:74px}body.tel.k-sklepy .head p{margin-top:10px;font-size:31px}
+body.tel.k-sklepy .head h1{font-size:74px}body.tel.k-sklepy .head p{margin-top:10px;font-size:28px}
 body.tel.k-sklepy .phone{top:196px;height:462px;transform:scale(1.5) rotate(0deg)}
 body.tel.k-sklepy .prod{height:104px}
 body.tel.k-sklepy .cookie{top:auto;bottom:14px}
@@ -66,7 +66,7 @@ export const pages = {
 <div class="stamp">PODRÓBKA</div></div>` },
   // wpis /blog/kto-wie-ze-ogladasz-sklep-internetowy/
   sklepy: { foot: '<b>web<span>skan</span>.com</b> · 526 sklepów, 27.11.2026', html: `
-<div class="head"><h1>6 na 10 sklepów</h1><p>zgłasza Twoją wizytę, zanim cokolwiek klikniesz</p></div>
+<div class="head"><h1>6 na 10 sklepów</h1><p>zgłasza wizytę użytkownika, zanim ten cokolwiek kliknie</p></div>
 <div class="txt"><h1>Wchodzisz tylko popatrzeć</h1><p>W 6 sklepach na 10 informacja o wizycie idzie do Google albo Facebooka, zanim cokolwiek klikniesz.</p></div>
 <div class="phone"><div class="bar">Sklep internetowy</div>
 <div class="mail"><div class="prod">${mug}</div><div class="nm">Kubek ceramiczny</div><div class="price">49,00 zł</div><div class="btn calm">Do koszyka</div></div>
