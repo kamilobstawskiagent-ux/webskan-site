@@ -225,7 +225,7 @@ footer a{color:#EAF2F1;text-decoration:none;padding:4px 0}footer a:hover{text-de
   form.scanform{flex-direction:column}form.scanform input{flex:none;width:100%}.btn{display:flex;width:100%}
   .cta{flex-direction:column;align-items:stretch;gap:14px}.cta .link{text-align:center;white-space:normal}
   .fullbox{padding:24px 20px;border-radius:14px}.plan{padding:26px 22px 22px}
-  .post{padding-top:30px}.post .lead{font-size:18px}.post p,.post li{font-size:17px}.legal{padding-top:30px}
+  .post{padding-top:36px}.post .lead{font-size:18px}.post p,.post li{font-size:17px}.legal{padding-top:36px}
   .vitals,.vitals tbody,.vitals tr,.vitals td{display:block}.vitals thead{display:none}.vitals tr{border-bottom:1px solid #E8EDEC;padding:12px 14px}.vitals tr:last-child{border-bottom:0}.vitals td{border:0;padding:2px 0}.vitals td:nth-child(3),.vitals td:nth-child(4){display:inline-block;margin:6px 18px 0 0}.vitals td[data-l]::before{content:attr(data-l) ": ";color:var(--mute);font-weight:500}
   .headers td:nth-child(3),.headers td:nth-child(4){display:block;margin:4px 0 0}.headers td[data-l]{font-size:14px}
   .dev .limits,.dev .limits tbody,.dev .limits tr,.dev .limits td{display:block}.dev .limits thead{display:none}.dev .limits tr{border-bottom:1px solid #E8EDEC;padding:12px 14px}.dev .limits td{border:0;padding:3px 0}.dev .limits td[data-l]::before{content:attr(data-l) ": ";color:var(--mute);font-weight:500}.dev .limits td:first-child code{white-space:normal;overflow-wrap:anywhere}
@@ -457,7 +457,7 @@ form.scanform input:focus-visible{outline:3px solid var(--ochre);outline-offset:
 
 #rs-q:focus-visible{outline:3px solid var(--ochre)!important;outline-offset:2px;border-color:var(--brand2)!important}
 /* Strona narzędzi (/narzedzia/, /en/tools/) – generator tools/strony/narzedzia/gen.py */
-.tools .tjump{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:10px;margin:28px 0 0}
+.tools .tjump{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:10px;margin:40px 0 0}
 .tools .nw,.tools .tool code{white-space:nowrap}
 .tools .tjump a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--brand);font:600 15px/1.2 var(--disp);text-decoration:none;transition:border-color .15s,background .15s}
 .tools .tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0 0}

@@ -259,7 +259,7 @@ footer a{color:#EAF2F1;text-underline-offset:3px}footer .w{display:flex;flex-wra
 .rcar-more{display:inline-block;padding:12px 0;font:700 17px var(--disp);text-underline-offset:4px}.rcar-more i{font-style:normal;display:inline-block;margin-left:6px}
 .rcar-all{color:var(--brand2);font:700 17px var(--disp);text-underline-offset:4px;white-space:nowrap;padding:12px 0 4px}
 .rcar-all i,.rc-go i{font-style:normal;display:inline-block;margin-left:6px}
-#pomiary,#research{padding-bottom:0}
+
 .rcar{margin-top:32px}
 .rcar-track{list-style:none;margin:0 -6px;padding:6px 6px 14px;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px)/3.18);gap:16px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:6px}
 .rcar.js .rcar-track{scrollbar-width:none}.rcar.js .rcar-track::-webkit-scrollbar{display:none}

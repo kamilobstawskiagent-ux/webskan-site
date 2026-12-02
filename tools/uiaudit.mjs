@@ -8,6 +8,7 @@
 import { chromium, devices } from '/home/agent/projects/audit/node_modules/playwright/index.mjs';
 import pixelmatch from '/home/agent/projects/orders/node_modules/pixelmatch/index.js';
 import { PNG } from '/home/agent/projects/orders/node_modules/pngjs/lib/png.js';
+import { measure as spacingMeasure, WIDTHS as SPACING_WIDTHS } from './spacing.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -178,9 +179,10 @@ async function run() {
   const outDir = path.join(RUNS, today);
   fs.rmSync(outDir, { recursive: true, force: true }); fs.mkdirSync(outDir, { recursive: true });
   const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
-  const results = [];
+  const results = []; const paths = {};
   for (const [key, p] of Object.entries(PAGES)) {
     let pth; try { pth = typeof p === 'function' ? await p() : p; } catch (e) { results.push({ key, prof: '-', url: '', errors: ['nie udało się ustalić adresu: ' + String(e).slice(0, 160)] }); continue; }
+    paths[key] = pth;
     for (const prof of Object.keys(PROFILES)) {
       const ctx = await browser.newContext({ ...PROFILES[prof], bypassCSP: true, reducedMotion: 'reduce', locale: key.endsWith('_en') ? 'en-US' : 'pl-PL' });
       const page = await ctx.newPage();
@@ -195,17 +197,27 @@ async function run() {
       await ctx.close();
     }
   }
+  // Test odstępów (od 2.12.2026, prośba Kamila): każda strona × 5 szerokości, reguły w tools/spacing.mjs.
+  const spacing = [];
+  for (const [key, pth] of Object.entries(paths)) for (const w of SPACING_WIDTHS) {
+    const page = await browser.newPage({ viewport: { width: w, height: w < 700 ? 780 : 900 }, reducedMotion: 'reduce' });
+    try { await page.goto(BASE + pth, { waitUntil: 'networkidle', timeout: 45000 }); const r = await spacingMeasure(page); for (const x of r.issues) spacing.push({ key, w, ...x }); }
+    catch (e) { spacing.push({ key, w, level: 'error', rule: '-', where: '', msg: 'pomiar nieudany: ' + String(e).slice(0, 120), y: 0 }); }
+    await page.close();
+  }
+  console.log(`odstępy: błędów ${spacing.filter((x) => x.level === 'error').length}, ostrzeżeń ${spacing.filter((x) => x.level === 'warn').length}`);
+  fs.writeFileSync(path.join(outDir, 'spacing.json'), JSON.stringify(spacing, null, 1));
   await browser.close();
   const stale = contentCheck();
   fs.writeFileSync(path.join(outDir, 'report.json'), JSON.stringify(results, null, 1));
-  const md = report(results, outDir, stale);
+  const md = report(results, outDir, stale, spacing);
   fs.writeFileSync(path.join(outDir, 'report.md'), md);
   fs.writeFileSync(path.join(BRAIN, 'UI_AUDIT.md'), md);
   fs.writeFileSync(path.join(BRAIN, 'NEXT_RUN'), 'now\n');
   console.log('→', path.join(BRAIN, 'UI_AUDIT.md'));
 }
 
-function report(results, outDir, stale = []) {
+function report(results, outDir, stale = [], spacing = []) {
   const dow = ['niedziela', 'poniedziałek', 'wtorek', 'środa', 'czwartek', 'piątek', 'sobota'][new Date().getDay()];
   const full = new Date().getDay() === 1 || !fs.existsSync(BASELINE);
   const changed = results.filter((r) => r.diff && (r.diff.changedPct >= 0.5 || Math.abs(r.diff.heightAfter - r.diff.heightBefore) > 40));
@@ -227,6 +239,12 @@ function report(results, outDir, stale = []) {
     L.push(`- **${r.key}/${r.prof}** (${r.url})`); for (const it of items.slice(0, 12)) L.push(`  - ${it}`);
   }
   if (!any) L.push('- brak (overflow, elementy poza ekranem, obcięty tekst, czcionka <12 px, cele dotyku <24 px, alt, etykiety pól, h1, axe: kontrast/etykiety/nazwy linków/nagłówki/target-size, błędy konsoli i żądań)');
+  L.push('', `## Odstępy (tools/spacing.mjs, szerokości ${SPACING_WIDTHS.join('/')} px)`);
+  { const errs = spacing.filter((x) => x.level === 'error'), warns = spacing.filter((x) => x.level === 'warn');
+    if (!errs.length) L.push('- błędów brak (treść ma oddech przy każdej zmianie tła, pudełka się nie stykają, tekst nie dotyka krawędzi)');
+    const group = (list) => { const m = new Map(); for (const x of list) { const k = `${x.key} [${x.rule}] ${x.where}: ${x.msg}`.replace(/pas \d+ \(y \d+–\d+, /, 'pas ('); if (!m.has(k)) m.set(k, []); m.get(k).push(x.w); } return [...m].map(([k, ws]) => `${k} — szer. ${[...new Set(ws)].join(', ')}`); };
+    if (errs.length) { L.push(`- **Błędy (${errs.length}) – popraw przed zatwierdzeniem:**`); for (const g of group(errs).slice(0, 30)) L.push(`  - ${g}`); }
+    if (warns.length) { L.push(`- ostrzeżenia (${warns.length}), do oceny okiem:`); for (const g of group(warns).slice(0, 15)) L.push(`  - ${g}`); } }
   L.push('', '## Przegląd sesji (wypełnia agent)', '- ustalenia:', '- poprawione:', '- do kolejki:', '', `Po przeglądzie: \`node ~/projects/site/tools/uiaudit.mjs approve\` (bieżące zrzuty → baza) i zmień status na \`przejrzane ${today}\`.`);
   return L.join('\n') + '\n';
 }
