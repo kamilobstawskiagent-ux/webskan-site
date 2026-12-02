@@ -440,6 +440,7 @@ dialog.lightbox button{position:fixed;top:12px;right:12px;z-index:2;width:48px;h
 @media (max-width:760px){.res .rcard{grid-template-columns:minmax(0,1fr);gap:16px 0;padding:20px 18px}.res .rres{padding:0 0 16px;border-right:0;border-bottom:1px solid #E8EDEC}.res .rres b{font-size:40px}.res .rt{font-size:18.5px}.res .rgo{display:none}.res .rmeta span{white-space:normal}}
 /* okruszki na stronach badań (2.12): powrót na listę badań */
 nav.crumb{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:4px 8px;font-size:13.5px;line-height:1.4;margin:0 0 16px;color:var(--mute)}
-.crumb a{color:var(--brand2);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+nav.crumb a,nav.crumb a:visited{color:var(--brand2);font-size:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:6px 0;-webkit-tap-highlight-color:rgba(19,105,107,.12)}
+nav.crumb a:hover,nav.crumb a:active,nav.crumb a:focus{color:var(--brand)}
 .crumb b{font-weight:400}.crumb span{opacity:.6}
-.hero .crumb{color:rgba(255,255,255,.72)}.hero .crumb a{color:#fff}
+.hero .crumb{color:rgba(255,255,255,.72)}.hero nav.crumb a,.hero nav.crumb a:visited,.hero nav.crumb a:hover,.hero nav.crumb a:active,.hero nav.crumb a:focus{color:#fff}
