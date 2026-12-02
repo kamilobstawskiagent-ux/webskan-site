@@ -36,7 +36,7 @@ const PAGES = {
   developers: '/developers/',
   agencies: '/agencje/', agencies_sample: '/agencje/przyklad/raport', agencies_thanks: '/agencje/dziekujemy/',
   security_pl: '/bezpieczenstwo/', security_en: '/en/security/',
-  badania: '/badania/', badania_lista: '/badania/lista/', research_list_en: '/en/research/list/', research_en: '/en/research/', freemius_en: '/en/research/freemius-sdk-versions/', deps_pl: '/zaleznosci/', deps_en: '/en/dependencies/',
+  badania: '/badania/', badania_lista: '/badania/lista/', research_list_en: '/en/research/list/', research_en: '/en/research/', freemius_en: '/en/research/freemius-sdk-versions/', freemius_pl: '/badania/freemius-sdk-wersje/', shops_en: '/en/research/small-polish-online-shops/', urzedy_pl: '/blog/czy-ktos-moze-wyslac-maila-udajac-twoj-urzad/', urzedy_en: '/en/blog/can-someone-send-email-pretending-to-be-your-local-office/', ktowie_en: '/en/blog/who-knows-you-are-browsing-an-online-shop/', deps_pl: '/zaleznosci/', deps_en: '/en/dependencies/',
   notfound: '/nie-ma-takiej-strony/',
 };
 const PROFILES = {
