@@ -1,0 +1,28 @@
+przekroj,grupa,urzedow,kaze_zatrzymywac,tylko_obserwuje,brak_wpisu,wpis_czesciowy_lub_bledny,bez_pelnej_ochrony,bez_pelnej_ochrony_proc
+ogółem,wszystkie urzędy z własną domeną,2746,2023,360,339,24,723,26.3
+województwo,podkarpackie,178,120,33,24,1,58,32.6
+województwo,lubelskie,227,154,38,34,1,73,32.2
+województwo,małopolskie,201,137,33,28,3,64,31.8
+województwo,podlaskie,124,87,13,23,1,37,29.8
+województwo,dolnośląskie,194,138,27,26,3,56,28.9
+województwo,śląskie,185,134,32,17,2,51,27.6
+województwo,lubuskie,95,69,8,17,1,26,27.4
+województwo,świętokrzyskie,114,83,21,10,0,31,27.2
+województwo,pomorskie,140,103,21,13,3,37,26.4
+województwo,łódzkie,194,144,27,22,1,50,25.8
+województwo,mazowieckie,343,259,36,46,2,84,24.5
+województwo,wielkopolskie,251,190,27,32,2,61,24.3
+województwo,warmińsko-mazurskie,131,100,14,16,1,31,23.7
+województwo,opolskie,82,66,11,5,0,16,19.5
+województwo,kujawsko-pomorskie,158,130,11,14,3,28,17.7
+województwo,zachodniopomorskie,129,109,8,12,0,20,15.5
+rodzaj urzędu,Miasta na prawach powiatu,66,57,6,2,1,9,13.6
+rodzaj urzędu,Starostwa powiatowe,311,251,32,23,5,60,19.3
+rodzaj urzędu,Urzędy gmin miejskich,236,179,35,18,4,57,24.2
+rodzaj urzędu,Urzędy marszałkowskie,16,12,4,0,0,4,25.0
+rodzaj urzędu,Urzędy gmin miejsko-wiejskich,713,518,92,96,7,195,27.3
+rodzaj urzędu,Urzędy gmin wiejskich,1404,1006,191,200,7,398,28.3
+firma prowadząca pocztę,cztery firmy z najlepszym wynikiem,201,199,1,1,0,2,1.0
+firma prowadząca pocztę,dwie firmy z najsłabszym wynikiem,243,129,51,60,3,114,46.9
+firma prowadząca pocztę,pozostałe rozpoznane firmy,845,621,108,108,8,224,26.5
+firma prowadząca pocztę,serwer pod własną nazwą urzędu (firma nierozpoznana),1457,1074,200,170,13,383,26.3

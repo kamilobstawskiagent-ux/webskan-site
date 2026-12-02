@@ -64,6 +64,14 @@ export const pages = {
 <div class="sub">Niedopłata za odbiór odpadów</div><div class="body">Prosimy o dopłatę 38,40 zł do piątku. Po terminie naliczymy odsetki.</div><div class="btn">Zapłać teraz</div></div>
 <div class="mail2"><div class="nm">Biblioteka</div><div class="ad">Przypomnienie o zwrocie książek</div></div>
 <div class="stamp">PODRÓBKA</div></div>` },
+  // wpis /en/blog/can-someone-send-email-pretending-to-be-your-local-office/ (tłumaczenie obrazka „urzedy”)
+  urzedy_en: { cls: 'urzedy', foot: 'webskan.com · 2,746 Polish local offices, 30 Nov 2026', html: `
+<div class="txt"><h1>This e‑mail is not from the office</h1><p>The sender's address matches letter for letter. One in four local offices in Poland does not tell mailboxes to stop such fakes.</p></div>
+<div class="phone"><div class="bar">Inbox</div>
+<div class="mail"><div class="from"><div class="av">MO</div><div><div class="nm">Municipal Office</div><div class="ad">office@example-municipality.pl</div></div></div>
+<div class="sub">Underpayment for waste collection</div><div class="body">Please pay the outstanding PLN 38.40 by Friday. Interest will be charged after the deadline.</div><div class="btn">Pay now</div></div>
+<div class="mail2"><div class="nm">Library</div><div class="ad">Reminder to return your books</div></div>
+<div class="stamp">FAKE</div></div>` },
   // wpis /blog/kto-wie-ze-ogladasz-sklep-internetowy/
   sklepy: { foot: '<b>web<span>skan</span>.com</b> · 526 sklepów, 27.11.2026', html: `
 <div class="head"><h1>6 na 10 sklepów</h1><p>zgłasza wizytę użytkownika, zanim ten cokolwiek kliknie</p></div>
@@ -80,7 +88,7 @@ export const pages = {
 <div class="head"><h1>6 in 10 shops</h1><p>report the visit before the visitor clicks anything</p></div>
 <div class="txt"><h1>You are just looking</h1><p>In 6 shops out of 10, word of your visit goes to Google or Facebook before you click anything.</p></div>
 <div class="phone"><div class="bar">Online shop</div>
-<div class="mail"><div class="prod">${mug}</div><div class="nm">Ceramic mug</div><div class="price">49.00 zł</div><div class="btn calm">Add to cart</div></div>
+<div class="mail"><div class="prod">${mug}</div><div class="nm">Ceramic mug</div><div class="price">$12.00</div><div class="btn calm">Add to cart</div></div>
 <div class="mail2"><div class="nm">Similar products</div><div class="ad">Cup, jug, coaster</div></div>
 <div class="cookie"><div>This site uses cookies. Do you agree?</div><p><span>Reject</span><span>Accept</span></p></div>
 <div class="chip c1"><i></i>Google already knows</div>

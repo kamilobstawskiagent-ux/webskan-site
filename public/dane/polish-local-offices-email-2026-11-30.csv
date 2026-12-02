@@ -1,0 +1,28 @@
+breakdown,group,offices,tells_to_stop,only_observes,no_record,partial_or_faulty_record,without_full_protection,without_full_protection_pct
+total,all offices with their own domain,2746,2023,360,339,24,723,26.3
+voivodeship,podkarpackie,178,120,33,24,1,58,32.6
+voivodeship,lubelskie,227,154,38,34,1,73,32.2
+voivodeship,małopolskie,201,137,33,28,3,64,31.8
+voivodeship,podlaskie,124,87,13,23,1,37,29.8
+voivodeship,dolnośląskie,194,138,27,26,3,56,28.9
+voivodeship,śląskie,185,134,32,17,2,51,27.6
+voivodeship,lubuskie,95,69,8,17,1,26,27.4
+voivodeship,świętokrzyskie,114,83,21,10,0,31,27.2
+voivodeship,pomorskie,140,103,21,13,3,37,26.4
+voivodeship,łódzkie,194,144,27,22,1,50,25.8
+voivodeship,mazowieckie,343,259,36,46,2,84,24.5
+voivodeship,wielkopolskie,251,190,27,32,2,61,24.3
+voivodeship,warmińsko-mazurskie,131,100,14,16,1,31,23.7
+voivodeship,opolskie,82,66,11,5,0,16,19.5
+voivodeship,kujawsko-pomorskie,158,130,11,14,3,28,17.7
+voivodeship,zachodniopomorskie,129,109,8,12,0,20,15.5
+type of office,Cities with county rights,66,57,6,2,1,9,13.6
+type of office,County offices,311,251,32,23,5,60,19.3
+type of office,Urban municipality offices,236,179,35,18,4,57,24.2
+type of office,Regional (marshal's) offices,16,12,4,0,0,4,25.0
+type of office,Urban-rural municipality offices,713,518,92,96,7,195,27.3
+type of office,Rural municipality offices,1404,1006,191,200,7,398,28.3
+company running the e-mail,four companies with the best result,201,199,1,1,0,2,1.0
+company running the e-mail,two companies with the weakest result,243,129,51,60,3,114,46.9
+company running the e-mail,other identified companies,845,621,108,108,8,224,26.5
+company running the e-mail,server under the office's own name (company not identified),1457,1074,200,170,13,383,26.3

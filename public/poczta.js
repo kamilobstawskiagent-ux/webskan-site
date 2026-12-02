@@ -1,4 +1,4 @@
-// Formularz „Sprawdź pocztę swojego urzędu”: pyta /api/poczta i pokazuje wynik prostym językiem.
+// Formularz „Sprawdź pocztę swojego urzędu”: pyta /api/poczta i pokazuje wynik prostym językiem (PL; EN, gdy <html lang="en">).
 (function () {
   var form = document.getElementById('mc-form');
   if (!form) return;
@@ -29,6 +29,45 @@
     wiele: 'Domena ma więcej niż jeden wpis SPF, a to jest błąd: skrzynki odbiorców mogą pominąć oba.',
     brak: 'Domena nie ma listy serwerów, które mogą wysyłać z niej pocztę (SPF).'
   };
+  var T = {
+    partial: function (n) { return ' Ustawienie obejmuje jednak tylko ' + n + ' % wiadomości.'; },
+    nx: 'Uwaga: taka domena nie istnieje. Sprawdź, czy w adresie nie ma literówki.',
+    note: 'Wynik dotyczy dokładnie tej domeny. Oszust może też użyć adresu łudząco podobnego, dlatego w wiadomościach o płatnościach zawsze czytaj adres nadawcy litera po literze.',
+    checking: 'Sprawdzam…', format: 'To nie wygląda na adres e-mail ani domenę. Wpisz na przykład: urzad@gmina.pl',
+    err: 'Nie udało się teraz sprawdzić tej domeny. Spróbuj ponownie za chwilę.', conn: 'Nie udało się połączyć. Spróbuj ponownie za chwilę.'
+  };
+  if (document.documentElement.lang === 'en') {
+    V = {
+      chroni: ['ok', 'Good: a fake message from this domain should be stopped'],
+      tylko_raporty: ['mid', 'Halfway: the protection is switched on in observation mode only'],
+      brak: ['bad', 'No instruction: the domain does not say what to do with a fake message'],
+      niepelne: ['mid', 'There is a record, but it is faulty or covers only part of the messages']
+    };
+    D = {
+      reject: 'The domain tells recipients\' mailboxes to reject messages that only pretend to come from it.',
+      quarantine: 'The domain tells recipients\' mailboxes to send to spam messages that only pretend to come from it.',
+      none: 'A DMARC record exists, but with the “do nothing” setting (p=none). Reports go to whoever is named in the record (if anyone is), and a fake message is not stopped because of it.',
+      brak: 'The domain has no DMARC record. The fate of a fake message is then decided by the recipient\'s mailbox alone.',
+      wiele: 'The domain has more than one DMARC record, and in that case recipients\' mailboxes ignore all of them.',
+      bledny: 'There is a DMARC record, but the setting cannot be read from it.'
+    };
+    S = {
+      twardy: 'The list of servers allowed to send mail from this domain (SPF) is published and ends with a hard “reject the rest”.',
+      miekki: 'The list of servers allowed to send mail from this domain (SPF) is published, with the soft ending “treat the rest with suspicion”.',
+      neutralny: 'The list of servers (SPF) is published, but does not say what to do with messages from outside the list.',
+      bez_all: 'The list of servers (SPF) is published, but does not say what to do with messages from outside the list.',
+      przepuszcza: 'The SPF record allows sending from any server, so it restricts nothing.',
+      wiele: 'The domain has more than one SPF record, which is an error: recipients\' mailboxes may ignore both.',
+      brak: 'The domain has no list of servers allowed to send mail from it (SPF).'
+    };
+    T = {
+      partial: function (n) { return ' However, the setting covers only ' + n + '% of messages.'; },
+      nx: 'Note: this domain does not exist. Check the address for a typo.',
+      note: 'The result concerns exactly this domain. A fraudster can also use a deceptively similar address, so in messages about payments always read the sender\'s address letter by letter.',
+      checking: 'Checking…', format: 'This does not look like an e-mail address or a domain. Enter, for example: office@municipality.pl',
+      err: 'The domain could not be checked right now. Try again in a moment.', conn: 'Could not connect. Try again in a moment.'
+    };
+  }
   function show(r) {
     out.textContent = '';
     var v = V[r.verdict] || V.niepelne;
@@ -36,11 +75,11 @@
     box.appendChild(el('p', 'mc-dom', r.domain));
     box.appendChild(el('p', 'mc-verdict', v[1]));
     var d = D[r.dmarc] || '';
-    if (r.partial !== undefined) d += ' Ustawienie obejmuje jednak tylko ' + r.partial + ' % wiadomości.';
+    if (r.partial !== undefined) d += T.partial(r.partial);
     box.appendChild(el('p', '', d));
     box.appendChild(el('p', '', S[r.spf] || ''));
-    if (!r.exists) box.appendChild(el('p', '', 'Uwaga: taka domena nie istnieje. Sprawdź, czy w adresie nie ma literówki.'));
-    box.appendChild(el('p', 'mc-note', 'Wynik dotyczy dokładnie tej domeny. Oszust może też użyć adresu łudząco podobnego, dlatego w wiadomościach o płatnościach zawsze czytaj adres nadawcy litera po literze.'));
+    if (!r.exists) box.appendChild(el('p', '', T.nx));
+    box.appendChild(el('p', 'mc-note', T.note));
     out.appendChild(box);
   }
   function fail(msg) { out.textContent = ''; out.appendChild(el('p', 'mc-err', msg)); }
@@ -48,11 +87,11 @@
     e.preventDefault();
     var q = (input.value || '').trim();
     if (!q) { input.focus(); return; }
-    btn.disabled = true; out.textContent = 'Sprawdzam…';
+    btn.disabled = true; out.textContent = T.checking;
     fetch('/api/poczta?q=' + encodeURIComponent(q)).then(function (r) { return r.json().then(function (j) { return [r.status, j]; }); }).then(function (a) {
-      if (a[1].error === 'format') fail('To nie wygląda na adres e-mail ani domenę. Wpisz na przykład: urzad@gmina.pl');
-      else if (a[1].error) fail('Nie udało się teraz sprawdzić tej domeny. Spróbuj ponownie za chwilę.');
+      if (a[1].error === 'format') fail(T.format);
+      else if (a[1].error) fail(T.err);
       else show(a[1]);
-    }).catch(function () { fail('Nie udało się połączyć. Spróbuj ponownie za chwilę.'); }).then(function () { btn.disabled = false; });
+    }).catch(function () { fail(T.conn); }).then(function () { btn.disabled = false; });
   });
 })();

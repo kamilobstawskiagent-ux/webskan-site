@@ -5,6 +5,7 @@ import re, os, json, sys
 S=os.path.expanduser('~/projects/site/public/')
 pl=open(S+'badania/index.html').read()
 m=pl[pl.index('<main'):pl.index('</main>')+7]
+m=re.sub(r'<nav class="crumb".*?</nav>\n?','',m,flags=re.S)   # okruszki dokłada tools/crumbs.py
 # część o rejestrze luk WordPressa ma własną stronę EN (/en/research/)
 a=m.index('<h2 id="rejestr">'); b=m.index('<h2 id="metoda">')
 m=m[:a]+'<h2 id="register">WordPress vulnerability register</h2>\n<p class="sub">Our recount of 12 months of plugin and theme records in a public vulnerability register is on a separate page: <a href="/en/research/">WordPress plugin and theme vulnerabilities in numbers</a>.</p>\n\n'+m[b:]
