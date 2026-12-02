@@ -36,7 +36,7 @@ const PAGES = {
   developers: '/developers/',
   agencies: '/agencje/', agencies_sample: '/agencje/przyklad/raport', agencies_thanks: '/agencje/dziekujemy/',
   security_pl: '/bezpieczenstwo/', security_en: '/en/security/',
-  badania: '/badania/', badania_sklepy: '/badania/male-sklepy-internetowe/', research_en: '/en/research/', freemius_en: '/en/research/freemius-sdk-versions/', deps_pl: '/zaleznosci/', deps_en: '/en/dependencies/',
+  badania: '/badania/', badania_lista: '/badania/lista/', research_list_en: '/en/research/list/', research_en: '/en/research/', freemius_en: '/en/research/freemius-sdk-versions/', deps_pl: '/zaleznosci/', deps_en: '/en/dependencies/',
   notfound: '/nie-ma-takiej-strony/',
 };
 const PROFILES = {

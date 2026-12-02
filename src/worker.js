@@ -127,6 +127,7 @@ export default {
     if (u.protocol === "http:") { u.protocol = "https:"; return Response.redirect(u.toString(), 301); }
     // Jeden kanoniczny host: www i stary adres workers.dev przekierowują na webskan.com (API bez przekierowania, żeby nie psuć pollera i formularzy POST).
     if (u.hostname !== CANONICAL_HOST && !u.pathname.startsWith("/api/")) { u.hostname = CANONICAL_HOST; return Response.redirect(u.toString(), 301); }
+    if (u.pathname.startsWith("/badania/male-sklepy-internetowe")) return Response.redirect("https://webskan.com/badania/", 301); // adres istniał kilka minut 2.12; zestawienie zostaje pod /badania/
     const res = await route(request, env, u.pathname, ctx);
     if (res.status < 400) trackEntry(request, env, ctx, u); // zbiorczy licznik źródeł wejść (src/refs.js); 404 = sondy skanerów (/settings/api-keys, /swagger) – nie liczymy
     return secure(res);
