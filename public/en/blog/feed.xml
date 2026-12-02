@@ -6,7 +6,14 @@
 <atom:link href="https://webskan.com/en/blog/feed.xml" rel="self" type="application/rss+xml"/>
 <description>Website health for small businesses and the developers who ship for them: speed, security, SEO, accessibility.</description>
 <language>en</language>
-<lastBuildDate>Mon, 30 Nov 2026 07:00:00 GMT</lastBuildDate>
+<lastBuildDate>Wed, 02 Dec 2026 07:00:00 GMT</lastBuildDate>
+<item>
+<title>Who knows you are browsing an online shop? In 6 shops out of 10, Google or Facebook, before you click anything</title>
+<link>https://webskan.com/en/blog/who-knows-you-are-browsing-an-online-shop/</link>
+<guid isPermaLink="true">https://webskan.com/en/blog/who-knows-you-are-browsing-an-online-shop/</guid>
+<pubDate>Wed, 02 Dec 2026 07:00:00 GMT</pubDate>
+<description>We opened 526 small Polish online shops and clicked nothing. From 318 of them, word of the visit went to Google or Facebook, in 200 with no sign that the customer had agreed to anything yet. What exactly goes out and what you can do today.</description>
+</item>
 <item>
 <title>11,932 WordPress plugin vulnerabilities in 12 months. One in six has no fix</title>
 <link>https://webskan.com/en/blog/wordpress-plugin-vulnerabilities-12-months/</link>

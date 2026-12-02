@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 const DATA = {
   pl: ['kto-wie-ze-ogladasz-sklep-internetowy', 'analityka-przed-kliknieciem-526-sklepow', 'pomiar-526-sklepow-internetowych', 'dmarc-spf-565-sklepow', 'wordpress-luki-aktywnie-wykorzystywane-2026', 'luki-w-motywach-wordpressa-12-miesiecy', 'luki-we-wtyczkach-wordpressa-12-miesiecy', 'strony-nie-ma-a-serwer-mowi-ok', 'security-txt-527-sklepow', 'php-po-koncu-wsparcia', '17-sklepow-odsloniety-plik-po-tygodniu', 'skan-255-sklepow-internetowych'],
-  en: ['wordpress-plugin-vulnerabilities-12-months', 'missing-page-returns-200', 'php-end-of-life-on-live-shops', 'we-reported-exposed-files-to-17-shops'],
+  en: ['who-knows-you-are-browsing-an-online-shop', 'wordpress-plugin-vulnerabilities-12-months', 'missing-page-returns-200', 'php-end-of-life-on-live-shops', 'we-reported-exposed-files-to-17-shops'],
 };
 const T = {
   pl: { file: 'public/blog/index.html', a: ['pomiary', 'Nasze pomiary'], b: ['poradniki', 'Poradniki'] },

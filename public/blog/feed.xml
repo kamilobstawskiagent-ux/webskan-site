@@ -92,18 +92,18 @@
 <description>17 małych sklepów internetowych dostało od nas jedną wiadomość: pod tym adresem leży publicznie plik phpinfo, log błędów albo panel bazy. Cztery zamknęły go tego samego dnia, trzynaście ma go do dziś, nikt nie odpisał. Co z tego wynika dla właściciela strony i jak sprawić, żeby takie zgłoszenie do Ciebie dotarło.</description>
 </item>
 <item>
-<title>Publicznie dostępne pliki na stronie: phpinfo, logi, .git, kopie bazy – jak sprawdzić i zamknąć</title>
-<link>https://webskan.com/blog/publicznie-dostepne-pliki-na-stronie/</link>
-<guid isPermaLink="true">https://webskan.com/blog/publicznie-dostepne-pliki-na-stronie/</guid>
-<pubDate>Thu, 12 Nov 2026 07:00:00 GMT</pubDate>
-<description>Co dziesiąty mały sklep internetowy ma pod publicznym adresem plik, którego nie powinno być widać. Jak to sprawdzić w 5 minut, co każdy plik zdradza i jak go zamknąć na Apache, nginx i w WordPressie.</description>
-</item>
-<item>
 <title>Przeskanowaliśmy 255 małych sklepów internetowych: co się psuje najczęściej</title>
 <link>https://webskan.com/blog/skan-255-sklepow-internetowych/</link>
 <guid isPermaLink="true">https://webskan.com/blog/skan-255-sklepow-internetowych/</guid>
 <pubDate>Thu, 12 Nov 2026 07:00:00 GMT</pubDate>
 <description>Mediana szybkości na telefonie 58/100, LCP 8,3 s, 98 % bez kompletu nagłówków bezpieczeństwa, 9 % z publicznie dostępnymi plikami, których nie powinno być widać. Liczby z 255 sklepów i trzy rzeczy do sprawdzenia dziś.</description>
+</item>
+<item>
+<title>Publicznie dostępne pliki na stronie: phpinfo, logi, .git, kopie bazy – jak sprawdzić i zamknąć</title>
+<link>https://webskan.com/blog/publicznie-dostepne-pliki-na-stronie/</link>
+<guid isPermaLink="true">https://webskan.com/blog/publicznie-dostepne-pliki-na-stronie/</guid>
+<pubDate>Thu, 12 Nov 2026 07:00:00 GMT</pubDate>
+<description>Co dziesiąty mały sklep internetowy ma pod publicznym adresem plik, którego nie powinno być widać. Jak to sprawdzić w 5 minut, co każdy plik zdradza i jak go zamknąć na Apache, nginx i w WordPressie.</description>
 </item>
 <item>
 <title>Strona po zmianie wykonawcy: lista dostępów, które musisz mieć (i jak sprawdzić, czy je masz)</title>
