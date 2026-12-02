@@ -73,6 +73,6 @@ __T2__
 <section class="next" aria-labelledby="next-h">
 <h2 id="next-h">Sprawdź własną stronę</h2>
 <p>Wpisz adres i w około 30 sekund zobacz, jak Twoja strona wygląda z zewnątrz: bezpieczeństwo, szybkość, dostępność i podstawy widoczności w Google. Za darmo, bez rejestracji, bez dostępu do strony.</p>
-<p class="cta"><a class="btn" href="/">Sprawdź moją stronę</a></p>
+<form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="pl"><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="url" inputmode="url" placeholder="https://twojastrona.pl" required maxlength="500" aria-label="Adres strony"><button class="btn" type="submit">Sprawdź moją stronę</button></form>
 </section>
 </main>

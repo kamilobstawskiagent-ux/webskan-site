@@ -47,7 +47,7 @@ html=f'''<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="
 <meta property="og:title" content="{OGT}"><meta property="og:description" content="{DESC}"><meta property="og:type" content="article"><meta property="og:url" content="{url}"><meta property="og:image" content="{OG}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#0E3B43">
 <script type="application/ld+json">{lds}</script>
-<link rel="stylesheet" href="/style.css"></head><body><div class="wrap"><header><a class="logo" href="/">web<span>skan</span></a><nav><a href="/blog/">Blog</a><a href="/#cena">Cennik</a><a href="/#faq">FAQ</a><a href="{ENURL}" hreflang="en">EN</a></nav></header>
+<link rel="stylesheet" href="/style.css"></head><body><div class="wrap"><header><a class="logo" href="/">web<span>skan</span></a><nav><a href="/blog/">Blog</a><a href="/badania/lista/">Badania</a><a href="/#cena">Cennik</a><a href="/#faq">FAQ</a><a href="{ENURL}" hreflang="en">EN</a></nav></header>
 {body}
 <script src="/fold.js" defer></script>
 <footer>© 2026 Webskan · <a href="/blog/">Blog</a> · <a href="/blog/feed.xml">RSS</a> · <a href="/badania/lista/">Badania</a> · <a href="/regulamin/">Regulamin</a> · <a href="/prywatnosc/">Polityka prywatności</a> · <a href="/developers/" hreflang="en">Dla programistów (EN)</a> · <a href="https://www.linkedin.com/company/webskan-com/" rel="noopener">LinkedIn</a> · kontakt: <a href="mailto:kontakt@webskan.com">kontakt@webskan.com</a></footer></div></body></html>

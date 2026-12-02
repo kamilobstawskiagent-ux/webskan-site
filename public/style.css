@@ -235,6 +235,7 @@ footer a{color:#EAF2F1;text-decoration:none;padding:4px 0}footer a:hover{text-de
   .imgtag{left:8px;bottom:-10px}footer{margin-top:64px}
 }
 @media(max-width:420px){.wrap{padding:0 16px}nav{gap:13px}}
+@media(max-width:380px){header{gap:10px}nav{gap:10px}nav a{font-size:14px}.logo{font-size:19px}}
 @media (prefers-reduced-motion:reduce){.dial{animation:none}.btn,summary::after,nav a,input{transition:none}.progress div{animation-duration:3s}}
 main:has(>.hero:only-child){display:flex;flex-direction:column}main>.hero:only-child{flex:1;margin-bottom:0!important}
 main:has(>.hero:only-child)+footer{margin-top:0;border-top:1px solid rgba(255,255,255,.14)}

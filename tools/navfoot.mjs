@@ -3,7 +3,8 @@
 // Użycie: node tools/navfoot.mjs [--check]   (--check: tylko wypisz pliki, które by się zmieniły, rc=1 gdy są)
 // Zasady (UI audyt 09.11: „menu i stopki różnią się między typami stron”):
 //  - strony-lądowiska (/, /en/, /developers/, /developers/findings/) zachowują własne menu z kotwicami,
-//  - pozostałe strony treści: Blog · Cennik · FAQ · EN  (EN: Blog · Pricing · FAQ · PL; wpisy dla programistów: + For developers),
+//  - pozostałe strony treści: Blog · Badania · Cennik · FAQ · EN  (EN: Blog · Research · Pricing · FAQ · PL; od 2.12.2026 bez wyjątku dla wpisów dla programistów – decyzja Kamila;
+//    na telefonie (≤ 640 px) FAQ ma klasę m-hide, bo pięć pozycji łamało menu na dwa wiersze; na stronach przykładu chowa się Cennik/Pricing),
 //    link językowy prowadzi do odpowiednika strony, a gdy go nie ma – do indeksu bloga w drugim języku,
 //  - strony podziękowania bez menu (bez rozpraszania po zakupie),
 //  - stopka wszędzie ta sama: Blog · [RSS na blogu] · Badania (PL) · Regulamin · Polityka prywatności · Dla programistów (EN) · kontakt
@@ -44,12 +45,11 @@ function nav(lang, rel, oldNav) {
   // odpowiednik językowy: istniejący link EN/PL w starym menu > mapa > indeks bloga drugiego języka
   const oldAlt = (oldNav.match(/<a[^>]*href="([^"]+)"[^>]*>(?:EN|PL)<\/a>/) || [])[1];
   const alt = oldAlt || PAIRS[dir] || (lang === 'pl' ? '/en/blog/' : '/blog/');
-  const devPost = lang === 'en' && /For developers/.test(oldNav);
   const sample = dir === 'przyklad/' || dir === 'en/sample/';
   if (lang === 'pl') {
-    return `<nav><a href="/blog/">Blog</a><a href="/#cena">Cennik</a>${sample ? '<a href="/#zamow">Zamów</a>' : '<a href="/#faq">FAQ</a>'}<a href="${alt}" hreflang="en">EN</a></nav>`;
+    return `<nav><a href="/blog/">Blog</a><a href="/badania/lista/">Badania</a><a${sample ? ' class="m-hide"' : ''} href="/#cena">Cennik</a>${sample ? '<a href="/#zamow">Zamów</a>' : '<a class="m-hide" href="/#faq">FAQ</a>'}<a href="${alt}" hreflang="en">EN</a></nav>`;
   }
-  return `<nav><a href="/en/blog/">Blog</a>${devPost ? '<a class="m-hide" href="/developers/">For developers</a>' : ''}<a href="/en/#pricing">Pricing</a>${sample ? '<a href="/en/#order">Order</a>' : devPost ? '' : '<a href="/en/#faq">FAQ</a>'}<a href="${alt}" hreflang="pl">PL</a></nav>`;
+  return `<nav><a href="/en/blog/">Blog</a><a href="/en/research/list/">Research</a><a${sample ? ' class="m-hide"' : ''} href="/en/#pricing">Pricing</a>${sample ? '<a href="/en/#order">Order</a>' : '<a class="m-hide" href="/en/#faq">FAQ</a>'}<a href="${alt}" hreflang="pl">PL</a></nav>`;
 }
 
 let changed = 0;
