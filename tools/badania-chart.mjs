@@ -2,7 +2,8 @@
 // Dane: tools/badania-chart.json  →  node tools/badania-chart.mjs
 import { chromium } from '/home/agent/projects/audit/node_modules/playwright/index.mjs';
 import fs from 'node:fs';
-const cfg = JSON.parse(fs.readFileSync(new URL('./badania-chart.json', import.meta.url), 'utf8'));
+// node tools/badania-chart.mjs [plik-konfiguracji.json]  (domyślnie badania-chart.json = wykres PL)
+const cfg = JSON.parse(fs.readFileSync(process.argv[2] ? process.argv[2] : new URL('./badania-chart.json', import.meta.url), 'utf8'));
 const font = (f) => 'data:font/woff2;base64,' + fs.readFileSync(new URL('../public/fonts/' + f, import.meta.url)).toString('base64');
 const rows = cfg.rows.map((r) => `<div class="row"><div class="lab">${r.label}<small>${r.sample}</small></div><div class="track"><i style="width:${r.value}%"></i></div><b>${r.text}</b></div>`).join('');
 const html = `<!doctype html><meta charset="utf-8"><style>

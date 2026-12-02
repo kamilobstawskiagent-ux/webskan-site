@@ -1,0 +1,17 @@
+{
+ "out": "/en/research/small-polish-online-shops/chart-shops-2026-11.png",
+ "outMobile": "/en/research/small-polish-online-shops/chart-shops-2026-11-phone.png",
+ "eyebrow": "Own measurements · November 2026",
+ "title": "Small Polish online shops in&nbsp;numbers",
+ "source": "Source: Webskan, webskan.com · not a random sample",
+ "rows": [
+  {"label": "Server leaves out at least one of five basic browser protections (security headers)", "sample": "518 of 526 shops", "value": 98, "text": "98%"},
+  {"label": "Main content of the page appears on a phone after more than 4 s", "sample": "422 of 526 shops", "value": 80, "text": "80%"},
+  {"label": "Shop does not tell mailboxes to stop e-mails impersonating the shop (DMARC)", "sample": "432 of 565 domains", "value": 76, "text": "76%"},
+  {"label": "PHP without security fixes", "sample": "among the 51 shops that state their version", "value": 51, "text": "26/51"},
+  {"label": "Home page without a main heading in the code (H1)", "sample": "208 of 526 shops", "value": 40, "text": "40%"},
+  {"label": "Google Analytics without consent information, or the Meta Pixel, before the customer clicks anything", "sample": "200 of 526 shops", "value": 38, "text": "38%"},
+  {"label": "WordPress older than the fix for a vulnerability used in attacks", "sample": "26 of 131 shops on WordPress", "value": 20, "text": "20%"},
+  {"label": "A file visible to everyone although it should not be", "sample": "24 of 255 shops", "value": 9, "text": "9%"}
+ ]
+}
