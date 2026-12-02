@@ -7,7 +7,7 @@ en=open(f'{site}/en/research/freemius-sdk-versions/index.html').read()
 mode=sys.argv[1]
 ENURL='/en/research/freemius-sdk-versions/'
 CSV=ENURL+'freemius-sdk-wordpress-org-2026-11-29.csv'
-OG='https://webskan.com'+ENURL+'og-freemius-2026-11-29.png'
+OG='https://webskan.com/badania/freemius-sdk-wersje/og-freemius-pl-2026-11-29.png'  # polska karta: node tools/ogcard.mjs
 if mode=='preview':
     h=sys.argv[2]; path=f'/podglad/freemius-pl-{h}/'; robots='<meta name="robots" content="noindex,nofollow">'
 else:
