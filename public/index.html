@@ -25,7 +25,7 @@
 <div class="dark">
 <header class="w top">
   <a class="logo" href="/"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="1.5" y="1.5" width="25" height="25" rx="6" fill="none" stroke="#E9B949" stroke-width="3"/><path d="M7 14h14" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><span>web<b>skan</b></span></a>
-  <nav aria-label="Główne"><a class="h" href="#audyt">Audyt</a><a class="h" href="/przyklad/">Przykładowy raport</a><a href="#cena">Cennik</a><a href="/en/">EN</a></nav>
+  <nav aria-label="Główne"><a href="#audyt">Audyt</a><a class="h" href="/przyklad/">Przykładowy raport</a><a href="#cena">Cennik</a><a href="/en/">EN</a></nav>
 </header>
 <section class="w hero" id="skan">
   <div>
@@ -33,7 +33,7 @@
     <p class="lead">Wpisz adres. Za 30 sekund zobaczysz wynik.</p>
     <form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="pl"><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="url" id="u1" inputmode="url" placeholder="twojafirma.pl" aria-label="Adres strony" required maxlength="500"><button class="btn" type="submit">Sprawdź stronę</button></form>
     <p class="facts"><span>za darmo</span><span>bez rejestracji</span><span>bez dostępu do strony</span></p>
-    <p class="prices"><span>Chcesz wiedzieć więcej, niż pokaże skan? <strong>Audyt całej witryny z&nbsp;planem napraw: <b>249&nbsp;zł</b></strong></span> <a class="go" href="#audyt">Zobacz, co dostajesz&nbsp;<i aria-hidden="true">→</i></a><small>Codzienny monitoring: <b>49&nbsp;zł/mies.</b> · <a href="#cena">porównaj</a></small></p>
+    <p class="prices"><span>Darmowy skan sprawdza tylko stronę główną.</span><strong>Audyt pogłębiony: cała witryna i&nbsp;raport z&nbsp;planem napraw&nbsp;– <b>249&nbsp;zł</b></strong><span class="acts"><a class="go" href="#audyt">Zobacz, co dostajesz&nbsp;<i aria-hidden="true">→</i></a><a class="ord" href="#zamow" data-plan="audit">Zamów audyt</a></span><small>Codzienny monitoring: <b>49&nbsp;zł/mies.</b> · <a href="#cena">porównaj</a></small></p>
   </div>
   <div class="result" aria-label="Przykładowy wynik skanu">
     <div class="bar"><strong>twojafirma.pl</strong><span class="tm" style="--v:31" aria-label="skan: 31 s">skan: </span></div>
@@ -72,14 +72,14 @@
     <figure><a href="/przyklad/"><img src="/img/rep-pl-3.webp" alt="Strona raportu: ścieżki klienta" width="720" height="931" loading="lazy"></a><figcaption>3 · dowody</figcaption></figure>
   </div>
   <div class="txt">
-    <p class="kick">Nasz główny produkt</p>
-    <h2>Audyt pogłębiony: raport z&nbsp;planem napraw dla Twojej strony</h2>
-    <p class="sub">Podajesz adres. Sprawdzamy całą witrynę (do 30 podstron) i&nbsp;w&nbsp;ciągu 24 godzin przysyłamy raport PDF z&nbsp;planem napraw.</p>
+    <p class="kick">Co u nas kupisz</p>
+    <h2>Audyt pogłębiony: raport z&nbsp;planem napraw</h2>
+    <p class="sub">Podajesz adres strony, a&nbsp;my w&nbsp;ciągu 24 godzin przysyłamy raport PDF: co nie działa i&nbsp;jak to naprawić.</p>
     <ul class="ticks">
       <li>Co naprawić najpierw i co na tym zyskasz</li>
       <li>Gotowa instrukcja i kod dla wykonawcy strony</li>
       <li>Po poprawkach sprawdzamy jeszcze raz</li>
-      <li>30 dni monitoringu w cenie</li>
+      <li>30 dni Monitora w cenie</li>
     </ul>
     <p class="price"><b>249 zł</b>jednorazowo · raport PDF do 24 h</p>
     <div class="cta"><a class="btn deep" href="#zamow" data-plan="audit">Zamów audyt</a><a class="btn line" href="/przyklad/">Zobacz cały przykład</a></div>
@@ -143,6 +143,7 @@
       </div>
     </div>
   </div>
+  <div class="buyrow" data-rv><p><b>Audyt pogłębiony</b> · 249&nbsp;zł jednorazowo · raport PDF do 24&nbsp;h</p><div class="cta"><a class="btn deep" href="#zamow" data-plan="audit">Zamów audyt</a><a class="btn line" href="/przyklad/">Zobacz przykładowy raport</a></div></div>
 </div></section>
 
 <section class="band" id="monitor"><div class="w get">

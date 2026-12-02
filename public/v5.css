@@ -293,13 +293,23 @@ footer a{color:#EAF2F1;text-underline-offset:3px}footer .w{display:flex;flex-wra
 @media (max-width:900px){.rcar-track{grid-auto-columns:calc((100% - 32px)/2.16)}.rcar-all{padding:12px 0}}
 @media (max-width:600px){.rcar-track{grid-auto-columns:86%;margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px}.rcar-nav{flex-direction:row-reverse}}
 @media (prefers-reduced-motion:reduce){.rc,.rcar-b,.rcar-dots i{transition:none}}
-/* ścieżka do audytu w nagłówku strony + nadtytuł sekcji produktu (2.12) */
+/* ścieżka do audytu w nagłówku strony + sekcja produktu przed „Siedem pytań” (2.12) */
 .prices span{display:block}
-.prices strong{font-weight:600;color:#fff;display:block;margin-top:2px}
-.prices a.go{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;padding:0 16px;border:1.5px solid var(--ochre);border-radius:10px;color:#fff;font-weight:600;text-decoration:none}
+.prices strong{font-weight:600;color:#fff;display:block;margin-top:4px;font-size:18px;line-height:1.4}
+.prices .acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;margin-top:12px}
+.prices a.go{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--ochre);border-radius:10px;color:#fff;font-weight:600;text-decoration:none}
 .prices a.go i{font-style:normal;color:var(--ochre);margin-left:4px}
-.prices a.go:focus-visible{outline:2px solid #fff;outline-offset:3px}
-@media (hover:hover){.prices a.go:hover{background:var(--ochre);color:var(--ink)}.prices a.go:hover i{color:var(--ink)}}
-.prices small{display:block;margin-top:14px;font-size:14.5px;color:#B5CBC8}
+.prices a.go:active{background:var(--ochre);color:var(--ink)}
+.prices a.go:active i{color:var(--ink)}
+.prices a.ord{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+@media (hover:hover){.prices a.go:hover{background:var(--ochre);color:var(--ink)}.prices a.go:hover i{color:var(--ink)}.prices a.ord:hover{color:var(--ochre)}}
+.prices small{display:block;margin-top:12px;font-size:14.5px;color:#B5CBC8}
+.prices small a{display:inline-block;padding:10px 0}
 .kick{font:500 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--brand);margin-bottom:10px}
 .get .txt .sub{font-size:18px;margin-top:14px}
+.buyrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;margin-top:28px;padding:20px 24px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.buyrow p{font-size:17px;color:var(--mute)}
+.buyrow p b{color:var(--ink)}
+.buyrow .cta{margin-top:0}
+@media (max-width:900px){#audyt .pages,#audit .pages{order:2}}
+@media (max-width:600px){.prices{margin-top:18px;padding-top:16px}.prices strong{font-size:17px}.buyrow{padding:18px}.buyrow .cta{width:100%}}
