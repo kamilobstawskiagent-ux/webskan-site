@@ -416,3 +416,5 @@ dialog.lightbox button{position:fixed;top:12px;right:12px;z-index:2;width:48px;h
 .post details.method .tw{margin-top:14px}
 @media (max-width:760px){.post .ufacts{grid-template-columns:1fr}.post .ufact{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}.post .ufact b{margin:0;min-width:64px}}
 @media (max-width:640px){.post figure.pfig,.post figure.umapfig{padding:18px 14px}.post svg.umap .n{display:none}.post svg.umap .v{font-size:25px}}
+/* /badania/ lista badań: telefon */
+@media (max-width:640px){.res #rs-t tbody tr{display:flex;flex-direction:column;padding:16px 14px}.res #rs-t tbody tr[hidden]{display:none}.res #rs-t tbody th{font-weight:400;margin:0 0 8px}.res #rs-t tbody th a{font-size:17px;line-height:1.3}.res #rs-t .why{font-weight:400}.res #rs-t td,.res #rs-t td:nth-child(2),.res #rs-t td:nth-child(4){font:400 13.5px/1.5 var(--text);color:var(--mute);margin:0;text-align:left}.res #rs-t td.v{order:-1;font:800 22px/1.15 var(--disp);color:var(--brand);margin:0 0 4px;white-space:normal}.res #rs-t td.v::before{content:""}}

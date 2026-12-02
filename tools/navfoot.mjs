@@ -28,7 +28,7 @@ const LANDING = new Set(['index.html', 'en/index.html', 'developers/index.html',
 const SKIP = /(^|\/)(raport|report)\.html$/;
 const THANKS = new Set(['dziekujemy/index.html', 'en/thanks/index.html']);
 // strony bez odpowiednika językowego w nazwie: mapa ręczna
-const PAIRS = { 'regulamin/': '/en/terms/', 'prywatnosc/': '/en/privacy/', 'przyklad/': '/en/sample/', 'en/terms/': '/regulamin/', 'en/privacy/': '/prywatnosc/', 'en/sample/': '/przyklad/', 'blog/': '/en/blog/', 'en/blog/': '/blog/', 'badania/': '/en/research/', 'en/research/': '/badania/' };
+const PAIRS = { 'regulamin/': '/en/terms/', 'prywatnosc/': '/en/privacy/', 'przyklad/': '/en/sample/', 'en/terms/': '/regulamin/', 'en/privacy/': '/prywatnosc/', 'en/sample/': '/przyklad/', 'blog/': '/en/blog/', 'en/blog/': '/blog/', 'badania/': '/en/research/', 'badania/male-sklepy-internetowe/': '/en/research/', 'en/research/': '/badania/' };
 
 function footer(lang, rel) {
   const blog = rel.startsWith('blog/') || rel.startsWith('en/blog/');
