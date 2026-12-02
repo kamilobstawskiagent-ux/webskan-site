@@ -317,3 +317,22 @@ footer a{color:#EAF2F1;text-underline-offset:3px}footer .w{display:flex;flex-wra
 /* 2.12 (przegląd odstępów): cena nie spada sama do drugiej linii; karta alertu dosunięta do prawej krawędzi kolumny; jeden odstęp nagłówek→treść (32 px) */
 .prices strong{text-wrap:balance}
 @media (min-width:901px){#monitor .mail{margin-left:auto}}
+
+/* --- „Uczciwie”: zakres jako dwie karty z wierszami (2.12.2026, uwaga Kamila 17:38) */
+.honest{gap:20px}
+.honest div{padding:28px 28px 14px;display:flex;flex-direction:column}
+.honest .yes{background:var(--brand);border-color:var(--brand);color:#EAF2F1}
+.honest h3{font-size:24px;gap:12px;margin-bottom:16px}
+.honest .yes h3{color:#fff}
+.honest h3::before,.honest li::before{content:"";flex:none;border-radius:50%;background-repeat:no-repeat;background-position:center}
+.honest h3::before{width:30px;height:30px;background-size:16px}
+.honest li::before{width:20px;height:20px;background-size:12px;margin-top:3px}
+.honest .yes h3::before,.honest .yes li::before{background-color:var(--ochre);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%230E3B43' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.honest .no h3::before,.honest .no li::before{background-color:#E4EAE8;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8h8' fill='none' stroke='%234F6266' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E")}
+.honest ul{list-style:none;padding:0;gap:0;flex:1;font-size:16.5px;line-height:1.45;color:var(--ink)}
+.honest li{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-top:1px solid #E8EDEC}
+.honest .yes ul{color:#fff}.honest .yes li{border-top-color:rgba(255,255,255,.16)}
+@media (max-width:900px){.honest{gap:16px}.honest div{padding:24px 22px 10px}.honest h3{font-size:22px}}
+#uczciwie h2,#honest h2{text-wrap:balance}
+@media (min-width:901px){.honest{grid-template-rows:auto repeat(3,auto)}.honest div{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0}.honest ul{display:grid;grid-row:span 3;grid-template-rows:subgrid}.honest li{align-items:center}.honest li::before{margin-top:0}}
+.honest li{text-wrap:pretty}.honest .no li{border-top-color:var(--line)}
