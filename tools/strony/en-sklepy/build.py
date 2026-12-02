@@ -19,7 +19,7 @@ if miss: print('NIEUŻYTE:',miss)
 for plu,enu in (('/blog/php-po-koncu-wsparcia/','/en/blog/php-end-of-life-on-live-shops/'),('/blog/strony-nie-ma-a-serwer-mowi-ok/','/en/blog/missing-page-returns-200/'),('/blog/17-sklepow-odsloniety-plik-po-tygodniu/','/en/blog/we-reported-exposed-files-to-17-shops/')):
     x=f'<a href="{plu}">Full write-up and caveats (in Polish) →'; assert x in m, plu
     m=m.replace(x,f'<a href="{enu}">Full write-up and caveats →')
-m=m.replace('<a href="/blog/analityka-przed-kliknieciem-526-sklepow/">Full write-up and caveats (in Polish) →</a>','<a href="/en/blog/who-knows-you-are-browsing-an-online-shop/">Plain-language article →</a> · <a href="/blog/analityka-przed-kliknieciem-526-sklepow/" hreflang="pl">Full write-up and caveats (in Polish) →</a>')
+m=m.replace('<a href="/blog/analityka-przed-kliknieciem-526-sklepow/">Full write-up and caveats (in Polish) →</a>','<a href="/en/blog/who-knows-you-are-browsing-an-online-shop/">Plain-language article →</a> <a href="/blog/analityka-przed-kliknieciem-526-sklepow/" hreflang="pl">Full write-up and caveats (in Polish) →</a>')
 m=re.sub(r'<a href="(/blog/[^"]+)">Full write-up and caveats \(in Polish\)', r'<a href="\1" hreflang="pl">Full write-up and caveats (in Polish)', m)
 # liczby i daty
 MON=['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']

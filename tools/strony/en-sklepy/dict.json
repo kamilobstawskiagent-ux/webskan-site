@@ -17,7 +17,7 @@
 "<th scope=\"col\">Próba</th>": "<th scope=\"col\">Sample</th>",
 "<th scope=\"col\">Wynik</th>": "<th scope=\"col\">Result</th>",
 "<th scope=\"col\">Data pomiaru</th>": "<th scope=\"col\">Measured</th>",
-"Typowa ocena szybkości na telefonie, w skali do 100": "Typical speed score on a phone, on a scale up to 100",
+"Typowa ocena szybkości na telefonie, w skali do 100": "Typical speed score on a phone, out of 100",
 "Mediana, czyli wynik środkowego sklepu, w teście Lighthouse. Za dobry wynik Google uznaje 90 i więcej. Niska ocena oznacza zwykle, że klient na telefonie długo czeka albo strona przez chwilę nie reaguje.": "The median, that is the score of the middle shop, in the Lighthouse test. Google treats 90 and above as a good score. A low score usually means that a customer on a phone waits a long time or the page does not respond for a moment.",
 "<td>526 sklepów</td>": "<td>526 shops</td>",
 "<td>255 sklepów</td>": "<td>255 shops</td>",

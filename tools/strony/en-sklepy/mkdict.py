@@ -16,7 +16,7 @@ D={
 '<h2 id="zestawienie">Zestawienie</h2>':'<h2 id="zestawienie">Summary</h2>',
 'Wskaźnik i co oznacza dla sklepu':'Indicator and what it means for a shop','<th scope="col">Próba</th>':'<th scope="col">Sample</th>','<th scope="col">Wynik</th>':'<th scope="col">Result</th>','<th scope="col">Data pomiaru</th>':'<th scope="col">Measured</th>',
 # table
-'Typowa ocena szybkości na telefonie, w skali do 100':'Typical speed score on a phone, on a scale up to 100',
+'Typowa ocena szybkości na telefonie, w skali do 100':'Typical speed score on a phone, out of 100',
 'Mediana, czyli wynik środkowego sklepu, w teście Lighthouse. Za dobry wynik Google uznaje 90 i więcej. Niska ocena oznacza zwykle, że klient na telefonie długo czeka albo strona przez chwilę nie reaguje.':'The median, that is the score of the middle shop, in the Lighthouse test. Google treats 90 and above as a good score. A low score usually means that a customer on a phone waits a long time or the page does not respond for a moment.',
 '<td>526 sklepów</td>':'<td>526 shops</td>','<td>255 sklepów</td>':'<td>255 shops</td>','<td>527 sklepów</td>':'<td>527 shops</td>','<td>517 sklepów</td>':'<td>517 shops</td>','<td>17 sklepów</td>':'<td>17 shops</td>','<td>565 domen sklepów</td>':'<td>565 shop domains</td>',
 '<td>131 sklepów na WordPressie z widocznym numerem wersji</td>':'<td>131 shops on WordPress with a visible version number</td>','<td>51 sklepów podających wersję</td>':'<td>51 shops that state their version</td>',
