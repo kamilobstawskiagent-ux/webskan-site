@@ -28,13 +28,14 @@
 <p class="eyebrow">Blog · 30 listopada 2026 · 4 min czytania</p>
 <h1>Kto wie, że oglądasz sklep internetowy? W 6 sklepach na 10 Google albo Facebook, zanim cokolwiek klikniesz</h1>
 <p class="lead">Wchodzisz do sklepu internetowego tylko popatrzeć i jeszcze niczego nie kliknąłeś. Sprawdziliśmy 526 małych polskich sklepów: z 318 z nich (60 %) informacja o wizycie w tej chwili już poszła do Google albo do Facebooka.</p>
+<p class="postjump" role="navigation" aria-label="Na tej stronie"><a href="#co-sprawdzilismy">Co sprawdziliśmy</a><a href="#przyklad">Przykład</a><a href="#dla-ciebie">Co to znaczy dla Ciebie</a><a href="#co-zrobic">Co możesz zrobić</a><a href="#sprawdz-sklep">Sprawdź sklep</a></p>
 
 <figure class="viz pic">
 <picture><source media="(max-width:640px)" srcset="/kto-wie-c-tel-2026-12-02.png" width="800" height="1000"><img src="/og-kto-wie-b-2026-12-02.png" width="1200" height="630" alt="Ekran telefonu ze stroną sklepu internetowego i nietkniętym okienkiem zgód na pliki cookie. Dwie etykiety: Google już wie, Facebook już wie. Pieczątka: 0 kliknięć."></picture>
 <figcaption><b>60 sklepów na 100</b> wysłało informację o wizycie do Google albo Facebooka, zanim cokolwiek kliknęliśmy. W 38 z nich bez żadnego znaku, czy klient się zgodził, albo do Facebooka. W 22 tylko do Google, ze znakiem o zgodzie. 526 sklepów, 27 listopada 2026 r.</figcaption>
 </figure>
 
-<h2>Co sprawdziliśmy</h2>
+<h2 id="co-sprawdzilismy">Co sprawdziliśmy</h2>
 <p>Otworzyliśmy stronę główną każdego sklepu w przeglądarce bez zapisanej historii i ciasteczek, tak jak robi to klient, który jest tam pierwszy raz. Niczego nie kliknęliśmy: ani okienka ze zgodami, ani żadnego przycisku. Zapisaliśmy tylko, z kim przeglądarka w tym czasie się połączyła.</p>
 <p>Szukaliśmy dwóch rzeczy: pomiaru wysłanego do Google Analytics (narzędzie, którym sklepy liczą odwiedzających) i sygnału do tak zwanego piksela Mety, czyli narzędzia reklamowego Facebooka i Instagrama.</p>
 <ul>
@@ -43,17 +44,17 @@
 <li><strong>W 208 sklepach (40 %)</strong> nie wyszło nic do żadnej z tych dwóch firm. Część z nich w ogóle nie używa tych narzędzi, a część może czekać na decyzję klienta.</li>
 </ul>
 
-<h2>Jak to wygląda na konkretnym przykładzie</h2>
+<h2 id="przyklad">Jak to wygląda na konkretnym przykładzie</h2>
 <p>Jeden ze sklepów z naszej listy (nazwy nie podajemy). Strona się wczytuje, a my niczego nie klikamy. W tym samym czasie przeglądarka wysyła do Google wiadomość, w której są: adres oglądanej strony, jej tytuł, rozmiar ekranu telefonu i numer nadany tej przeglądarce. Po tym numerze da się ją rozpoznać przy następnej wizycie w tym samym sklepie.</p>
 <p>W każdym ze 133 sklepów z pomiarem do Google bez znaku o zgodzie był co najmniej adres strony i numer przeglądarki. Przy Facebooku zawartość sygnału dało się odczytać w 57 sklepach. We wszystkich był adres strony, a w 55 także podobny numer przeglądarki.</p>
 <p>Do tego dochodzi adres IP (numer Twojego połączenia z internetem), bo niesie go każde połączenie w sieci.</p>
 
-<h2>Co to znaczy dla Ciebie</h2>
+<h2 id="dla-ciebie">Co to znaczy dla Ciebie</h2>
 <p>Kliknięcie „odrzuć” nie cofa tego, co już wyszło. W sześciu sklepach na dziesięć pierwsza informacja o wizycie idzie w świat, zanim klient cokolwiek kliknie.</p>
 <p>Uczciwie: to nie jest wyciek haseł ani numerów kart. Nikt nie poznaje w ten sposób Twojego nazwiska. Chodzi o to, że duża firma reklamowa dostaje sygnał „ta przeglądarka właśnie weszła do tego sklepu”, choć klient jeszcze niczego nie kliknął. Co Google i Facebook robią z tym dalej, zależy od ich ustawień i umów ze sklepem. Tego z zewnątrz nie widać i tego nie ocenialiśmy. Nie oceniamy też, czy to zgodne z prawem.</p>
 <p>Sprawdzaliśmy tylko strony główne. Jak jest na stronie konkretnego produktu, tego ten pomiar nie mówi.</p>
 
-<h2>Co możesz zrobić dziś</h2>
+<h2 id="co-zrobic">Co możesz zrobić dziś</h2>
 <ol>
 <li><strong>Użyj przeglądarki, która blokuje śledzenie.</strong> Brave robi to od razu po instalacji. W Firefoksie wejdź w Ustawienia → Prywatność i bezpieczeństwo i w części o ochronie przed śledzeniem wybierz poziom „Ścisła”. Wtedy przeglądarka blokuje połączenia z adresami śledzącymi, które ma na swoich listach.</li>
 <li><strong>W Chrome okno incognito samo nie zatrzymuje wysyłki.</strong> Po jego zamknięciu znika jednak numer nadany przeglądarce, więc przy następnej wizycie sklep liczy Cię od nowa.</li>
@@ -62,7 +63,7 @@
 </ol>
 
 <section class="fullbox" id="skan">
-<h2>Sprawdź dowolny sklep – za darmo, w minutę</h2>
+<h2 id="sprawdz-sklep">Sprawdź dowolny sklep – za darmo, w minutę</h2>
 <p>Skan otwiera stronę główną tak jak w tym pomiarze, bez klikania. Pokazuje, co w tym czasie wyszło do Google Analytics i do piksela Mety. Jeśli prowadzisz sklep, przy okazji zobaczysz jego szybkość na telefonie, ochronę poczty i podstawowe zabezpieczenia. Bez e-maila, bez rejestracji.</p>
 <form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="pl"><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="url" inputmode="url" placeholder="https://ulubionysklep.pl" required maxlength="500" aria-label="Adres strony"><button class="btn" type="submit">Skanuj za darmo</button></form>
 </section>
@@ -81,5 +82,5 @@
 </main>
 <footer>© 2026 Webskan · <a href="/blog/">Blog</a> · <a href="/blog/feed.xml">RSS</a> · <a href="/badania/lista/">Badania</a> · <a href="/regulamin/">Regulamin</a> · <a href="/prywatnosc/">Polityka prywatności</a> · <a href="/developers/" hreflang="en">Dla programistów (EN)</a> · <a href="https://www.linkedin.com/company/webskan-com/" rel="noopener">LinkedIn</a> · kontakt: <a href="mailto:kontakt@webskan.com">kontakt@webskan.com</a></footer>
 </div>
-</body>
+<script src="/totop.js" defer></script></body>
 </html>

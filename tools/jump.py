@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+# Tagi nawigacji pod leadem (p.postjump) + strzałka „do góry” (/totop.js) na stronach badań i wpisach.
+# Kamil 2.12: tagi są cenne, mają być też na innych wpisach; brakowało strzałki do góry; odstępy mają być równe.
+# Idempotentne. Nowa strona = nowy wpis w JUMP (etykieta, id; trzeci element = początek tekstu h2, któremu nadać id).
+# Uruchamiać po każdym generowaniu strony (razem z crumbs.py). --totop-all dodaje samą strzałkę do wszystkich wpisów bloga.
+import re, os, sys, glob, html
+S=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','public')
+JUMP={
+ 'blog/czy-ktos-moze-wyslac-maila-udajac-twoj-urzad':[('Sprawdź swój urząd','sprawdz'),('Od czego to zależy','firmy'),('Co mówi prawo','prawo'),('Mapa województw','mapa'),('Dane do pobrania','dane')],
+ 'en/blog/can-someone-send-email-pretending-to-be-your-local-office':[('Check an office','check'),('What it depends on','companies'),('What the law says','law'),('Map of regions','map'),('Data to download','data')],
+ 'blog/kto-wie-ze-ogladasz-sklep-internetowy':[('Co sprawdziliśmy','co-sprawdzilismy','Co sprawdziliśmy'),('Przykład','przyklad','Jak to wygląda'),('Co to znaczy dla Ciebie','dla-ciebie','Co to znaczy'),('Co możesz zrobić','co-zrobic','Co możesz zrobić'),('Sprawdź sklep','sprawdz-sklep','Sprawdź dowolny sklep')],
+ 'en/blog/who-knows-you-are-browsing-an-online-shop':[('What we checked','what-we-checked','What we checked'),('Example','example','What it looks like'),('What it means for you','for-you','What this means'),('What you can do','what-to-do','What you can do'),('Check a shop','check-a-shop','Check any shop')],
+ 'badania/freemius-sdk-wersje':[('Dla właściciela strony','owner-h'),('Co jest w paczkach','result'),('Wersje','versions'),('Popularne wtyczki','top'),('CVE-2024-13362','cve'),('Metoda','method'),('Dane','data')],
+ 'en/research/freemius-sdk-versions':[('For site owners','owner-h'),('What the packages contain','result'),('Versions','versions'),('Popular plugins','top'),('CVE-2024-13362','cve'),('Method','method'),('Data','data')],
+ 'badania':[('Zestawienie','zestawienie'),('Pomiary sklepów','pomiary'),('Rejestr luk WordPressa','rejestr'),('Metoda','metoda'),('Cytowanie','cytowanie')],
+ 'en/research/small-polish-online-shops':[('Summary','zestawienie'),('Shop measurements','pomiary'),('WordPress vulnerabilities','register'),('Method','metoda'),('Citing','cytowanie')],
+ 'en/research':[('Summary','summary'),('Last 12 months','record'),('Used in attacks','exploited'),('Bundled libraries','bundled'),('Method','method'),('Citing','citing')],
+}
+TOTOP='<script src="/totop.js" defer></script>'
+def totop(s):
+    if TOTOP in s: return s
+    return s.replace('</body>',TOTOP+'</body>',1)
+for path,items in JUMP.items():
+    f=os.path.join(S,path,'index.html'); s=open(f).read()
+    s=re.sub(r'\n?<p class="postjump">.*?</p>','',s,flags=re.S)
+    for it in items:
+        if len(it)==3:
+            label,i,start=it
+            if f'id="{i}"' in s: continue
+            m=re.search(r'<h2>(?='+re.escape(start)+')',s)
+            assert m,(path,start)
+            s=s[:m.start()]+f'<h2 id="{i}">'+s[m.end():]
+    for it in items: assert f'id="{it[1]}"' in s,(path,it[1])
+    aria='Na tej stronie' if not path.startswith('en/') else 'On this page'
+    nav='\n<p class="postjump" role="navigation" aria-label="'+aria+'">'+''.join(f'<a href="#{it[1]}">{html.escape(it[0])}</a>' for it in items)+'</p>'
+    m=re.search(r'<p class="lead">.*?</p>',s,flags=re.S); assert m,path
+    s=s[:m.end()]+nav+s[m.end():]
+    s=totop(s); open(f,'w').write(s); print('ok',path)
+if '--totop-all' in sys.argv:
+    n=0
+    for f in glob.glob(S+'/blog/*/index.html')+glob.glob(S+'/en/blog/*/index.html')+[S+'/badania/lista/index.html',S+'/en/research/list/index.html']:
+        s=open(f).read(); t=totop(s)
+        if t!=s: open(f,'w').write(t); n+=1
+    print('totop dodane:',n)
