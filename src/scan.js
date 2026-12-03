@@ -471,7 +471,7 @@ function leadBox(lang, job, u) {
 // na jedno pytanie – czy strona zgłosiła wejście do Google Analytics przed kliknięciem. Bez ocen, oferty i pola na e-mail.
 // Słownik jak we wpisie: „pomiar” = wiadomość do Google Analytics; „z dopiskiem, że zgody nie ma” = gcs z odmową.
 export const READER_SRC = 'czy-google';
-const RD_POST = { pl: '', en: '' }; // adres wpisu o Google – wpisać przy publikacji (przed publikacją odnośnik by nie działał)
+const RD_POST = { pl: '/blog/co-google-robi-z-informacja-ze-wszedles-na-strone/', en: '' }; // adres wpisu o Google – wpisać przy publikacji (przed publikacją odnośnik by nie działał)
 const RD_HEALTH = { pl: '/blog/szukasz-psychiatry-kto-wie-o-wizycie-na-stronie-poradni/', en: '/en/blog/looking-for-a-psychiatrist-who-knows-you-visited-the-clinic-website/' };
 const RD_OWNER_SRC = 'wpis-google'; // odnośnik „pełne sprawdzenie” dla właściciela: inna wartość src, żeby nie wrócić do widoku czytelnika
 const RD = {
