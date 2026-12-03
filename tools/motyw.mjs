@@ -64,6 +64,18 @@ body.tel.k-zdrowie .shade2{position:absolute;left:0;right:0;bottom:0;height:130p
 body.tel.k-zdrowie .head{display:block;position:absolute;z-index:2;left:44px;right:44px;top:40px;text-align:center}
 body.tel.k-zdrowie .head h1{font-size:68px}body.tel.k-zdrowie .head p{margin-top:16px;font-size:30px;line-height:1.28}
 body.tel.k-zdrowie .foot{font-size:27px;bottom:24px}
+
+/* google (3.12 noc): ilustracja od Kamila (Grok, scena „sortownia”) jako tło; wolne miejsce jest u góry, więc napis idzie szerokim pasem */
+.k-google{background:#144450}
+.k-google .txt{top:112px;width:1072px}.k-google .txt h1{font-size:54px;line-height:1.02;letter-spacing:-1.8px}.k-google .txt p{font-size:25px;line-height:1.3;margin-top:12px}
+.k-google .foot{z-index:2;left:auto;right:64px;bottom:auto;top:52px;font-size:21px;color:#EAF2F1}
+.k-google .head{display:none}.k-google .foot u{text-decoration:none}body:not(.tel).k-google .foot b,body:not(.tel).k-google .foot u{display:none}
+body.tel.k-google .ill{display:none}body.tel.k-google .ill2{display:block;position:absolute;left:0;bottom:-250px;width:800px}
+body.tel.k-google .txt{display:none}
+body.tel.k-google .head{display:block;position:absolute;z-index:2;left:44px;right:44px;top:118px;text-align:center}
+body.tel.k-google .head h1{font-size:66px;line-height:1}body.tel.k-google .head p{margin-top:18px;font-size:30px;line-height:1.28}
+body.tel.k-google .logo{left:50%;transform:translateX(-50%)}
+body.tel.k-google .foot{left:0;right:0;top:auto;bottom:26px;text-align:center;font-size:27px}
 `;
 const logo = `<div class="logo"><i></i><div>web<span>skan</span></div></div>`;
 const mug = `<svg viewBox="0 0 120 100" width="120" height="100"><rect x="22" y="18" width="56" height="66" rx="8" fill="#0E3B43"/><path d="M78 34h10a14 14 0 0 1 0 28H78" fill="none" stroke="#0E3B43" stroke-width="9"/><rect x="34" y="38" width="32" height="6" rx="3" fill="#E9B949"/></svg>`;
@@ -118,6 +130,10 @@ export const pages = {
 <div class="head"><h1>Zero clicks.<br>Google or Facebook already knows</h1><p>One in three mental health clinic websites in Poland (110 of 339) lets them know you opened it before you click anything.</p></div>
 <div class="txt"><h1>Zero clicks. Google or Facebook already knows</h1><p>One in three mental health clinic websites in Poland (110 of 339) lets them know you opened it before you click anything.</p></div>
 <div class="shade"></div><div class="shade2"></div>` },
+  // wpis „Co Google robi z informacją…” (objaśniający; liczby 353 z 1 426 z research-zdrowie/wpis/nums.json – wpis-google/page.py to sprawdza)
+  google: { pre: `<img class="ill" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/google-sortownia.jpg').toString('base64')}"><img class="ill2" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/google-sortownia-tel.jpg').toString('base64')}">`, foot: '<b>web<span>skan</span>.com</b><u> · </u>wyjaśniamy, grudzień 2026', html: `
+<div class="head"><h1>Co Google robi z informacją, że wszedłeś na stronę?</h1><p>To zależy od ustawień właściciela strony i od Twoich. Części z nich z zewnątrz nie sprawdzisz.</p></div>
+<div class="txt"><h1>Co Google robi z informacją,<br>że wszedłeś na stronę?</h1><p>To zależy od ustawień właściciela strony i od Twoich. Części z nich z zewnątrz nie sprawdzisz.</p></div>` },
 };
 if (process.argv[1] && process.argv[1].endsWith('motyw.mjs')) {
   const which = process.argv[2] || 'all', out = process.argv[3] || '.';

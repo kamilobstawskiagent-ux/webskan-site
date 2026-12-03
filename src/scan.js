@@ -467,6 +467,91 @@ function leadBox(lang, job, u) {
 }
 
 // GET /skan/<id> | /en/scan/<id>
+// Widok dla czytelnika (3.12, uwaga Kamila do wpisu o Google): formularz we wpisie wysyła src=czy-google i wynik odpowiada
+// na jedno pytanie – czy strona zgłosiła wejście do Google Analytics przed kliknięciem. Bez ocen, oferty i pola na e-mail.
+// Słownik jak we wpisie: „pomiar” = wiadomość do Google Analytics; „z dopiskiem, że zgody nie ma” = gcs z odmową.
+export const READER_SRC = 'czy-google';
+const RD_POST = { pl: '', en: '' }; // adres wpisu o Google – wpisać przy publikacji (przed publikacją odnośnik by nie działał)
+const RD_HEALTH = { pl: '/blog/szukasz-psychiatry-kto-wie-o-wizycie-na-stronie-poradni/', en: '/en/blog/looking-for-a-psychiatrist-who-knows-you-visited-the-clinic-website/' };
+const RD_OWNER_SRC = 'wpis-google'; // odnośnik „pełne sprawdzenie” dla właściciela: inna wartość src, żeby nie wrócić do widoku czytelnika
+const RD = {
+  pl: {
+    eyebrow: 'Sprawdzenie strony', wait: (h) => `Sprawdzam ${h}…`, waitBody: 'Otwieramy stronę u siebie, tak jak zwykły odwiedzający, i niczego nie klikamy. Patrzymy tylko, co w tym czasie wychodzi z niej do Google Analytics. Zwykle trwa to około minuty, strona odświeży się sama.',
+    full: (h) => `${h} zgłosiła wejście do Google Analytics, zanim cokolwiek kliknęliśmy`, denied: (h) => `${h} wysłała do Google Analytics pomiar z zaznaczeniem, że zgody nie ma`, none: (h) => `${h} nie wysłała pomiaru do Google Analytics przed kliknięciem`, unknown: (h) => `${h}: tego nie udało się sprawdzić`,
+    checked: (u, d) => `Sprawdzony adres: ${u} · ${d}`,
+    fullLead: (n) => `Otworzyliśmy tę stronę u siebie i niczego nie kliknęliśmy. W tym czasie strona wysłała do Google Analytics ${n} ${pl(n, 'pełny pomiar', 'pełne pomiary', 'pełnych pomiarów')}, czyli ${pl(n, 'wiadomość', 'wiadomości', 'wiadomości')} o wejściu bez zaznaczenia, że zgody nie ma.`,
+    grantedAdd: (k) => ` ${k} z nich ${pl(k, 'miał', 'miały', 'miało')} zaznaczenie „zgoda jest”, choć nikt niczego nie kliknął.`,
+    mixedAdd: (k) => ` Poza tym ${pl(k, 'wyszedł', 'wyszły', 'wyszło')} ${k} ${pl(k, 'pomiar', 'pomiary', 'pomiarów')} z zaznaczeniem, że zgody nie ma.`,
+    deniedLead: (n) => `Otworzyliśmy tę stronę u siebie i niczego nie kliknęliśmy. W tym czasie strona wysłała do Google Analytics ${n} ${pl(n, 'pomiar', 'pomiary', 'pomiarów')}, ale z zaznaczeniem, że zgody nie ma. Według Google takie pomiary idą bez ciasteczek.`,
+    noneLead: 'Otworzyliśmy tę stronę u siebie i niczego nie kliknęliśmy. W tym czasie nie wyszedł z niej żaden pomiar do Google Analytics.',
+    noneScript: ' Strona pobiera kod Google (menedżer tagów albo Google Analytics), ale w naszym wejściu nie wysłał on pomiaru przed kliknięciem.',
+    unknownLead: 'Strona nie wczytała się u nas do końca albo zablokowała automatyczne wejście, więc nie wiemy, co z niej wychodzi. Sprawdź inną stronę albo wróć do tej jutro.',
+    rowsH: 'Co wyszło ze strony przed kliknięciem', ga: 'Google Analytics', meta: 'Piksel Mety (narzędzie reklamowe Facebooka)',
+    bFull: 'pełny pomiar', bDenied: 'z zaznaczeniem: brak zgody', bSent: 'wysłano', nothing: 'nic',
+    gaFull: (n) => `${n} ${pl(n, 'pełny pomiar', 'pełne pomiary', 'pełnych pomiarów')}: bez zaznaczenia, że zgody nie ma.`, gaDenied: (n) => `${n} ${pl(n, 'pomiar', 'pomiary', 'pomiarów')} z zaznaczeniem, że zgody nie ma.`, gaNone: 'Żadnego pomiaru.',
+    metaSent: (n) => `Do Facebooka ${pl(n, 'wyszła', 'wyszły', 'wyszło')} ${n} ${pl(n, 'wiadomość', 'wiadomości', 'wiadomości')} o wejściu.`, metaNone: 'Żadnej wiadomości do Facebooka.',
+    meanH: 'Co to znaczy dla Ciebie',
+    meanFull: 'Wchodząc na tę stronę, dajesz znać Google Analytics, że na niej jesteś, zanim zdążysz o czymkolwiek zdecydować. Według Google przeglądarka wysyła wtedy adres oglądanej strony i adres IP (Google podaje, że Google Analytics adresów IP nie zapisuje). Co dzieje się z tym dalej, zależy od ustawień właściciela strony i od Twoich.',
+    meanDenied: 'Google dowiaduje się o wejściu, ale strona zaznacza, że zgody nie ma, i według Google pomiar idzie wtedy bez ciasteczek. Google podaje, że używa takich pomiarów do podstawowego liczenia i szacowania statystyk. Zdania, które wprost wykluczałoby inne cele, nie znaleźliśmy.',
+    meanNone: 'W naszym wejściu, przed kliknięciem, strona nie wysłała pomiaru do Google Analytics. Po kliknięciu „Akceptuję” może być inaczej, tego tutaj nie sprawdzamy. Mapy, filmy z YouTube i inne dodatki Google mogą wysyłać coś osobno.',
+    meanMeta: 'Strona dała też znać Facebookowi, zanim cokolwiek kliknęliśmy.', healthLink: 'Jak często to się zdarza na stronach przychodni',
+    post: 'Co Google robi z tą informacją, opisaliśmy osobno',
+    limits: 'Jedno wejście z naszej przeglądarki, bez klikania. Inne podstrony mogą zachowywać się inaczej. Sprawdzamy tylko pomiary Google Analytics i piksel Mety wysyłane z przeglądarki. Map, filmów z YouTube, reklam Google ani pomiarów wysyłanych przez serwer strony tu nie widać. To opis tego, co wyszło z przeglądarki, nie ocena prawna.',
+    again: 'Sprawdź inną stronę', btn: 'Sprawdź', owner: 'Prowadzisz tę stronę?', ownerLink: 'Zobacz pełne sprawdzenie: szybkość, bezpieczeństwo, dostępność',
+    failed: 'Nie udało się sprawdzić strony', failedBody: (e) => `Powód: ${e}. Najczęściej strona blokuje automatyczne wejścia, jest niedostępna albo bardzo wolna. Sprawdź inną stronę albo wróć do tej jutro.`,
+  },
+  en: {
+    eyebrow: 'Site check', wait: (h) => `Checking ${h}…`, waitBody: 'We open the page on our side, the way an ordinary visitor would, and click nothing. We only watch what it sends to Google Analytics in that time. It usually takes about a minute; this page refreshes by itself.',
+    full: (h) => `${h} reported the visit to Google Analytics before we clicked anything`, denied: (h) => `${h} sent Google Analytics a hit marked as having no consent`, none: (h) => `${h} sent no hit to Google Analytics before any click`, unknown: (h) => `${h}: we could not check this one`,
+    checked: (u, d) => `Address checked: ${u} · ${d}`,
+    fullLead: (n) => `We opened this page on our side and clicked nothing. In that time the site sent Google Analytics ${n} full ${n === 1 ? 'hit' : 'hits'}, that is ${n === 1 ? 'a message' : 'messages'} about the visit without a no-consent mark.`,
+    grantedAdd: (k) => ` ${k} of them ${k === 1 ? 'was' : 'were'} marked “consent granted” although nobody clicked anything.`,
+    mixedAdd: (k) => ` In addition, ${k} ${k === 1 ? 'hit' : 'hits'} went out marked as having no consent.`,
+    deniedLead: (n) => `We opened this page on our side and clicked nothing. In that time the site sent Google Analytics ${n} ${n === 1 ? 'hit' : 'hits'}, but marked as having no consent. According to Google, such hits are sent without cookies.`,
+    noneLead: 'We opened this page on our side and clicked nothing. In that time it sent no hit to Google Analytics.',
+    noneScript: ' The site loads Google code (Tag Manager or Google Analytics), but in our visit it sent no hit before a click.',
+    unknownLead: 'The page did not finish loading on our side or blocked automated visits, so we do not know what leaves it. Check another site or come back to this one tomorrow.',
+    rowsH: 'What left the site before any click', ga: 'Google Analytics', meta: 'Meta pixel (Facebook’s advertising tool)',
+    bFull: 'full hit', bDenied: 'marked: no consent', bSent: 'sent', nothing: 'nothing',
+    gaFull: (n) => `${n} full ${n === 1 ? 'hit' : 'hits'}: without a no-consent mark.`, gaDenied: (n) => `${n} ${n === 1 ? 'hit' : 'hits'} marked as having no consent.`, gaNone: 'No hits.',
+    metaSent: (n) => `${n} ${n === 1 ? 'message' : 'messages'} about the visit went to Facebook.`, metaNone: 'No messages to Facebook.',
+    meanH: 'What this means for you',
+    meanFull: 'By opening this site you let Google Analytics know you are on it before you get to decide anything. According to Google, the browser then sends the address of the page you are viewing and the IP address (Google states that Google Analytics does not store IP addresses). What happens with that next depends on the site owner’s settings and on yours.',
+    meanDenied: 'Google learns about the visit, but the site marks that there is no consent, and according to Google the hit is then sent without cookies. Google says it uses such hits for basic counting and for estimating statistics. We found no sentence that expressly rules out other purposes.',
+    meanNone: 'In our visit, before any click, the site sent no hit to Google Analytics. After you click “Accept” that may change; we do not check that here. Maps, YouTube videos and other Google add-ons may send something separately.',
+    meanMeta: 'The site also let Facebook know before we clicked anything.', healthLink: 'How often this happens on Polish clinic websites',
+    post: 'We described separately what Google does with this information',
+    limits: 'A single visit from our browser, no clicks. Other subpages may behave differently. We check only Google Analytics hits and the Meta pixel sent from the browser. Maps, YouTube videos, Google ads and hits sent by the site’s server are not visible here. This describes what left the browser; it is not a legal assessment.',
+    again: 'Check another site', btn: 'Check', owner: 'Do you run this site?', ownerLink: 'See the full check: speed, security, accessibility',
+    failed: 'We could not check the site', failedBody: (e) => `Reason: ${e}. Usually the site blocks automated visits, is down, or is very slow. Check another site or come back to this one tomorrow.`,
+  },
+};
+function pl(n, a, b, c) { const d = n % 10, h = n % 100; return n === 1 ? a : d >= 2 && d <= 4 && !(h >= 12 && h <= 14) ? b : c; }
+function readerForm(lang, url) {
+  const R = RD[lang];
+  return `<form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="${lang}"><input type="hidden" name="src" value="${READER_SRC}"><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="url" inputmode="url" value="${esc(url)}" placeholder="https://" required maxlength="500" aria-label="${lang === 'pl' ? 'Adres strony' : 'Website address'}"><button class="btn" type="submit">${R.btn}</button></form>`;
+}
+function renderReader(job, lang) {
+  const R = RD[lang], t = T[lang], r = job.result, trk = r?.lighthouse?.trackers, h = esc(job.host);
+  const date = new Date(job.finishedAt || job.at).toLocaleDateString(lang === 'pl' ? 'pl-PL' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Warsaw' });
+  const checked = `<p class="muted small share">${esc(R.checked(r?.http?.finalUrl || job.url, date))}</p>`;
+  const tail = `<section><h2>${R.again}</h2>${readerForm(lang, '')}<p class="muted small">${R.owner} <a href="${t.path(job.id)}?src=${RD_OWNER_SRC}">${R.ownerLink}&nbsp;→</a></p></section>`;
+  if (!trk || !trk.ga) return { title: R.unknown(job.host), body: `<section class="hero"><p class="eyebrow">${R.eyebrow}</p><h1>${R.unknown(h)}</h1><p class="lead">${R.unknownLead}</p>${checked}</section>${tail}` };
+  // pełne = wszystko poza pomiarami z zaznaczeniem odmowy (bez stanu zgody, „zgoda jest”, stary Universal Analytics)
+  const all = trk.ga.hits, den = trk.ga.denied || 0, full = all - den, gr = trk.ga.granted || 0, mh = trk.meta?.hits || 0;
+  const kind = !all ? 'none' : full ? 'full' : 'denied';
+  const lead = kind === 'none' ? R.noneLead + (trk.scripts?.google ? R.noneScript : '') : kind === 'denied' ? R.deniedLead(den) : R.fullLead(full) + (gr ? R.grantedAdd(gr) : '') + (den ? R.mixedAdd(den) : '');
+  const li = (c, badge, name, txt) => `<li class="${c}"><span class="badge ${c === 'low' ? 'good' : 'needs'}">${badge}</span><b>${name}</b><p>${txt}</p></li>`;
+  const rows = li(kind === 'none' ? 'low' : 'medium', kind === 'none' ? R.nothing : kind === 'denied' ? R.bDenied : R.bFull, R.ga, kind === 'none' ? R.gaNone : kind === 'denied' ? R.gaDenied(den) : R.gaFull(full) + (den ? ' ' + R.gaDenied(den) : ''))
+    + li(mh ? 'medium' : 'low', mh ? R.bSent : R.nothing, R.meta, mh ? R.metaSent(mh) : R.metaNone);
+  const mean = kind === 'none' ? R.meanNone : kind === 'denied' ? R.meanDenied : R.meanFull;
+  const post = RD_POST[lang] ? ` <a href="${RD_POST[lang]}">${R.post}&nbsp;→</a>` : '';
+  const meta = mh ? `<p>${R.meanMeta} <a href="${RD_HEALTH[lang]}">${R.healthLink}&nbsp;→</a></p>` : '';
+  return { title: R[kind](job.host), body: `<section class="hero"><p class="eyebrow">${R.eyebrow}</p><h1>${R[kind](h)}</h1><p class="lead">${lead}</p>${checked}</section>
+  <section><h2>${R.rowsH}</h2><ul class="issues">${rows}</ul></section>
+  <section><h2>${R.meanH}</h2><p>${mean}${post}</p>${meta}<p class="muted small">${R.limits}</p></section>${tail}` };
+}
+
 export async function scanPage(request, env, lang, id) {
   const t = T[lang];
   if (!/^[0-9a-f]{16}$/.test(id)) return layout(lang, t.notFound, `<section class="hero"><h1>${t.notFound}</h1><p>${t.notFoundBody}</p></section>`);
@@ -474,6 +559,16 @@ export async function scanPage(request, env, lang, id) {
   if (!job) return layout(lang, t.notFound, `<section class="hero"><h1>${t.notFound}</h1><p>${t.notFoundBody}</p></section>`);
   const host = job.host;
   const altUrl = lang === 'pl' ? `/en/scan/${id}` : `/skan/${id}`;
+  if (cleanSrc(new URL(request.url).searchParams.get('src')) === READER_SRC) { // widok dla czytelnika wpisu o Google
+    const R = RD[lang], alt = `${altUrl}?src=${READER_SRC}`, noidx = '<meta name="robots" content="noindex">';
+    if (job.status === 'queued' || job.status === 'running') {
+      if (Date.now() - new Date(job.at).getTime() > STALE_MS) return layout(lang, R.failed, `<section class="hero"><h1>${R.failed}</h1><p>${R.failedBody(lang === 'pl' ? 'przekroczony czas' : 'timeout')}</p>${readerForm(lang, job.url)}</section>`, noidx, alt);
+      return layout(lang, R.wait(host), `<section class="hero"><p class="eyebrow">${R.eyebrow}</p><h1>${esc(R.wait(host))}</h1><p class="lead">${R.waitBody}</p><div class="progress"><div></div></div></section>`, '<meta http-equiv="refresh" content="4">' + noidx, alt);
+    }
+    if (job.status === 'error') return layout(lang, R.failed, `<section class="hero"><h1>${R.failed}: ${esc(host)}</h1><p>${R.failedBody(esc(errorText(job.error, lang)))}</p>${readerForm(lang, '')}</section>`, noidx, alt);
+    const v = renderReader(job, lang);
+    return layout(lang, v.title, v.body, noidx, alt);
+  }
   if (job.status === 'queued' || job.status === 'running') {
     const age = Date.now() - new Date(job.at).getTime();
     if (age > STALE_MS) return layout(lang, t.failed, `<section class="hero"><h1>${t.failed}</h1><p>${t.failedBody(lang === 'pl' ? 'przekroczony czas' : 'timeout')}</p>${scanForm(lang, job.url)}</section>`, '', altUrl);
