@@ -53,35 +53,17 @@ body.tel.k-sklepy .cookie{top:auto;bottom:14px}
 body.tel.k-sklepy .c1{top:96px}body.tel.k-sklepy .c2{top:154px}body.tel.k-sklepy .stamp{top:236px;right:-22px}
 body.tel.k-sklepy .foot{font-size:31px;bottom:34px}
 
-/* zdrowie (3.12, uwaga Kamila: nie powtarzać telefonu ze sklepów): troje drzwi poradni, trzecie „zgłasza” */
-.k-zdrowie .txt{top:128px;width:548px}.k-zdrowie .txt h1{font-size:64px;letter-spacing:-2px}.k-zdrowie .txt p{font-size:27px;line-height:1.3}
-.k-zdrowie .foot{bottom:32px;font-size:23px;color:#EAF2F1}
-.doors{position:absolute;right:56px;top:128px;width:510px;height:372px;display:flex;gap:24px;align-items:flex-end;border-bottom:8px solid #072B31}
-.door{position:relative;flex:1;height:330px;background:#F6F3EC;border:8px solid #072B31;border-bottom:0;border-radius:16px 16px 0 0;box-shadow:0 20px 40px rgba(0,0,0,.25)}
-.door .pl{position:absolute;left:10px;right:10px;top:20px;background:#0E3B43;border-radius:8px;padding:9px 6px 10px;text-align:center;font:600 14px/1.22 Plex;color:#fff}
-.door .pl svg{display:block;margin:0 auto 5px}
-.door .kn{position:absolute;right:14px;top:246px;width:16px;height:16px;border-radius:50%;background:#072B31}
-.door .win{position:absolute;left:26px;right:26px;top:116px;height:22px;border-radius:8px;background:#E7E1D3}
-.door.hit{background:#fff;border-color:#E4573D}.door.hit .kn{display:none}.door.hit .win{background:#F6D9D2}
-.door .n{position:absolute;left:0;right:0;bottom:16px;text-align:center;font:800 30px Bricolage;color:#B9C4C2}.door.hit .n{color:#E4573D}
-.door.hit .win{display:none}
-.tag{position:absolute;left:6px;right:6px;top:136px;background:#E4573D;color:#fff;font:700 15.5px/1.2 Bricolage;border-radius:10px;padding:10px 6px 11px;text-align:center}
-body.tel .tag{top:196px;left:8px;right:8px;font-size:22px;padding:14px 4px 15px}
-.k-zdrowie .chip{left:auto;right:-16px;font-size:19px;padding:8px 14px 8px 11px}
-.k-zdrowie .c1{top:150px}.k-zdrowie .c2{top:202px;right:-34px}
-.cap{position:absolute;right:56px;top:98px;width:510px;text-align:center;font:600 21px Plex;color:#CFE0DE}
-body.tel.k-zdrowie .head{display:block;position:absolute;left:44px;right:44px;top:44px;text-align:center}
-body.tel.k-zdrowie .head h1{font-size:70px}body.tel.k-zdrowie .head p{margin-top:16px;font-size:31px;line-height:1.28}
-body.tel.k-zdrowie .cap{left:0;right:0;width:auto;top:392px;font-size:29px}
-body.tel.k-zdrowie .doors{left:70px;right:70px;width:auto;top:420px;height:480px;gap:30px}
-body.tel.k-zdrowie .door{height:432px}
-body.tel.k-zdrowie .door .pl{font-size:21px;top:22px;left:12px;right:12px;padding:12px 4px 14px}
-body.tel.k-zdrowie .door .win{top:176px;height:26px;left:34px;right:34px}
-body.tel.k-zdrowie .door .kn{top:300px;width:20px;height:20px}
-body.tel.k-zdrowie .door .n{font-size:40px}
-body.tel.k-zdrowie .chip{font-size:25px;right:-34px;left:auto!important;padding:10px 18px 10px 14px}
-body.tel.k-zdrowie .c1{top:214px}body.tel.k-zdrowie .c2{top:280px;right:-38px}
-body.tel.k-zdrowie .foot{font-size:27px;bottom:30px}
+/* zdrowie (3.12 wieczór): ilustracja od Kamila (Grok, scena „próg poradni”) jako tło, napisy nakładam ja */
+.k-zdrowie{background:#144450}
+.ill{position:absolute;left:0;top:0;width:1200px;height:675px}
+.k-zdrowie .txt{top:132px;width:540px}.k-zdrowie .txt h1{font-size:62px;letter-spacing:-2px}.k-zdrowie .txt p{font-size:26px;line-height:1.32}
+.k-zdrowie .foot{z-index:2;bottom:26px;font-size:23px;color:#EAF2F1}
+.ill2{display:none}body.tel.k-zdrowie .ill{display:none}body.tel.k-zdrowie .ill2{display:block;position:absolute;left:0;bottom:-40px;width:800px}
+body.tel.k-zdrowie .shade{position:absolute;left:0;right:0;top:0;height:380px;background:linear-gradient(#144450 0,#144450 300px,rgba(20,68,80,0) 100%)}
+body.tel.k-zdrowie .shade2{position:absolute;left:0;right:0;bottom:0;height:130px;background:linear-gradient(rgba(14,50,58,0),rgba(14,50,58,.92) 62%)}
+body.tel.k-zdrowie .head{display:block;position:absolute;z-index:2;left:44px;right:44px;top:40px;text-align:center}
+body.tel.k-zdrowie .head h1{font-size:68px}body.tel.k-zdrowie .head p{margin-top:16px;font-size:30px;line-height:1.28}
+body.tel.k-zdrowie .foot{font-size:27px;bottom:24px}
 `;
 const logo = `<div class="logo"><i></i><div>web<span>skan</span></div></div>`;
 const mug = `<svg viewBox="0 0 120 100" width="120" height="100"><rect x="22" y="18" width="56" height="66" rx="8" fill="#0E3B43"/><path d="M78 34h10a14 14 0 0 1 0 28H78" fill="none" stroke="#0E3B43" stroke-width="9"/><rect x="34" y="38" width="32" height="6" rx="3" fill="#E9B949"/></svg>`;
@@ -127,10 +109,10 @@ export const pages = {
 <div class="stamp">0 CLICKS</div></div>` },
   // wpis o stronach zdrowia (pomiar 3.12.2026) – ten sam układ co „sklepy”
   // liczby (110 z 339) muszą się zgadzać z research-zdrowie/wpis/nums.json – page.py to sprawdza
-  zdrowie: { foot: '<b>web<span>skan</span>.com</b> · 339 stron poradni, pomiar 3.12.2026', html: `
+  zdrowie: { pre: `<img class="ill" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/zdrowie-prog.jpg').toString('base64')}"><img class="ill2" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/zdrowie-prog-tel.jpg').toString('base64')}">`, foot: '<b>web<span>skan</span>.com</b> · 339 stron poradni, pomiar 3.12.2026', html: `
 <div class="head"><h1>Zero kliknięć. Google albo Facebook już wie</h1><p>Co trzecia strona poradni zdrowia psychicznego (110 z 339) daje im znać, że na nią wszedłeś, zanim cokolwiek klikniesz.</p></div>
 <div class="txt"><h1>Zero kliknięć. Google albo Facebook już wie</h1><p>Co trzecia strona poradni zdrowia psychicznego (110 z 339) daje im znać, że na nią wszedłeś, zanim cokolwiek klikniesz.</p></div>
-<div class="doors"><div class="door "><div class="pl"><svg viewBox="0 0 32 28" width="22" height="19"><path d="M4 9a7 7 0 0 1 12-4a7 7 0 0 1 12 4c0 9-12 16-12 16S4 18 4 9z" fill="#E9B949"/></svg>Poradnia zdrowia psychicznego</div><div class="win"></div><div class="kn"></div><div class="n">1</div></div><div class="door "><div class="pl"><svg viewBox="0 0 32 28" width="22" height="19"><path d="M4 9a7 7 0 0 1 12-4a7 7 0 0 1 12 4c0 9-12 16-12 16S4 18 4 9z" fill="#E9B949"/></svg>Poradnia zdrowia psychicznego</div><div class="win"></div><div class="kn"></div><div class="n">2</div></div><div class="door hit"><div class="pl"><svg viewBox="0 0 32 28" width="22" height="19"><path d="M4 9a7 7 0 0 1 12-4a7 7 0 0 1 12 4c0 9-12 16-12 16S4 18 4 9z" fill="#E9B949"/></svg>Poradnia zdrowia psychicznego</div><div class="win"></div><div class="kn"></div><div class="n">3</div><div class="tag">daje znać Google albo Facebookowi</div></div></div>` },
+<div class="shade"></div><div class="shade2"></div>` },
 };
 if (process.argv[1] && process.argv[1].endsWith('motyw.mjs')) {
   const which = process.argv[2] || 'all', out = process.argv[3] || '.';
@@ -139,7 +121,7 @@ if (process.argv[1] && process.argv[1].endsWith('motyw.mjs')) {
     if (which !== 'all' && which !== k) continue;
     for (const [suf, w, h, cls] of [['og', 1200, 630, ''], ['tel', 800, 1000, 'tel']]) {
       const pg = await b.newPage({ viewport: { width: w, height: h } });
-      await pg.setContent(`<!doctype html><html><head><meta charset="utf-8"><style>${base}body{width:${w}px;height:${h}px}</style></head><body class="${cls} k-${v.cls || k}">${logo}${v.html}<div class="foot">${v.foot}</div></body></html>`);
+      await pg.setContent(`<!doctype html><html><head><meta charset="utf-8"><style>${base}body{width:${w}px;height:${h}px}</style></head><body class="${cls} k-${v.cls || k}">${v.pre || ''}${logo}${v.html}<div class="foot">${v.foot}</div></body></html>`);
       await pg.waitForTimeout(250);
       await pg.screenshot({ path: path.join(out, `${k}-${suf}.png`) });
       await pg.close();
