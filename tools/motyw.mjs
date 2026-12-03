@@ -55,6 +55,7 @@ body.tel.k-sklepy .foot{font-size:31px;bottom:34px}
 `;
 const logo = `<div class="logo"><i></i><div>web<span>skan</span></div></div>`;
 const mug = `<svg viewBox="0 0 120 100" width="120" height="100"><rect x="22" y="18" width="56" height="66" rx="8" fill="#0E3B43"/><path d="M78 34h10a14 14 0 0 1 0 28H78" fill="none" stroke="#0E3B43" stroke-width="9"/><rect x="34" y="38" width="32" height="6" rx="3" fill="#E9B949"/></svg>`;
+const heart = `<svg viewBox="0 0 120 100" width="120" height="100"><circle cx="60" cy="50" r="38" fill="#0E3B43"/><path d="M44 42a9 9 0 0 1 16-5a9 9 0 0 1 16 5c0 12-16 22-16 22s-16-10-16-22z" fill="#E9B949"/></svg>`;
 export const pages = {
   // wpis /blog/czy-ktos-moze-wyslac-maila-udajac-twoj-urzad/
   urzedy: { foot: 'webskan.com · 2 746 urzędów, 30.11.2026', html: `
@@ -94,6 +95,17 @@ export const pages = {
 <div class="chip c1"><i></i>Google already knows</div>
 <div class="chip c2"><i></i>Facebook already knows</div>
 <div class="stamp">0 CLICKS</div></div>` },
+  // wpis o stronach zdrowia (pomiar 3.12.2026) – ten sam układ co „sklepy”
+  zdrowie: { cls: 'sklepy', foot: '<b>web<span>skan</span>.com</b> · 339 stron poradni, 3.12.2026', html: `
+<div class="head"><h1>Co trzecia poradnia</h1><p>zdrowia psychicznego zgłasza wejście na stronę, zanim cokolwiek klikniesz</p></div>
+<div class="txt"><h1>Szukasz psychiatry?</h1><p>Co trzecia poradnia zdrowia psychicznego mówi Google albo Facebookowi, że wszedłeś na jej stronę, zanim cokolwiek klikniesz.</p></div>
+<div class="phone"><div class="bar">Poradnia zdrowia psychicznego</div>
+<div class="mail"><div class="prod">${heart}</div><div class="nm">Psychiatra, psychoterapia</div><div class="ad">Najbliższy termin: czwartek</div><div class="btn calm">Umów wizytę</div></div>
+<div class="mail2"><div class="nm">Leczenie uzależnień</div><div class="ad">Terapia indywidualna i grupowa</div></div>
+<div class="cookie"><div>Ta strona używa plików cookie. Zgadzasz się?</div><p><span>Odrzucam</span><span>Akceptuję</span></p></div>
+<div class="chip c1"><i></i>Google już wie</div>
+<div class="chip c2"><i></i>Facebook już wie</div>
+<div class="stamp">0 KLIKNIĘĆ</div></div>` },
 };
 if (process.argv[1] && process.argv[1].endsWith('motyw.mjs')) {
   const which = process.argv[2] || 'all', out = process.argv[3] || '.';

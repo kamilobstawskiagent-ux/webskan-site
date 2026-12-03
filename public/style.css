@@ -398,7 +398,7 @@ dialog.lightbox button{position:fixed;top:12px;right:12px;z-index:2;width:48px;h
 .post .pbars .t{grid-column:1;height:12px;background:#E6EDEC;border-radius:4px;overflow:hidden;align-self:center}
 .post .pbars .t i{display:block;height:100%;background:#8DBDBA;border-radius:4px}
 .post .pbars li.hi .t i{background:#0E4A50}
-.post .pbars b{font:700 15px var(--mono);color:var(--ink);white-space:nowrap}
+.post .pbars b{font:700 15px var(--mono);color:var(--ink);white-space:nowrap;min-width:92px;text-align:right}
 .post .pbars small{font:500 14px var(--mono);color:var(--mute);min-width:42px;text-align:right}
 .post .ufacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:8px 0 28px}
 .post .ufact{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--ochre);border-radius:14px;padding:20px 22px}
@@ -482,3 +482,4 @@ form.scanform input:focus-visible{outline:3px solid var(--ochre);outline-offset:
 @media (hover:hover){.tools .tjump a:hover{border-color:var(--brand2);background:#E4ECEA}.tools .tsrc a:hover,.tools .tmore a:hover{color:var(--brand);text-decoration-thickness:2px}}
 @media (max-width:760px){.tools .tgrid{grid-template-columns:minmax(0,1fr)}.tools .tool{padding:22px 20px 24px}.tools .tjump{gap:8px}.tools .tjump a{padding:0 13px;font-size:14.5px}}
 @media (prefers-reduced-motion:reduce){.tools .tjump a{transition:none}}
+.post a.dl:hover{background:var(--brand)}.post article>p a:not(.dl):not(.btn):hover,.post article>ul a:hover,.post article>ol a:hover,.post details.method a:hover{text-decoration-thickness:2px;color:var(--brand)}.post h2[id]{scroll-margin-top:20px}
