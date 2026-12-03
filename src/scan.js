@@ -521,7 +521,7 @@ const RD = {
 function pl(n, a, b, c) { const d = n % 10, h = n % 100; return n === 1 ? a : d >= 2 && d <= 4 && !(h >= 12 && h <= 14) ? b : c; }
 function readerForm(lang, url) {
   const R = RD[lang];
-  return `<form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="${lang}"><input type="hidden" name="src" value="${READER_SRC}"><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="url" inputmode="url" value="${esc(url)}" placeholder="https://" required maxlength="500" aria-label="${lang === 'pl' ? 'Adres strony' : 'Website address'}"><button class="btn" type="submit">${R.btn}</button></form>`;
+  return `<form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="${lang}"><input type="hidden" name="src" value="${READER_SRC}"><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="url" inputmode="url" value="${esc(url)}" placeholder="${lang === 'pl' ? 'mojastrona.pl' : 'mywebsite.com'}" required maxlength="500" aria-label="${lang === 'pl' ? 'Adres strony' : 'Website address'}"><button class="btn" type="submit">${R.btn}</button></form>`;
 }
 function renderReader(job, lang) {
   const R = RD[lang], t = T[lang], r = job.result, trk = r?.lighthouse?.trackers, h = esc(job.host);
@@ -589,7 +589,7 @@ function errorText(e, lang) {
 }
 
 function scanForm(lang, url) {
-  return `<form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="${lang}"><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="url" inputmode="url" value="${esc(url)}" placeholder="https://" required maxlength="500" aria-label="URL"><button class="btn" type="submit">${lang === 'pl' ? 'Skanuj' : 'Scan'}</button></form>`;
+  return `<form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="${lang}"><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="url" inputmode="url" value="${esc(url)}" placeholder="${lang === 'pl' ? 'mojastrona.pl' : 'mywebsite.com'}" required maxlength="500" aria-label="URL"><button class="btn" type="submit">${lang === 'pl' ? 'Skanuj' : 'Scan'}</button></form>`;
 }
 
 function ogHead(job, lang, u) {
