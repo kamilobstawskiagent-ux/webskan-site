@@ -150,7 +150,7 @@ section{padding-block:76px}
 .feat{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:0}
 .feat li{display:flex;gap:10px;padding:9px 0;border-top:1px solid #E8EDEC;font-size:15.5px;line-height:1.35}
 .feat li::before{content:"✓";flex:none;width:20px;color:var(--ok);font-weight:700}
-.feat li.no{color:#7C8B8E}.feat li.no::before{content:"–";color:#9AA8AA}
+.feat li.no{color:#66757A}.feat li.no::before{content:"–";color:#9AA8AA}
 .plan .btn{margin-top:auto;height:52px;font-size:17px}
 .fine{font-size:14.5px;color:var(--mute);margin-top:18px}
 /* --- uczciwie */
