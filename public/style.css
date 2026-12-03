@@ -496,14 +496,15 @@ ul.issues ul.vl li{box-shadow:none}
 .gcard b{display:block;font:800 21px/1.2 var(--disp);letter-spacing:-.01em;color:var(--brand2);margin-bottom:10px}
 .gcard p{margin:0;font-size:16px;line-height:1.5;max-width:none}
 .gsteps{display:grid;gap:14px;margin:18px 0 26px}
-.gstep{display:grid;grid-template-columns:44px 1fr;gap:16px;background:var(--paper);border:1px solid var(--edge);border-radius:14px;padding:20px 22px;box-shadow:var(--lift)}
-.gstep>span{width:44px;height:44px;border-radius:50%;background:var(--ochre);color:var(--brand);font:800 20px/44px var(--disp);text-align:center}
-.gstep h3{margin:8px 0 8px}
+.gstep{background:var(--paper);border:1px solid var(--edge);border-radius:14px;padding:20px 22px;box-shadow:var(--lift)}
+.gstep h3{display:flex;align-items:center;gap:14px;margin:0 0 12px}
+.gstep h3>span{flex:none;width:40px;height:40px;border-radius:50%;background:var(--ochre);color:var(--brand);font:800 19px/40px var(--disp);text-align:center}
 .gstep p{margin:0;font-size:16.5px;line-height:1.55;max-width:none}
+.gstep p+p{margin-top:10px}
 .post blockquote.gq{margin:18px 0 22px;padding:4px 0 4px 20px;border-left:4px solid var(--ochre)}
 .post blockquote.gq p{margin:0;font-size:18.5px;line-height:1.5;color:var(--brand2);max-width:none}
 .post blockquote.gq p.gqs{margin-top:8px;font-size:14px;line-height:1.5;color:var(--mute)}
 .post a.srcl{font-size:.92em;white-space:nowrap}
 .post ul.srclist{font-size:15.5px;line-height:1.5}
 .post ul.srclist li{margin:6px 0;overflow-wrap:anywhere}
-@media (max-width:760px){.gcards{grid-template-columns:1fr}.gstep{grid-template-columns:36px 1fr;gap:12px;padding:18px 16px}.gstep>span{width:36px;height:36px;font-size:17px;line-height:36px}.gstep h3{margin-top:5px}}
+@media (max-width:760px){.gcards{grid-template-columns:1fr}.gstep{padding:18px 16px}.gstep h3>span{width:34px;height:34px;font-size:17px;line-height:34px}}
