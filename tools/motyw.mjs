@@ -134,6 +134,10 @@ export const pages = {
   google: { pre: `<img class="ill" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/google-sortownia.jpg').toString('base64')}"><img class="ill2" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/google-sortownia-tel.jpg').toString('base64')}">`, foot: '<b>web<span>skan</span>.com</b><u> · </u>wyjaśniamy, grudzień 2026', html: `
 <div class="head"><h1>Co Google robi z informacją, że wszedłeś na stronę?</h1><p>Trzy możliwości: liczy odwiedziny, używa danych dla siebie, kieruje do Ciebie reklamy.</p></div>
 <div class="txt"><h1>Co Google robi z informacją,<br>że wszedłeś na stronę?</h1><p>Trzy możliwości: liczy odwiedziny, używa danych dla siebie, kieruje do Ciebie reklamy.</p></div>` },
+  // wpis EN o Google (tłumaczenie 1:1 obrazka „google”)
+  google_en: { cls: 'google', pre: `<img class="ill" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/google-sortownia.jpg').toString('base64')}"><img class="ill2" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/google-sortownia-tel.jpg').toString('base64')}">`, foot: '<b>web<span>skan</span>.com</b><u> · </u>explainer, December 2026', html: `
+<div class="head"><h1>What does Google do with the information that you visited a website?</h1><p>Three possibilities: it counts visits, uses the data for itself, targets ads at you.</p></div>
+<div class="txt"><h1>What does Google do with the information<br>that you visited a website?</h1><p>Three possibilities: it counts visits, uses the data for itself, targets ads at you.</p></div>` },
 };
 if (process.argv[1] && process.argv[1].endsWith('motyw.mjs')) {
   const which = process.argv[2] || 'all', out = process.argv[3] || '.';

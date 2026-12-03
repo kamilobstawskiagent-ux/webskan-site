@@ -6,7 +6,14 @@
 <atom:link href="https://webskan.com/en/blog/feed.xml" rel="self" type="application/rss+xml"/>
 <description>Website health for small businesses and the developers who ship for them: speed, security, SEO, accessibility.</description>
 <language>en</language>
-<lastBuildDate>Thu, 03 Dec 2026 07:00:00 GMT</lastBuildDate>
+<lastBuildDate>Fri, 04 Dec 2026 07:00:00 GMT</lastBuildDate>
+<item>
+<title>What does Google do with the information that you visited a website?</title>
+<link>https://webskan.com/en/blog/what-google-does-with-the-information-that-you-visited-a-website/</link>
+<guid isPermaLink="true">https://webskan.com/en/blog/what-google-does-with-the-information-that-you-visited-a-website/</guid>
+<pubDate>Fri, 04 Dec 2026 07:00:00 GMT</pubDate>
+<description>In our study of Polish healthcare websites, almost one in four (353 of 1,426) sent a visit measurement to Google Analytics before the visitor clicked anything, and without a note that consent was missing. We read what Google itself says about what it receives and what it uses it for. And what it does not say.</description>
+</item>
 <item>
 <title>Looking for a psychiatrist? One in three Polish mental health clinics tells Google or Facebook you opened its website before you click anything</title>
 <link>https://webskan.com/en/blog/looking-for-a-psychiatrist-who-knows-you-visited-the-clinic-website/</link>

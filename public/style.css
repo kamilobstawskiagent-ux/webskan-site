@@ -511,3 +511,11 @@ ul.issues ul.vl li{box-shadow:none}
 /* widok czytelnika (src=czy-google): wynik jak najwyżej – bez akapitu pod tytułem, ciaśniejsze odstępy */
 header+main>.hero.rd:first-child{padding:20px 0 22px}.hero.rd h1{margin-bottom:10px}.hero.rd .share{margin:0;padding:0}.hero.rd+section{padding-top:26px}.hero.rd+section>h2:first-child{margin-top:0}
 @media (max-width:760px){header+main>.hero.rd:first-child{padding:6px 0 16px}.hero.rd h1{font-size:27px;line-height:1.12}.hero.rd+section{padding-top:18px}}
+/* porównanie dwóch narzędzi we wpisach objaśniających (wpis o Facebooku): pytanie + dwie kolumny, na telefonie jedna pod drugą */
+.gvs{display:grid;gap:14px;margin:18px 0 26px}
+.gvr{background:var(--paper);border-radius:14px;padding:20px 22px;box-shadow:var(--lift);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 28px}
+.gvr h3{grid-column:1/-1;margin:0 0 8px;font-size:19px}
+.gvc small{display:block;font:600 12.5px/1.4 var(--mono);color:var(--mute);margin-bottom:6px}
+.gvc p{margin:0;font-size:16px;line-height:1.5;max-width:none}
+.gvc+.gvc{border-left:1px solid var(--line);padding-left:28px}
+@media (max-width:640px){.gvr{grid-template-columns:1fr;padding:18px 16px;gap:6px}.gvc+.gvc{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:12px;margin-top:8px}}
