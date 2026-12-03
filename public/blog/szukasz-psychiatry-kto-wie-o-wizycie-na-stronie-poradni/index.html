@@ -28,7 +28,7 @@
 <p class="eyebrow">Badanie · 3 grudnia 2026</p>
 <h1>Szukasz psychiatry? Co trzecia poradnia mówi Google albo Facebookowi, że wszedłeś na jej stronę, zanim cokolwiek klikniesz</h1>
 <p class="lead">Wchodzisz w telefonie na stronę poradni zdrowia psychicznego, żeby sprawdzić, jak się zapisać. Okienka ze zgodami jeszcze nie dotknąłeś. Co trzecia taka strona (110 z 339) już dała znać Google albo Facebookowi, że na nią wszedłeś. Tak wyszło w naszym pomiarze z 3 grudnia 2026 r.</p>
-<p class="postjump" role="navigation" aria-label="Na tej stronie"><a href="#wynik">Wynik</a><a href="#podstrony">Podstrony</a><a href="#odrzuc">„Odrzuć”</a><a href="#dla-ciebie">Dla Ciebie</a><a href="#co-zrobic">Co zrobić</a><a href="#sprawdz">Sprawdź swoją</a><a href="#prawo">Prawo</a></p>
+<p class="postjump" role="navigation" aria-label="Na tej stronie"><a href="#wynik">Wynik</a><a href="#podstrony">Podstrony</a><a href="#odrzuc">„Odrzuć”</a><a href="#dla-ciebie">Dla Ciebie</a><a href="#co-zrobic">Co zrobić</a><a href="#sprawdz">Sprawdź stronę</a><a href="#prawo">Prawo</a></p>
 
 <figure class="viz pic">
 <picture><source media="(max-width:640px)" srcset="/zdrowie-tel-2026-12-03.png" width="800" height="1000"><img src="/og-zdrowie-2026-12-03.png" width="1200" height="630" alt="Osoba w żółtym płaszczu kładzie rękę na klamce drzwi z serduszkiem. Tuż za jej plecami dwie postacie w garniturach notują coś na podkładkach. Napis: Zero kliknięć. Google albo Facebook już wie. Co trzecia strona poradni zdrowia psychicznego (110 z 339) daje im znać, że na nią wszedłeś, zanim cokolwiek klikniesz."></picture>
@@ -77,13 +77,15 @@
 </ol>
 
 <section class="fullbox" id="skan">
-<h2 id="sprawdz">Sprawdź swoją przychodnię – za darmo, w minutę</h2>
-<p>Skan otwiera stronę główną tak jak w tym pomiarze, bez klikania. Pokazuje, co w tym czasie wyszło do Google Analytics i do piksela Mety. Bez e-maila, bez rejestracji.</p>
-<form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="pl"><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="url" inputmode="url" placeholder="https://mojaprzychodnia.pl" required maxlength="500" aria-label="Adres strony"><button class="btn" type="submit">Skanuj za darmo</button></form>
+<h2 id="sprawdz">Sprawdź, czy strona przychodni zgłasza Twoje wejście</h2>
+<p>Wklej adres strony przychodni, poradni albo gabinetu. Otworzymy ją u siebie tak jak w tym pomiarze, niczego nie klikniemy i pokażemy, czy w tym czasie dała znać o wejściu Google Analytics i Facebookowi. Trwa to około minuty. Bez e-maila, bez rejestracji.</p>
+<form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="pl"><input type="hidden" name="src" value="czy-google"><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="url" inputmode="url" placeholder="https://" required maxlength="500" aria-label="Adres strony"><button class="btn" type="submit">Sprawdź</button></form>
 </section>
 
 <h2>Prowadzisz placówkę?</h2>
-<p>Zwykle nikt tego nie robi celowo. Kod Google albo Facebooka wkleja wykonawca strony albo wtyczka, a okienko ze zgodami ktoś dodaje później i osobno. Jedno z drugim nie jest połączone, więc okienko pyta, a pomiar i tak wychodzi. Poprawka to zwykle jedno ustawienie w narzędziu od zgód albo w Menedżerze tagów Google (panelu, w którym ustawia się takie kody): pomiar ma się włączać dopiero po zgodzie. Stan swojej strony zobaczysz w formularzu wyżej.</p>
+<p>Zwykle nikt tego nie robi celowo. Kod Google albo Facebooka wkleja wykonawca strony albo wtyczka, a okienko ze zgodami ktoś dodaje później i osobno. Jedno z drugim nie jest połączone, więc okienko pyta, a pomiar i tak wychodzi. Poprawka to zwykle jedno ustawienie w narzędziu od zgód albo w Menedżerze tagów Google (panelu, w którym ustawia się takie kody): pomiar ma się włączać dopiero po zgodzie.</p>
+<p>Tutaj zrobisz pełne sprawdzenie swojej strony. Pokazuje, co wychodzi z niej do Google Analytics i do piksela Mety przed kliknięciem, a do tego szybkość, bezpieczeństwo i dostępność. Za darmo, bez rejestracji.</p>
+<form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="pl"><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="url" inputmode="url" placeholder="https://mojaprzychodnia.pl" required maxlength="500" aria-label="Adres strony placówki"><button class="btn" type="submit">Skanuj za darmo</button></form>
 
 <h2 id="prawo">Co mówi prawo i co działo się za granicą</h2>
 <p>W Polsce strona może zapisywać informacje w Twoim urządzeniu albo je z niego odczytywać dopiero po Twojej zgodzie. Wyjątkiem jest to, co konieczne, żeby strona w ogóle działała. Tak stanowi <a href="https://eli.gov.pl/eli/DU/2024/1221/ogl" rel="noopener">art. 399 Prawa komunikacji elektronicznej</a>, które obowiązuje od 10 listopada 2024 r.</p>

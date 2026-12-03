@@ -508,3 +508,6 @@ ul.issues ul.vl li{box-shadow:none}
 .post ul.srclist{font-size:15.5px;line-height:1.5}
 .post ul.srclist li{margin:6px 0;overflow-wrap:anywhere}
 @media (max-width:760px){.gcards{grid-template-columns:1fr}.gstep{padding:18px 16px}.gstep h3>span{width:34px;height:34px;font-size:17px;line-height:34px}}
+/* widok czytelnika (src=czy-google): wynik jak najwyżej – bez akapitu pod tytułem, ciaśniejsze odstępy */
+header+main>.hero.rd:first-child{padding:20px 0 22px}.hero.rd h1{margin-bottom:10px}.hero.rd .share{margin:0;padding:0}.hero.rd+section{padding-top:26px}.hero.rd+section>h2:first-child{margin-top:0}
+@media (max-width:760px){header+main>.hero.rd:first-child{padding:6px 0 16px}.hero.rd h1{font-size:27px;line-height:1.12}.hero.rd+section{padding-top:18px}}

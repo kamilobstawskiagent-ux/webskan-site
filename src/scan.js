@@ -479,11 +479,7 @@ const RD = {
     eyebrow: 'Sprawdzenie strony', wait: (h) => `Sprawdzam ${h}…`, waitBody: 'Otwieramy stronę u siebie, tak jak zwykły odwiedzający, i niczego nie klikamy. Patrzymy tylko, co w tym czasie wychodzi z niej do Google Analytics. Zwykle trwa to około minuty, strona odświeży się sama.',
     full: (h) => `${h} zgłosiła wejście do Google Analytics, zanim cokolwiek kliknęliśmy`, denied: (h) => `${h} wysłała do Google Analytics pomiar z zaznaczeniem, że zgody nie ma`, none: (h) => `${h} nie wysłała pomiaru do Google Analytics przed kliknięciem`, unknown: (h) => `${h}: tego nie udało się sprawdzić`,
     checked: (u, d) => `Sprawdzony adres: ${u} · ${d}`,
-    fullLead: (n) => `Otworzyliśmy tę stronę u siebie i niczego nie kliknęliśmy. W tym czasie strona wysłała do Google Analytics ${n} ${pl(n, 'pełny pomiar', 'pełne pomiary', 'pełnych pomiarów')}, czyli ${pl(n, 'wiadomość', 'wiadomości', 'wiadomości')} o wejściu bez zaznaczenia, że zgody nie ma.`,
     grantedAdd: (k) => ` ${k} z nich ${pl(k, 'miał', 'miały', 'miało')} zaznaczenie „zgoda jest”, choć nikt niczego nie kliknął.`,
-    mixedAdd: (k) => ` Poza tym ${pl(k, 'wyszedł', 'wyszły', 'wyszło')} ${k} ${pl(k, 'pomiar', 'pomiary', 'pomiarów')} z zaznaczeniem, że zgody nie ma.`,
-    deniedLead: (n) => `Otworzyliśmy tę stronę u siebie i niczego nie kliknęliśmy. W tym czasie strona wysłała do Google Analytics ${n} ${pl(n, 'pomiar', 'pomiary', 'pomiarów')}, ale z zaznaczeniem, że zgody nie ma. Według Google takie pomiary idą bez ciasteczek.`,
-    noneLead: 'Otworzyliśmy tę stronę u siebie i niczego nie kliknęliśmy. W tym czasie nie wyszedł z niej żaden pomiar do Google Analytics.',
     noneScript: ' Strona pobiera kod Google (menedżer tagów albo Google Analytics), ale w naszym wejściu nie wysłał on pomiaru przed kliknięciem.',
     unknownLead: 'Strona nie wczytała się u nas do końca albo zablokowała automatyczne wejście, więc nie wiemy, co z niej wychodzi. Sprawdź inną stronę albo wróć do tej jutro.',
     rowsH: 'Co wyszło ze strony przed kliknięciem', ga: 'Google Analytics', meta: 'Piksel Mety (narzędzie reklamowe Facebooka)',
@@ -504,11 +500,7 @@ const RD = {
     eyebrow: 'Site check', wait: (h) => `Checking ${h}…`, waitBody: 'We open the page on our side, the way an ordinary visitor would, and click nothing. We only watch what it sends to Google Analytics in that time. It usually takes about a minute; this page refreshes by itself.',
     full: (h) => `${h} reported the visit to Google Analytics before we clicked anything`, denied: (h) => `${h} sent Google Analytics a hit marked as having no consent`, none: (h) => `${h} sent no hit to Google Analytics before any click`, unknown: (h) => `${h}: we could not check this one`,
     checked: (u, d) => `Address checked: ${u} · ${d}`,
-    fullLead: (n) => `We opened this page on our side and clicked nothing. In that time the site sent Google Analytics ${n} full ${n === 1 ? 'hit' : 'hits'}, that is ${n === 1 ? 'a message' : 'messages'} about the visit without a no-consent mark.`,
     grantedAdd: (k) => ` ${k} of them ${k === 1 ? 'was' : 'were'} marked “consent granted” although nobody clicked anything.`,
-    mixedAdd: (k) => ` In addition, ${k} ${k === 1 ? 'hit' : 'hits'} went out marked as having no consent.`,
-    deniedLead: (n) => `We opened this page on our side and clicked nothing. In that time the site sent Google Analytics ${n} ${n === 1 ? 'hit' : 'hits'}, but marked as having no consent. According to Google, such hits are sent without cookies.`,
-    noneLead: 'We opened this page on our side and clicked nothing. In that time it sent no hit to Google Analytics.',
     noneScript: ' The site loads Google code (Tag Manager or Google Analytics), but in our visit it sent no hit before a click.',
     unknownLead: 'The page did not finish loading on our side or blocked automated visits, so we do not know what leaves it. Check another site or come back to this one tomorrow.',
     rowsH: 'What left the site before any click', ga: 'Google Analytics', meta: 'Meta pixel (Facebook’s advertising tool)',
@@ -540,14 +532,13 @@ function renderReader(job, lang) {
   // pełne = wszystko poza pomiarami z zaznaczeniem odmowy (bez stanu zgody, „zgoda jest”, stary Universal Analytics)
   const all = trk.ga.hits, den = trk.ga.denied || 0, full = all - den, gr = trk.ga.granted || 0, mh = trk.meta?.hits || 0;
   const kind = !all ? 'none' : full ? 'full' : 'denied';
-  const lead = kind === 'none' ? R.noneLead + (trk.scripts?.google ? R.noneScript : '') : kind === 'denied' ? R.deniedLead(den) : R.fullLead(full) + (gr ? R.grantedAdd(gr) : '') + (den ? R.mixedAdd(den) : '');
   const li = (c, badge, name, txt) => `<li class="${c}"><span class="badge ${c === 'low' ? 'good' : 'needs'}">${badge}</span><b>${name}</b><p>${txt}</p></li>`;
-  const rows = li(kind === 'none' ? 'low' : 'medium', kind === 'none' ? R.nothing : kind === 'denied' ? R.bDenied : R.bFull, R.ga, kind === 'none' ? R.gaNone : kind === 'denied' ? R.gaDenied(den) : R.gaFull(full) + (den ? ' ' + R.gaDenied(den) : ''))
+  const rows = li(kind === 'none' ? 'low' : 'medium', kind === 'none' ? R.nothing : kind === 'denied' ? R.bDenied : R.bFull, R.ga, kind === 'none' ? R.gaNone + (trk.scripts?.google ? R.noneScript : '') : kind === 'denied' ? R.gaDenied(den) : R.gaFull(full) + (gr ? R.grantedAdd(gr) : '') + (den ? ' ' + R.gaDenied(den) : ''))
     + li(mh ? 'medium' : 'low', mh ? R.bSent : R.nothing, R.meta, mh ? R.metaSent(mh) : R.metaNone);
   const mean = kind === 'none' ? R.meanNone : kind === 'denied' ? R.meanDenied : R.meanFull;
   const post = RD_POST[lang] ? ` <a href="${RD_POST[lang]}">${R.post}&nbsp;→</a>` : '';
   const meta = mh ? `<p>${R.meanMeta} <a href="${RD_HEALTH[lang]}">${R.healthLink}&nbsp;→</a></p>` : '';
-  return { title: R[kind](job.host), body: `<section class="hero"><p class="eyebrow">${R.eyebrow}</p><h1>${R[kind](h)}</h1><p class="lead">${lead}</p>${checked}</section>
+  return { title: R[kind](job.host), body: `<section class="hero rd"><p class="eyebrow">${R.eyebrow}</p><h1>${R[kind](h)}</h1>${checked}</section>
   <section><h2>${R.rowsH}</h2><ul class="issues">${rows}</ul></section>
   <section><h2>${R.meanH}</h2><p>${mean}${post}</p>${meta}<p class="muted small">${R.limits}</p></section>${tail}` };
 }

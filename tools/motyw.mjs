@@ -132,8 +132,8 @@ export const pages = {
 <div class="shade"></div><div class="shade2"></div>` },
   // wpis „Co Google robi z informacją…” (objaśniający; liczby 353 z 1 426 z research-zdrowie/wpis/nums.json – wpis-google/page.py to sprawdza)
   google: { pre: `<img class="ill" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/google-sortownia.jpg').toString('base64')}"><img class="ill2" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/google-sortownia-tel.jpg').toString('base64')}">`, foot: '<b>web<span>skan</span>.com</b><u> · </u>wyjaśniamy, grudzień 2026', html: `
-<div class="head"><h1>Co Google robi z informacją, że wszedłeś na stronę?</h1><p>To zależy od ustawień właściciela strony i od Twoich. Części z nich z zewnątrz nie sprawdzisz.</p></div>
-<div class="txt"><h1>Co Google robi z informacją,<br>że wszedłeś na stronę?</h1><p>To zależy od ustawień właściciela strony i od Twoich. Części z nich z zewnątrz nie sprawdzisz.</p></div>` },
+<div class="head"><h1>Co Google robi z informacją, że wszedłeś na stronę?</h1><p>Trzy możliwości: liczy odwiedziny, używa danych dla siebie, kieruje do Ciebie reklamy.</p></div>
+<div class="txt"><h1>Co Google robi z informacją,<br>że wszedłeś na stronę?</h1><p>Trzy możliwości: liczy odwiedziny, używa danych dla siebie, kieruje do Ciebie reklamy.</p></div>` },
 };
 if (process.argv[1] && process.argv[1].endsWith('motyw.mjs')) {
   const which = process.argv[2] || 'all', out = process.argv[3] || '.';

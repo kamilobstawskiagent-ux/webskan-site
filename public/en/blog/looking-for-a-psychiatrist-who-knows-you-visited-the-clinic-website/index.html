@@ -77,13 +77,15 @@
 </ol>
 
 <section class="fullbox" id="skan">
-<h2 id="check">Check a clinic's website – free, in a minute</h2>
-<p>The scan opens the home page the same way as in this measurement, without clicking. It shows what went out to Google Analytics and to the Meta pixel in that time. No e-mail, no sign-up.</p>
-<form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="en"><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="url" inputmode="url" placeholder="https://myclinic.com" required maxlength="500" aria-label="Website address"><button class="btn" type="submit">Scan for free</button></form>
+<h2 id="check">Check whether a clinic's website reports your visit</h2>
+<p>Paste the address of a clinic's or practice's website. We open it on our side the same way as in this measurement, click nothing, and show whether in that time it let Google Analytics and Facebook know about the visit. It takes about a minute. No e-mail, no sign-up.</p>
+<form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="en"><input type="hidden" name="src" value="czy-google"><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="url" inputmode="url" placeholder="https://" required maxlength="500" aria-label="Website address"><button class="btn" type="submit">Check</button></form>
 </section>
 
 <h2>Do you run a clinic?</h2>
-<p>Usually nobody does this on purpose. The Google or Facebook code is pasted in by the site's builder or by a plugin, and the consent box is added later and separately. The two are not connected, so the box asks and the measurement goes out anyway. The fix is usually one setting in the consent tool or in Google Tag Manager (the panel where such codes are set up): the measurement should start only after consent. You can see the state of your own site in the form above.</p>
+<p>Usually nobody does this on purpose. The Google or Facebook code is pasted in by the site's builder or by a plugin, and the consent box is added later and separately. The two are not connected, so the box asks and the measurement goes out anyway. The fix is usually one setting in the consent tool or in Google Tag Manager (the panel where such codes are set up): the measurement should start only after consent.</p>
+<p>Here you can run the full check of your own site. It shows what leaves it for Google Analytics and the Meta pixel before any click, plus speed, security and accessibility. Free, no sign-up.</p>
+<form class="scanform" action="/api/scan" method="post"><input type="hidden" name="lang" value="en"><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="url" inputmode="url" placeholder="https://myclinic.com" required maxlength="500" aria-label="Your clinic’s website address"><button class="btn" type="submit">Scan for free</button></form>
 
 <h2 id="law">What the law says and what happened abroad</h2>
 <p>In Poland a website may store information on your device, or read it from there, only after you agree. The exception is what is necessary for the site to work at all. This is <a href="https://eli.gov.pl/eli/DU/2024/1221/ogl" rel="noopener">Article 399 of the Electronic Communications Law</a> (in Polish), in force since 10 November 2024.</p>
