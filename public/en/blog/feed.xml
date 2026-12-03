@@ -6,7 +6,14 @@
 <atom:link href="https://webskan.com/en/blog/feed.xml" rel="self" type="application/rss+xml"/>
 <description>Website health for small businesses and the developers who ship for them: speed, security, SEO, accessibility.</description>
 <language>en</language>
-<lastBuildDate>Wed, 02 Dec 2026 07:00:00 GMT</lastBuildDate>
+<lastBuildDate>Thu, 03 Dec 2026 07:00:00 GMT</lastBuildDate>
+<item>
+<title>Looking for a psychiatrist? One in three Polish mental health clinics tells Google or Facebook you opened its website before you click anything</title>
+<link>https://webskan.com/en/blog/looking-for-a-psychiatrist-who-knows-you-visited-the-clinic-website/</link>
+<guid isPermaLink="true">https://webskan.com/en/blog/looking-for-a-psychiatrist-who-knows-you-visited-the-clinic-website/</guid>
+<pubDate>Thu, 03 Dec 2026 07:00:00 GMT</pubDate>
+<description>We opened the websites of 1,426 Polish hospitals, family doctor clinics, mental health clinics, fertility clinics and online pharmacies. 380 of them let Google or Facebook know about the visit before the visitor clicks anything.</description>
+</item>
 <item>
 <title>723 Polish local government offices do not protect their e-mail address against fakes</title>
 <link>https://webskan.com/en/blog/can-someone-send-email-pretending-to-be-your-local-office/</link>

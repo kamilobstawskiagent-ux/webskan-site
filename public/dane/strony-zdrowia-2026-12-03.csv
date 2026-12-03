@@ -1,0 +1,26 @@
+przekroj,grupa,stron,liczba,procent,opis
+strona główna,wszystkie,1426,380,26.6,pełny pomiar Google Analytics albo piksel Mety przed jakimkolwiek kliknięciem
+strona główna,Poradnie zdrowia psychicznego i leczenia uzależnień,339,110,32.4,jak wyżej
+strona główna,Ośrodki leczenia niepłodności,99,32,32.3,jak wyżej
+strona główna,Apteki internetowe,176,49,27.8,jak wyżej
+strona główna,Przychodnie (lekarz rodzinny),343,86,25.1,jak wyżej
+strona główna,Szpitale,515,117,22.7,jak wyżej
+strona główna,wszystkie,1426,353,24.8,Google Analytics bez dopisku o braku zgody
+strona główna,wszystkie,1426,37,2.6,jedno i drugie
+strona główna,wszystkie,1426,64,4.5,piksel Mety
+strona główna,wszystkie,1426,118,8.3,tylko żądania do Google z dopiskiem o braku zgody albo do usług reklamowych Google
+strona główna,wszystkie,1426,928,65.1,"żadnego pomiaru Google Analytics ani sygnału piksela Mety; w tym strony (24), na których z usługami Google łączył się tylko odtwarzacz YouTube"
+bez okienka zgód,strony z pełnym pomiarem,380,102,26.8,nie wykryliśmy okienka zgód
+podstrona o specjalności,wszystkie,861,244,28.3,adres podstrony w pełnym pomiarze Google Analytics
+podstrona o specjalności,Poradnie zdrowia psychicznego i leczenia uzależnień,203,67,33.0,jak wyżej
+podstrona o specjalności,Ośrodki leczenia niepłodności,85,18,21.2,jak wyżej
+podstrona o specjalności,Apteki internetowe,87,37,42.5,jak wyżej
+podstrona o specjalności,Przychodnie (lekarz rodzinny),160,41,25.6,jak wyżej
+podstrona o specjalności,Szpitale,365,89,24.4,jak wyżej
+po kliknięciu odmowy,"strony, które dawały znać przed kliknięciem",73,69,94.5,po odmowie i ponownym wczytaniu dalej pełny pomiar Google Analytics albo piksel Mety
+po kliknięciu odmowy,"strony, które dawały znać przed kliknięciem",73,4,5.5,po odmowie przestały
+po kliknięciu odmowy,"wszystkie strony, na których kliknięto odmowę",285,73,25.6,"po odmowie pełny pomiar Google Analytics albo piksel Mety (w tym strony, które zaczęły dopiero po odmowie: 4)"
+okienko zgód,strony z pełnym pomiarem,380,195,51.3,okienko bez przycisku odmowy na pierwszym ekranie
+plik cookie,strony z pełnym pomiarem,380,367,96.6,plik cookie narzędzia Google albo Mety zapisany przed kliknięciem
+lista,wszystkie adresy z rejestrów,1623,1426,87.9,"strony, które weszły do wyniku"
+lista,wszystkie adresy z rejestrów,1623,103,6.3,adres nie działa (nazwa nie prowadzi do żadnego serwera)

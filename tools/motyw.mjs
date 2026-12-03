@@ -113,6 +113,11 @@ export const pages = {
 <div class="head"><h1>Zero kliknięć. Google albo Facebook już wie</h1><p>Co trzecia strona poradni zdrowia psychicznego (110 z 339) daje im znać, że na nią wszedłeś, zanim cokolwiek klikniesz.</p></div>
 <div class="txt"><h1>Zero kliknięć. Google albo Facebook już wie</h1><p>Co trzecia strona poradni zdrowia psychicznego (110 z 339) daje im znać, że na nią wszedłeś, zanim cokolwiek klikniesz.</p></div>
 <div class="shade"></div><div class="shade2"></div>` },
+  // wpis EN o stronach zdrowia (tłumaczenie obrazka „zdrowie”; liczby jak wyżej – page_en.py to sprawdza)
+  zdrowie_en: { cls: 'zdrowie', pre: `<img class="ill" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/zdrowie-prog.jpg').toString('base64')}"><img class="ill2" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/zdrowie-prog-tel.jpg').toString('base64')}">`, foot: '<b>web<span>skan</span>.com</b> · 339 clinic websites, 3 Dec 2026', html: `
+<div class="head"><h1>Zero clicks.<br>Google or Facebook already knows</h1><p>One in three mental health clinic websites in Poland (110 of 339) lets them know you opened it before you click anything.</p></div>
+<div class="txt"><h1>Zero clicks. Google or Facebook already knows</h1><p>One in three mental health clinic websites in Poland (110 of 339) lets them know you opened it before you click anything.</p></div>
+<div class="shade"></div><div class="shade2"></div>` },
 };
 if (process.argv[1] && process.argv[1].endsWith('motyw.mjs')) {
   const which = process.argv[2] || 'all', out = process.argv[3] || '.';

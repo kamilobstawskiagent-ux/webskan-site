@@ -1,0 +1,26 @@
+section,group,sites,count,percent,description
+home page,all,1426,380,26.6,full Google Analytics measurement or the Meta pixel before any click
+home page,Mental health and addiction clinics,339,110,32.4,as above
+home page,Fertility clinics,99,32,32.3,as above
+home page,Online pharmacies,176,49,27.8,as above
+home page,Family doctor clinics,343,86,25.1,as above
+home page,Hospitals,515,117,22.7,as above
+home page,all,1426,353,24.8,Google Analytics without the no-consent note
+home page,all,1426,37,2.6,both
+home page,all,1426,64,4.5,Meta pixel
+home page,all,1426,118,8.3,only requests to Google carrying the no-consent note or to Google advertising services
+home page,all,1426,928,65.1,no Google Analytics measurement and no Meta pixel signal; includes sites (24) where only an embedded YouTube player connected to Google services
+no consent box,sites with full measurement,380,102,26.8,we detected no consent box
+specialty subpage,all,861,244,28.3,address of the subpage in a full Google Analytics measurement
+specialty subpage,Mental health and addiction clinics,203,67,33.0,as above
+specialty subpage,Fertility clinics,85,18,21.2,as above
+specialty subpage,Online pharmacies,87,37,42.5,as above
+specialty subpage,Family doctor clinics,160,41,25.6,as above
+specialty subpage,Hospitals,365,89,24.4,as above
+after clicking reject,sites that sent the signal before the click,73,69,94.5,after rejecting and reloading still a full Google Analytics measurement or the Meta pixel
+after clicking reject,sites that sent the signal before the click,73,4,5.5,stopped after rejecting
+after clicking reject,all sites where reject was clicked,285,73,25.6,after rejecting a full Google Analytics measurement or the Meta pixel (including sites that started only after rejecting: 4)
+consent box,sites with full measurement,380,195,51.3,consent box without a reject button on the first screen
+cookie,sites with full measurement,380,367,96.6,a Google or Meta cookie saved before any click
+list,all addresses from the registers,1623,1426,87.9,sites that entered the result
+list,all addresses from the registers,1623,103,6.3,address does not work (the name leads to no server)
