@@ -65,16 +65,16 @@ body.tel.k-zdrowie .head{display:block;position:absolute;z-index:2;left:44px;rig
 body.tel.k-zdrowie .head h1{font-size:68px}body.tel.k-zdrowie .head p{margin-top:16px;font-size:30px;line-height:1.28}
 body.tel.k-zdrowie .foot{font-size:27px;bottom:24px}
 
-/* facebook (4.12): ilustracja od Kamila (Grok, scena „but z wystawy na tablicy reklamowej”), tylko plik poziomy; wersja na telefon to ten sam plik przycięty do sceny */
+/* facebook (4.12): ilustracja od Kamila (Grok, scena „but z wystawy na tablicy reklamowej”), plik poziomy + pionowy (pionowy doszedł 4.12 00:40) */
 .k-facebook{background:#143642}
 .k-facebook .ill{position:absolute;left:0;top:auto;bottom:-78px;width:1200px;height:auto}
 .k-facebook .txt{top:112px;width:1072px}.k-facebook .txt h1{font-size:54px;line-height:1.02;letter-spacing:-1.8px}.k-facebook .txt p{font-size:25px;line-height:1.3;margin-top:12px}
 .k-facebook .foot{z-index:2;left:auto;right:64px;bottom:auto;top:52px;font-size:21px;color:#EAF2F1}
 .k-facebook .head{display:none}.k-facebook .foot u{text-decoration:none}body:not(.tel).k-facebook .foot b,body:not(.tel).k-facebook .foot u{display:none}
 .k-facebook .shade{position:absolute;left:0;right:0;top:0;height:120px;background:linear-gradient(#143642 30%,rgba(20,54,66,0))}
-body.tel.k-facebook .ill{left:-22px;bottom:44px;width:1024px}
+body.tel.k-facebook .ill{display:none}body.tel.k-facebook .ill2{display:block;position:absolute;left:0;top:0;width:800px}
 .k-facebook .logo,.k-facebook .txt{z-index:2}
-body.tel.k-facebook .shade{top:340px;height:160px;background:linear-gradient(#143642 35%,rgba(20,54,66,0))}
+body.tel.k-facebook .shade{display:none}
 body.tel.k-facebook .txt{display:none}
 body.tel.k-facebook .head{display:block;position:absolute;z-index:2;left:40px;right:40px;top:150px;text-align:center}
 body.tel.k-facebook .head h1{font-size:72px;line-height:1}body.tel.k-facebook .head p{margin-top:22px;font-size:32px;line-height:1.28}
@@ -154,11 +154,11 @@ export const pages = {
 <div class="head"><h1>What does Google do with the information that you visited a website?</h1><p>Three possibilities: it counts visits, uses the data for itself, targets ads at you.</p></div>
 <div class="txt"><h1>What does Google do with the information<br>that you visited a website?</h1><p>Three possibilities: it counts visits, uses the data for itself, targets ads at you.</p></div>` },
   // wpis „Co Facebook robi z informacją…” (objaśniający, bez liczb na obrazku)
-  facebook: { pre: `<img class="ill" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/facebook-but.jpg').toString('base64')}">`, foot: '<b>web<span>skan</span>.com</b><u> · </u>wyjaśniamy, grudzień 2026', html: `
+  facebook: { pre: `<img class="ill" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/facebook-but.jpg').toString('base64')}"><img class="ill2" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/facebook-but-tel.jpg').toString('base64')}">`, foot: '<b>web<span>skan</span>.com</b><u> · </u>wyjaśniamy, grudzień 2026', html: `
 <div class="shade"></div><div class="head"><h1>Co Facebook robi z informacją, że wszedłeś na stronę?</h1><p>Jego narzędzie służy reklamom. To, co oglądałeś, może wrócić do Ciebie w reklamie.</p></div>
 <div class="txt"><h1>Co Facebook robi z informacją,<br>że wszedłeś na stronę?</h1><p>Jego narzędzie służy reklamom. To, co oglądałeś, może wrócić do Ciebie w reklamie.</p></div>` },
   // wpis EN o Facebooku (tłumaczenie 1:1 obrazka „facebook”)
-  facebook_en: { cls: 'facebook', pre: `<img class="ill" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/facebook-but.jpg').toString('base64')}">`, foot: '<b>web<span>skan</span>.com</b><u> · </u>explainer, December 2026', html: `
+  facebook_en: { cls: 'facebook', pre: `<img class="ill" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/facebook-but.jpg').toString('base64')}"><img class="ill2" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/facebook-but-tel.jpg').toString('base64')}">`, foot: '<b>web<span>skan</span>.com</b><u> · </u>explainer, December 2026', html: `
 <div class="shade"></div><div class="head"><h1>What does Facebook do with the information that you visited a website?</h1><p>Its tool is built for advertising. What you looked at can come back to you in an ad.</p></div>
 <div class="txt"><h1>What does Facebook do with the information<br>that you visited a website?</h1><p>Its tool is built for advertising. What you looked at can come back to you in an ad.</p></div>` },
 };
