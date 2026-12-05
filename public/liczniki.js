@@ -11,6 +11,7 @@
       var k = Math.min(1, (t - t0) / dur);
       v.textContent = Math.round(end * (1 - Math.pow(1 - k, 3)));
       if (k < 1) requestAnimationFrame(f);
+      else { v.removeAttribute('aria-hidden'); var h = el.querySelector('.cv-sr'); if (h) h.remove(); }
     }
     requestAnimationFrame(f);
   }
@@ -24,7 +25,12 @@
   }, { threshold: 0.15 });
   all.forEach(function (g) {
     g.classList.add('wait');
-    g.querySelectorAll('.cn .cv').forEach(function (n) { n.textContent = '0'; });
+    g.querySelectorAll('.cn .cv').forEach(function (n) {
+      // Czytnik ekranu i roboty mają dostać wynik, nie chwilowe zero: wynik zostaje w ukrytym wizualnie elemencie do końca odliczania.
+      var h = document.createElement('span'); h.className = 'cv-sr'; h.textContent = n.textContent;
+      h.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap';
+      n.parentNode.insertBefore(h, n); n.setAttribute('aria-hidden', 'true'); n.textContent = '0';
+    });
     io.observe(g);
   });
 })();
