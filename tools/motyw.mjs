@@ -80,6 +80,27 @@ body.tel.k-facebook .head{display:block;position:absolute;z-index:2;left:40px;ri
 body.tel.k-facebook .head h1{font-size:72px;line-height:1}body.tel.k-facebook .head p{margin-top:22px;font-size:32px;line-height:1.28}
 body.tel.k-facebook .logo{display:flex;left:50%;transform:translateX(-50%)}
 body.tel.k-facebook .foot{left:0;right:0;top:auto;bottom:26px;text-align:center;font-size:27px}
+/* platformy (5.12): tło z Groka (trzy sklepy bez kopert); koperty rysuje kod w proporcji do procentów (1 koperta ≈ 5 % sklepów: 11 / 7 / 3) */
+.k-platformy{background:#153B44}
+.k-platformy .ill{position:absolute;left:75px;top:44px;width:1050px;height:auto;-webkit-mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent)}
+.k-platformy .band{position:absolute;left:0;right:0;bottom:0;height:72px;background:#14353C;z-index:1}
+.k-platformy .logo,.k-platformy .txt,.k-platformy .head,.k-platformy .lab,.k-platformy .env{z-index:2}
+.k-platformy .txt{left:auto;right:56px;top:36px;width:760px;text-align:right}.k-platformy .txt h1{font-size:46px;line-height:1.02;letter-spacing:-1.5px}.k-platformy .txt p{font-size:22px;line-height:1.28;margin-top:10px}
+.k-platformy .head{display:none}
+.k-platformy .foot{display:none}
+.k-platformy .lab{position:absolute;bottom:14px;width:290px;margin-left:-145px;text-align:center;font:600 21px/1 Plex;color:#EAF2F1;white-space:nowrap}.k-platformy .lab b{font:800 40px/1 Bricolage;color:#E9B949;margin-left:10px;letter-spacing:-1px}
+.k-platformy .l1{left:404px}.k-platformy .l2{left:673px}.k-platformy .l3{left:940px}
+.k-platformy .env{position:absolute;left:0;top:0}.k-platformy .env.t{display:none}
+body.tel.k-platformy .env.o{display:none}body.tel.k-platformy .env.t{display:block}
+body.tel.k-platformy .ill{display:none}body.tel.k-platformy .ill2{display:block;position:absolute;left:0;top:-85px;width:800px}
+body.tel.k-platformy{background:#1B3C45}body.tel.k-platformy .band{height:128px;background:#22393E}
+body.tel.k-platformy .txt{display:none}
+body.tel.k-platformy .head{display:block;position:absolute;left:30px;right:30px;top:104px;text-align:center}
+body.tel.k-platformy .head h1{font-size:50px;line-height:1;white-space:nowrap}body.tel.k-platformy .head p{margin-top:12px;font-size:25px;line-height:1.26}
+body.tel.k-platformy .logo{display:flex;left:50%;transform:translateX(-50%)}
+body.tel.k-platformy .foot{display:block;z-index:2;left:0;right:0;top:auto;bottom:10px;text-align:center;font-size:20px}
+body.tel.k-platformy .lab{bottom:42px;width:250px;margin-left:-125px;font-size:21px;line-height:1.1}body.tel.k-platformy .lab b{display:block;font-size:46px;margin:5px 0 0}
+body.tel.k-platformy .l1{left:237px}body.tel.k-platformy .l2{left:456px}body.tel.k-platformy .l3{left:673px}
 /* google (3.12 noc): ilustracja od Kamila (Grok, scena „sortownia”) jako tło; wolne miejsce jest u góry, więc napis idzie szerokim pasem */
 .k-google{background:#144450}
 .k-google .txt{top:112px;width:1072px}.k-google .txt h1{font-size:54px;line-height:1.02;letter-spacing:-1.8px}.k-google .txt p{font-size:25px;line-height:1.3;margin-top:12px}
@@ -95,7 +116,18 @@ body.tel.k-google .foot{left:0;right:0;top:auto;bottom:26px;text-align:center;fo
 const logo = `<div class="logo"><i></i><div>web<span>skan</span></div></div>`;
 const mug = `<svg viewBox="0 0 120 100" width="120" height="100"><rect x="22" y="18" width="56" height="66" rx="8" fill="#0E3B43"/><path d="M78 34h10a14 14 0 0 1 0 28H78" fill="none" stroke="#0E3B43" stroke-width="9"/><rect x="34" y="38" width="32" height="6" rx="3" fill="#E9B949"/></svg>`;
 const heart = `<svg viewBox="0 0 120 100" width="120" height="100"><circle cx="60" cy="50" r="38" fill="#0E3B43"/><path d="M44 42a9 9 0 0 1 16-5a9 9 0 0 1 16 5c0 12-16 22-16 22s-16-10-16-22z" fill="#E9B949"/></svg>`;
-export const pages = {
+export // koperty nad dachami sklepów (motyw „platformy”): n kopert nad punktem (cx, baseY), układane od dołu po `cols` w rzędzie; stałe przesunięcia zamiast losu, żeby obrazek był powtarzalny
+function koperty(cls, shops, baseY, w, cols, dx, dy) {
+  const h = Math.round(w * 0.68), jit = [[-3, -9], [4, 7], [-5, 12], [2, -6], [5, 10], [-2, -12], [3, 5], [-4, 8], [1, -7], [-3, 11], [4, -5]];
+  let s = `<svg class="env ${cls}" width="${cls === 'o' ? 1200 : 800}" height="${cls === 'o' ? 630 : 1000}" xmlns="http://www.w3.org/2000/svg">`;
+  for (const [cx, n] of shops) for (let i = 0; i < n; i++) {
+    const row = Math.floor(i / cols), inRow = Math.min(cols, n - row * cols), col = i % cols, [jx, rot] = jit[i % jit.length];
+    const x = cx + (col - (inRow - 1) / 2) * dx + jx + (row % 2 ? dx * 0.18 : 0), y = baseY - h - row * dy + (col % 2 ? -dy * 0.22 : 0);
+    s += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot})"><rect x="${-w / 2}" y="0" width="${w}" height="${h}" rx="3" fill="#E9B949"/><path d="M${-w / 2 + 1} 1.5 L0 ${h * 0.56} L${w / 2 - 1} 1.5" fill="none" stroke="#B9882A" stroke-width="2.2" stroke-linejoin="round"/></g>`;
+  }
+  return s + '</svg>';
+}
+const pages = {
   // wpis /blog/czy-ktos-moze-wyslac-maila-udajac-twoj-urzad/
   urzedy: { foot: 'webskan.com · 2 746 urzędów, 30.11.2026', html: `
 <div class="txt"><h1>Ten e‑mail nie jest z urzędu</h1><p>Adres nadawcy zgadza się co do litery. Co czwarty urząd w Polsce nie każe zatrzymywać takich podróbek.</p></div>
@@ -145,6 +177,12 @@ export const pages = {
 <div class="head"><h1>Zero clicks.<br>Google or Facebook already knows</h1><p>One in three mental health clinic websites in Poland (110 of 339) lets them know you opened it before you click anything.</p></div>
 <div class="txt"><h1>Zero clicks. Google or Facebook already knows</h1><p>One in three mental health clinic websites in Poland (110 of 339) lets them know you opened it before you click anything.</p></div>
 <div class="shade"></div><div class="shade2"></div>` },
+  // wpis o platformach sklepowych (liczby 54/34/14 z research-platformy/wpis/nums.json – wpis/page.py to sprawdza; koperty: 1 ≈ 5 % sklepów)
+  platformy: { pre: `<img class="ill" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/platformy-sklepy.jpg').toString('base64')}"><img class="ill2" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/platformy-sklepy-tel.jpg').toString('base64')}">`, foot: '<b>web<span>skan</span>.com</b> · pomiar 27.11.2026', html: `
+<div class="band"></div><div class="head"><h1>Zanim klient cokolwiek kliknie</h1><p>W naszej próbie tyle sklepów zgłosiło wizytę do Google<br>bez znaku o zgodzie albo do Facebooka.</p></div>
+<div class="txt"><h1>Zanim klient cokolwiek kliknie</h1><p>W naszej próbie tyle sklepów zgłosiło wizytę do Google bez znaku o zgodzie<br>albo do Facebooka. Pomiar 27.11.2026.</p></div>
+${koperty('o', [[404, 11], [673, 7], [940, 3]], 272, 34, 4, 40, 30)}${koperty('t', [[237, 11], [456, 7], [673, 3]], 572, 44, 3, 58, 46)}
+<div class="lab l1">PrestaShop<b>54 %</b></div><div class="lab l2">WooCommerce<b>34 %</b></div><div class="lab l3">Shopify<b>14 %</b></div>` },
   // wpis „Co Google robi z informacją…” (objaśniający; liczby 353 z 1 426 z research-zdrowie/wpis/nums.json – wpis-google/page.py to sprawdza)
   google: { pre: `<img class="ill" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/google-sortownia.jpg').toString('base64')}"><img class="ill2" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/google-sortownia-tel.jpg').toString('base64')}">`, foot: '<b>web<span>skan</span>.com</b><u> · </u>wyjaśniamy, grudzień 2026', html: `
 <div class="head"><h1>Co Google robi z informacją, że wszedłeś na stronę?</h1><p>Trzy możliwości: liczy odwiedziny, używa danych dla siebie, kieruje do Ciebie reklamy.</p></div>

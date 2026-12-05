@@ -118,6 +118,7 @@ export function measureInPage(segs) {
     // przyległe celowo (wspólna ramka: border-collapse, ujemny margines, segmenty) – pomijamy, gdy oba mają ramkę i gap ≤ 0
     const joined = gap <= 1 && (parseFloat(es.borderTopWidth) > 0 || ownBg(e)) && (parseFloat(ns.borderTopWidth) > 0 || ownBg(n)) && boxy(n) && (es.borderRadius === '0px' || ns.borderRadius === '0px' || parseFloat(ns.marginTop) < 0 || parseFloat(ns.marginLeft) < 0);
     if (joined) continue;
+    if (e.parentElement.getAttribute('role') === 'img') continue; // segmenty jednego wykresu (słupek skumulowany, rodzic role=img): odstęp 2 px między wypełnieniami jest celowy (5.12)
     if (gap < 8) { const k = path(e) + '|' + sel(n); if (seen.has(k)) continue; seen.add(k); add(gap < 3 ? 'error' : 'warn', 'D2', path(e), `${Math.round(gap)} px odstępu (${dir}) między „${txt(e)}” a ${sel(n)} „${txt(n)}” (min. 8)`, a.top + sy); }
   }
   // E: tekst przy krawędzi ekranu
