@@ -17,23 +17,85 @@ EN=[
  dict(u='/en/research/small-polish-online-shops/',t='Small Polish online shops in numbers',v='80%',c='of shops show their main content on a phone only after more than 4 seconds',d='One of thirteen measurements. The summary also covers security settings, updates, e-mail and SEO basics, with a chart and method.',topic='Online shops',n='up to 565 shops',date='November 2026',hn='526 shops',hdate='27 Nov 2026',k='shops speed security updates e-mail seo poland wordpress php dmarc'),
  dict(u='/en/research/',t='WordPress plugin and theme vulnerabilities in numbers',v='44%',c='of plugin vulnerabilities can be exploited without an account and without another person taking part',d='A recount of the public vulnerability register over 12 months: 5,225 of 11,932 plugin vulnerabilities. Also: how many were added and how many have a fix.',topic='WordPress',n='11,932 plugin vulnerabilities',date='23 Nov 2026',k='wordpress security plugins themes register vulnerabilities'),
 ]
-def card(r,L):
-    e=html.escape
-    lang=f'<span class="rlang">{e(r["lang"])}</span>' if r.get('lang') else ''
-    hl=f' hreflang="{r["hl"]}"' if r.get('hl') else ''
-    k=' '.join([r['t'],r['topic'],r['c'],r['d'],r['k']]).lower()
-    lab=L
-    return (f'<li data-k="{e(k)}"><a class="rcard" href="{r["u"]}"{hl}>'
-      f'<span class="rres"><b>{e(r["v"]).replace(" %","&nbsp;%").replace(" na ","&nbsp;na&nbsp;").replace(" in ","&nbsp;in&nbsp;")}</b><span>{e(r["c"])}</span></span>'
-      f'<span class="rbody"><span class="rt">{e(r["t"])}</span><span class="rd">{e(r["d"])}</span>'
-      f'<span class="rmeta"><span>{e(r["topic"])}</span><span>{lab[0]}: {e(r["n"]).replace(" ","&nbsp;")}</span><span>{lab[1]}: {e(r["date"]).replace(" ","&nbsp;")}</span>{lang}</span></span>'
-      f'<span class="rgo" aria-hidden="true">→</span></a></li>')
-JS='<script src="/lista.js" defer></script>'   # zewnętrzny plik: CSP (script-src self) blokuje skrypty wpisane w HTML – 2.12 wyszukiwarka nie działała
-for path,rows,L in (('badania/lista/index.html',PL,('próba','pomiar')),('en/research/list/index.html',EN,('sample','measured'))):
+# ---------- 5.12.2026 (Kamil 09:04, 09:05): strona główna = tarcza N w kształcie logo, lista badań = mozaika F ----------
+# Kolor kresek zależy od miejsca na skali 0–100, a nie od wyniku: im wyższy wynik, tym dalej w stronę koloru krytycznego
+# (wcześniej każda tarcza kończyła się tą samą ochrą – uwaga Kamila „teraz jest chyba zawsze tak samo”).
+import math
+e=html.escape
+nb=lambda x:e(x).replace(' ','&nbsp;')
+tx=lambda x:re.sub(r'(\d) (?=[a-ząćęłńóśźż])',r'\1&nbsp;',re.sub(r'(?<![^\s(])([aiouwzAIOUWZ]) ',r'\1&nbsp;',e(x))).replace('e-mail','<span class="nw">e-mail</span>')
+num=lambda r:int(re.match(r'\d+',r['v']).group())
+SCALE=((0,'#58CFC2'),(.35,'#E9B949'),(.68,'#F0883E'),(1,'#E5484D'))
+def crit(t):
+    t=max(0,min(1,t))
+    for (t0,c0),(t1,c1) in zip(SCALE,SCALE[1:]):
+        if t<=t1:
+            k=(t-t0)/(t1-t0)
+            return '#'+''.join(f'{round(int(c0[i:i+2],16)+(int(c1[i:i+2],16)-int(c0[i:i+2],16))*k):02x}' for i in (1,3,5))
+def cn(p,cls='',end=False):
+    st=f' style="color:{crit((p-1)/99)}"' if end else ''
+    return f'<b class="cn {cls}" data-n="{p}"><span class="cv">{p}</span><span class="pc"{st}>%</span></b>'
+ARROW='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M9 6h9v9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+LOGO=('<svg class="lg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#092B31"/>'
+      '<rect x="14" y="14" width="36" height="36" rx="9" fill="none" stroke="#E9B949" stroke-width="5"/>'
+      '<path d="M23 32h18" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>')
+# Czasownik w znaczniku zgodny z metodą: rejestr luk przeliczyliśmy, nie skanowaliśmy.
+COUNTED={'/badania/#rejestr','/en/research/'}
+def mark(r,L):
+    return (f'<span class="zs dk">{LOGO}<span class="zs-b"><b>{L["counted"] if r["u"] in COUNTED else L["scanned"]}</b>'
+            f'<i>{nb(r.get("hn",r["n"]))} · {nb(r.get("hdate",r["date"]))}</i></span></span>')
+def squircle(p,S=200,pad=10,R=46,ln=13,n=100):
+    """100 kresek po obwodzie ramki z logo, od środka górnej krawędzi zgodnie z zegarem. 1 kreska = 1 %."""
+    a=S-2*pad-2*R; q=math.pi*R/2; lo,hi=pad,S-pad
+    segs=[('L',(S/2,lo),(1,0),(0,-1),a/2),('A',(hi-R,lo+R),-90,None,q),('L',(hi,lo+R),(0,1),(1,0),a),('A',(hi-R,hi-R),0,None,q),
+          ('L',(hi-R,hi),(-1,0),(0,1),a),('A',(lo+R,hi-R),90,None,q),('L',(lo,hi-R),(0,-1),(-1,0),a),('A',(lo+R,lo+R),180,None,q),
+          ('L',(lo+R,lo),(1,0),(0,-1),a/2)]
+    P=4*a+4*q; out=[]
+    for i in range(n):
+        s=(i+.5)*P/n
+        for kind,o,d,nrm,Ln in segs:
+            if s<=Ln+1e-9: break
+            s-=Ln
+        if kind=='L':
+            x,y,nx,ny=o[0]+d[0]*s,o[1]+d[1]*s,nrm[0],nrm[1]
+        else:
+            th=math.radians(d+90*s/Ln); nx,ny=math.cos(th),math.sin(th); x,y=o[0]+R*nx,o[1]+R*ny
+        on=i<p
+        st=f' style="--c:{crit(i/(n-1))};--i:{i}"' if on else ''
+        out.append(f'<line class="sk{" on" if on else ""}" x1="{x:.1f}" y1="{y:.1f}" x2="{x-nx*ln:.1f}" y2="{y-ny*ln:.1f}"{st}/>')
+    return f'<svg class="sq" viewBox="0 0 {S} {S}" aria-hidden="true">{"".join(out)}</svg>'
+def ring(p,n=100,r1=80,r2=97,size=200):
+    """Pierścień z kresek w dużym kaflu mozaiki: 1 kreska = 1 %, ta sama skala koloru co tarcza na stronie głównej."""
+    c=size/2; out=[]
+    for i in range(n):
+        a=math.radians(i*360/n-90); on=i<p
+        st=f' style="--c:{crit(i/(n-1))};--i:{i}"' if on else ''
+        out.append(f'<line class="tk{" on" if on else ""}" x1="{c+r1*math.cos(a):.1f}" y1="{c+r1*math.sin(a):.1f}" x2="{c+r2*math.cos(a):.1f}" y2="{c+r2*math.sin(a):.1f}"{st}/>')
+    return f'<svg class="tks" viewBox="0 0 {size} {size}" stroke-width="2.4" aria-hidden="true">{"".join(out)}</svg>'
+SKINS=(('s-och',''),('s-pale',''),('s-white','w2'),('s-teal','w2'),('s-cream','w2'))
+def bento(rows,L):
+    out=[]
+    for i,r in enumerate(rows):
+        p=num(r); k=e(' '.join([r['t'],r['topic'],r['c'],r['d'],r['k']]).lower())
+        hl=f' hreflang="{r["hl"]}"' if r.get('hl') else ''
+        m=f'<span class="bn-m"><span>{L[0]}: {nb(r["n"])}</span><span>{L[1]}: {nb(r["date"])}</span></span>'
+        if i==0:
+            out.append(f'<li class="bh" data-k="{k}"><a class="bn bn-h" href="{r["u"]}"{hl} data-g>'
+                f'<span class="bn-ring">{ring(p)}</span><span class="bn-k">{L[2]} · {e(r["topic"])}</span>'
+                f'{cn(p,"bn-n",True)}<span class="bn-c">{tx(r["c"])}</span>{m}'
+                f'<span class="bn-f"><span class="bn-t">{tx(r["t"])}</span><span class="bn-go">{ARROW}</span></span></a></li>')
+        else:
+            sk,w=SKINS[(i-1)%len(SKINS)]
+            out.append(f'<li{f" class=\"{w}\"" if w else ""} data-k="{k}"><a class="bn {sk}" href="{r["u"]}"{hl} data-g style="--p:{p}"><i class="lvl" aria-hidden="true"></i>'
+                f'<span class="bn-k">{e(r["topic"])}</span><span class="bn-t">{tx(r["t"])}</span>{cn(p,"bn-n")}'
+                f'<span class="bn-c">{tx(r["c"])}</span>{m}<span class="bn-go">{ARROW}</span></a></li>')
+    return '<ol class="bento" id="rs-l">\n'+'\n'.join(out)+'\n</ol>'
+JS='<script src="/lista.js" defer></script>\n<script src="/liczniki.js" defer></script>'   # zewnętrzny plik: CSP (script-src self) blokuje skrypty wpisane w HTML – 2.12 wyszukiwarka nie działała
+for path,rows,L in (('badania/lista/index.html',PL,('próba','pomiar','Najnowsze badanie')),('en/research/list/index.html',EN,('sample','measured','Latest study'))):
     p=os.path.join(SITE,path); s=open(p).read()
-    new='<ol class="rlist" id="rs-l">\n'+'\n'.join(card(r,L) for r in rows)+'\n</ol>'
-    s,n1=re.subn(r'(<table class="sum why plain" id="rs-t">.*?</table>|<ol class="rlist" id="rs-l">.*?</ol>)',lambda m:new,s,flags=re.S)
-    s,n2=re.subn(r'<script>\(function\(\)\{var q=document.getElementById\(\'rs-q\'\).*?</script>|<script src="/lista.js" defer></script>',lambda m:JS,s,flags=re.S)
+    new=bento(rows,L)
+    s,n1=re.subn(r'(<table class="sum why plain" id="rs-t">.*?</table>|<ol class="(?:rlist|bento)" id="rs-l">.*?</ol>)',lambda m:new,s,flags=re.S)
+    s,n2=re.subn(r'<script>\(function\(\)\{var q=document.getElementById\(\'rs-q\'\).*?</script>|<script src="/lista.js" defer></script>(?:\n<script src="/liczniki.js" defer></script>)?',lambda m:JS,s,flags=re.S)
     import json
     items=[{"@type":"ListItem","position":i+1,"name":r['t']+(f" ({r['lang']})" if r.get('lang') else ''),"url":"https://webskan.com"+r['u']} for i,r in enumerate(rows)]
     s,n3=re.subn(r'"itemListElement": \[.*?\]\}\}</script>',lambda m:'"itemListElement": '+json.dumps(items,ensure_ascii=False)+'}}</script>',s,flags=re.S); assert n3==1
@@ -44,22 +106,17 @@ print('ok')
 # 2.12 14:07 (Kamil): strona główna pokazuje badania jako karuzelę – po jednym kafelku z każdego badania (te same słowniki co listy)
 # + wyraźny przycisk do listy. Sekcja między <section id="pomiary"|"research"> a </section>; style .rcar* w v5.css, strzałki w /karuzela.js.
 def tile(r,L):
-    e=html.escape; nb=lambda x:e(x).replace(' ','&nbsp;')
-    # bez wiszących spójników i liczb oderwanych od jednostki
-    tx=lambda x:re.sub(r'(\d) (?=[a-ząćęłńóśźż])',r'\1&nbsp;',re.sub(r'(?<![^\s(])([aiouwzAIOUWZ]) ',r'\1&nbsp;',e(x))).replace('e-mail','<span class="nw">e-mail</span>')
-    v=e(r['v']).replace(' %','&nbsp;%').replace(' na ','&nbsp;na&nbsp;').replace(' in ','&nbsp;in&nbsp;')
-    return (f'    <li><a class="rc" href="{r["u"]}" draggable="false">'
-      f'<span class="rc-k">{e(r["topic"])}</span>'
-      f'<b class="rc-n">{v}</b><span class="rc-c">{tx(r["c"])}</span>'
-      f'<span class="rc-t">{tx(r["t"])}</span>'
-      f'<span class="rc-m"><span>{L["n"]}: {nb(r.get("hn",r["n"]))}</span><span>{L["d"]}: {nb(r.get("hdate",r["date"]))}</span></span>'
-      f'<span class="rc-go">{L["go"]}<i aria-hidden="true">→</i></span></a></li>')
+    p=num(r)
+    return (f'    <li><a class="rc gN" href="{r["u"]}" draggable="false" data-g><span class="rc-k">{e(r["topic"])}</span>'
+      f'<span class="gN-g">{squircle(p)}<span class="gN-c">{cn(p,"gN-n",True)}<i class="gN-l" aria-hidden="true"></i></span></span>'
+      f'<span class="rc-c">{tx(r["c"])}</span><span class="rc-t">{tx(r["t"])}</span>'
+      f'{mark(r,L)}<span class="rc-go">{L["go"]}<i aria-hidden="true">→</i></span></a></li>')
 HOME=(
- ('index.html','pomiary',PL,dict(n='próba',d='pomiar',go='Czytaj badanie',h='Nasze badania',
+ ('index.html','pomiary',PL,dict(scanned='Zeskanowane przez Webskan',counted='Policzone przez Webskan',go='Czytaj badanie',h='Nasze badania',
    sub='Sami mierzymy polskie sklepy, urzędy, strony placówek zdrowia i&nbsp;oprogramowanie stron. Każde badanie ma próbę, datę pomiaru i opis&nbsp;metody.',
    aria='Badania Webskan',prev='Poprzednie badanie',next='Następne badanie',all='Wszystkie badania',list='/badania/lista/',
    scan='Sprawdź swoją stronę',scanh='#skan',tools='Przydatne narzędzia',toolsh='/narzedzia/')),
- ('en/index.html','research',EN,dict(n='sample',d='measured',go='Read the study',h='Our research',
+ ('en/index.html','research',EN,dict(scanned='Scanned by Webskan',counted='Counted by Webskan',go='Read the study',h='Our research',
    sub='We run our own measurements of Polish online shops, public offices, health websites and website software. Every study has a sample, a measurement date and a&nbsp;method.',
    aria='Webskan research',prev='Previous study',next='Next study',all='All studies',list='/en/research/list/',
    scan='Check your own site',scanh='#scan',tools='Useful tools',toolsh='/en/tools/')),
@@ -69,14 +126,16 @@ for path,sid,rows,L in HOME:
     sec=(f'<section id="{sid}"><div class="w">\n'
       f'  <div class="rcar-head"><div><h2>{L["h"]}</h2>\n  <p class="sub">{L["sub"]}</p></div>\n'
       f'  <a class="rcar-all" href="{L["list"]}">{L["all"]}&nbsp;({len(rows)})<i aria-hidden="true">→</i></a></div>\n'
-      f'  <div class="rcar" data-rv>\n  <ul class="rcar-track" tabindex="0" aria-label="{L["aria"]}">\n'+'\n'.join(tile(r,L) for r in rows)+'\n  </ul>\n'
+      f'  <div class="rscene" data-rv><div class="rcar">\n  <ul class="rcar-track" tabindex="0" aria-label="{L["aria"]}">\n'+'\n'.join(tile(r,L) for r in rows)+'\n  </ul>\n'
       f'  <div class="rcar-nav" hidden><div class="rcar-dots" aria-hidden="true"></div>'
       f'<div class="rcar-btns"><button type="button" class="rcar-b" data-d="-1" aria-label="{L["prev"]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
-      f'<button type="button" class="rcar-b" data-d="1" aria-label="{L["next"]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>\n  </div>\n'
+      f'<button type="button" class="rcar-b" data-d="1" aria-label="{L["next"]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>\n  </div></div>\n'
       f'  <p class="stakes-cta"><a class="btn" href="{L["scanh"]}">{L["scan"]}</a><a class="rcar-more" href="{L["toolsh"]}">{L["tools"]}<i aria-hidden="true">→</i></a></p>\n'
       f'</div></section>')
     s,n=re.subn(r'<section id="'+sid+r'">.*?</section>',lambda m:sec,s,count=1,flags=re.S); assert n==1,path
     if '/karuzela.js' not in s:
         s,n=re.subn(r'(<script src="/v5\.js" defer></script>)',r'\1\n<script src="/karuzela.js" defer></script>',s,count=1); assert n==1,path
+    if '/liczniki.js' not in s:
+        s,n=re.subn(r'(<script src="/karuzela\.js" defer></script>)',r'\1\n<script src="/liczniki.js" defer></script>',s,count=1); assert n==1,path
     open(p,'w').write(s)
 print('home ok')
