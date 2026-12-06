@@ -356,7 +356,7 @@ footer a{color:#EAF2F1;text-underline-offset:3px}footer .w{display:flex;flex-wra
 .zs{display:inline-flex;align-items:center;gap:10px;max-width:100%;color:#fff}
 .zs .lg{flex:none;width:34px;height:34px}
 .zs-b{display:flex;flex-direction:column;gap:3px;min-width:0}
-.zs-b b{font:600 11.5px/1.15 var(--mono);letter-spacing:.07em;text-transform:uppercase}
+.zs-b b{font:600 12px/1.15 var(--mono);letter-spacing:.07em;text-transform:uppercase}
 .zs-b i{font:400 12.5px/1.2 var(--mono);font-style:normal;color:#A9C6C2}
 .rc .zs{margin-top:auto;padding-top:16px}.rc .zs+.rc-go{margin-top:16px}
 .rscene .rcar-dots i{background:rgba(255,255,255,.25)}.rscene .rcar-dots i.on{background:var(--ochre)}
