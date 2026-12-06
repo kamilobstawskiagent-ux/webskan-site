@@ -125,6 +125,7 @@ export const SCAN_STALE_MS = STALE_MS;
 
 // Stan skanów w Durable Object (SQLite) – spójne odczyty; KV ma do 60 s opóźnienia, co wydłużało oczekiwanie.
 import { DurableObject } from 'cloudflare:workers';
+import { dial } from './dial.js';
 export class ScanQueue extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
@@ -666,7 +667,7 @@ function renderResult(job, lang, env, u) {
   const noLh = s.performance == null; // Lighthouse bez ocen (interstitial / NO_FCP) – zamiast kresek wyjaśnienie (10.11)
   const lhBlock = noLh
     ? `<div class="lhfail"><h2>${t.lhFail}</h2><p>${t.lhFailWhy[lh.reason] || t.lhFailWhy.UNKNOWN}</p>${lh.runtimeCode ? `<p class="muted small">Lighthouse: ${esc(lh.runtimeCode)}</p>` : ''}<p class="muted small">${t.lhFailTail}</p></div>`
-    : `<div class="dials">${[['performance', t.perf, s.performance], ['accessibility', t.a11y, s.accessibility], secRaw ? ['security', t.sec, secScore] : ['best-practices', t.bp, s['best-practices']], ['seo', t.seo, s.seo]].map(([k, l, v]) => `<div class="dial ${v == null ? 'none' : cls(v)}" style="--v:${v ?? 0}"><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="t" cx="18" cy="18" r="15.9155"/><circle class="v" cx="18" cy="18" r="15.9155" pathLength="100"/></svg><b aria-label="${v ?? '–'}"></b><span>${l}</span></div>`).join('')}</div>
+    : `<div class="dials">${[['performance', t.perf, s.performance], ['accessibility', t.a11y, s.accessibility], secRaw ? ['security', t.sec, secScore] : ['best-practices', t.bp, s['best-practices']], ['seo', t.seo, s.seo]].map(([k, l, v]) => dial(v, l, `${l}: ${v == null ? '–' : v + (lang === 'pl' ? ' na 100' : ' out of 100')}`)).join('')}</div>
   <p class="muted small">${t.mobileNote}</p>`;
   const metricsBlock = noLh ? '' : `<section><h2>${t.metrics}</h2><table><tr><th>${t.metric}</th><th>${t.value}</th><th>${t.rating}</th></tr>
   ${row(t.lcp, fmtS(m.LCP), cL)}${row(t.cls, m.CLS == null ? '–' : dp(m.CLS.toFixed(3)), cC)}${row(t.tbt, m.TBT == null ? '–' : Math.round(m.TBT) + ' ms', cT)}

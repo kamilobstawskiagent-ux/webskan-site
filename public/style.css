@@ -148,17 +148,20 @@ td.good{color:var(--ok);font-weight:600}td.needs{color:var(--warn);font-weight:6
 main.scan h2{font-size:clamp(23px,3vw,28px);margin:44px 0 12px}main.scan h3{margin:26px 0 10px}
 .share{font:500 13px var(--mono);overflow-wrap:anywhere;display:inline-block;padding:6px 0}
 .dials{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:560px;background:var(--paper);color:var(--ink);border-radius:16px;padding:22px 18px 18px;margin:26px 0 14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);text-align:center}
+/* Wskaźniki ocen (6.12.2026): tarcza z kresek po obwodzie ramki logo, jak w kaflach badań. 100 kresek = 100 punktów, kolor = ocena.
+   Kreski i liczba idą w tym samym tempie (9 ms na punkt). Bez JS; bez @property widać stan końcowy. Znaczniki: src/dial.js. */
 @property --n{syntax:"<integer>";inherits:true;initial-value:0}
-@property --p{syntax:"<number>";inherits:true;initial-value:0}
-.dial{position:relative;--n:var(--v);--p:var(--v);animation:gauge .9s cubic-bezier(.2,.8,.2,1) both}
-.dial:nth-child(1){animation-delay:0s}.dial:nth-child(2){animation-delay:.07s}.dial:nth-child(3){animation-delay:.14s}.dial:nth-child(4){animation-delay:.21s}
-@keyframes gauge{from{--n:0;--p:0}}
-.dial svg{display:block;width:76px;height:76px;margin:0 auto}.dial span{display:block;font-size:13.5px;color:var(--mute);margin-top:8px;line-height:1.25}
-.dial circle{fill:none;stroke-width:3.4}.dial circle.t{stroke:#E4EAE8}
-.dial circle.v{transform:rotate(-90deg);transform-origin:50% 50%;stroke-linecap:round;stroke-dasharray:100 100;stroke-dashoffset:calc(100 - var(--p))}
-.dial.good circle.v{stroke:var(--ok)}.dial.needs circle.v{stroke:var(--warn)}.dial.poor circle.v{stroke:var(--bad)}
-.dial b{position:absolute;left:0;right:0;top:0;height:76px;display:grid;place-items:center;font:500 24px/1 var(--mono);color:var(--ink)!important;font-variant-numeric:tabular-nums}
-.dial b::after{counter-reset:n var(--n);content:counter(n)}.dial.none b::after{content:"–"}
+.dial{--n:var(--v);--dc:#9AA9A6;animation:gauge calc(var(--v)*9ms + 1ms) linear both}
+.dial.good{--dc:var(--ok)}.dial.needs{--dc:var(--warn)}.dial.poor{--dc:var(--bad)}
+@keyframes gauge{from{--n:0}}
+@keyframes dtk{from{stroke:#DDE4E2}}
+.dq{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:var(--dqs,104px);max-width:100%;aspect-ratio:1;margin:0 auto;container-type:inline-size}
+.dq svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#DDE4E2;stroke-width:1.5;stroke-linecap:round}
+.dq line.on{stroke:var(--dc);animation:dtk 1ms linear both;animation-delay:calc(var(--i)*9ms)}
+.dq b{position:relative;font:800 22px/1 var(--disp);font-size:31cqw;letter-spacing:-.04em;color:var(--ink);font-variant-numeric:tabular-nums}
+.dq b::after{counter-reset:n var(--n);content:counter(n)}.dial.none .dq b::after{content:"–"}.dial.none .dq i{display:none}
+.dq i{position:relative;width:24cqw;height:4cqw;margin-top:7cqw;border-radius:2cqw;background:var(--dc)}
+.dial .dn{display:block;font-size:13.5px;color:var(--mute);margin-top:8px;line-height:1.2}
 ul.issues{list-style:none;padding:0;margin:14px 0}
 ul.issues li{background:var(--paper);border:1px solid var(--edge);border-left:4px solid var(--mute);border-radius:12px;padding:14px 18px;margin:10px 0}
 ul.issues li.high{border-left-color:var(--bad)}ul.issues li.medium{border-left-color:var(--warn)}ul.issues li.low{border-left-color:var(--ok)}
@@ -230,13 +233,13 @@ footer a{color:#EAF2F1;text-decoration:none;padding:4px 0}footer a:hover{text-de
   .headers td:nth-child(3),.headers td:nth-child(4){display:block;margin:4px 0 0}.headers td[data-l]{font-size:14px}
   .dev .limits,.dev .limits tbody,.dev .limits tr,.dev .limits td{display:block}.dev .limits thead{display:none}.dev .limits tr{border-bottom:1px solid #E8EDEC;padding:12px 14px}.dev .limits td{border:0;padding:3px 0}.dev .limits td[data-l]::before{content:attr(data-l) ": ";color:var(--mute);font-weight:500}.dev .limits td:first-child code{white-space:normal;overflow-wrap:anywhere}
   .dev .hero pre{font-size:13px}.dev .tool{padding:18px}
-  .dials{padding:18px 10px 14px;gap:4px}.dial svg{width:60px;height:60px}.dial b{height:60px;font-size:20px}.dial span{font-size:12.5px}
+  .dials{padding:18px 10px 14px;gap:4px}.dial{--dqs:clamp(56px,17vw,76px)}.dial .dn{font-size:12.5px}
   .grid3{grid-template-columns:1fr}.grid3>div{display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:baseline}.grid3>div p:last-child{grid-column:1/-1}
   .imgtag{left:8px;bottom:-10px}footer{margin-top:64px}
 }
 @media(max-width:420px){.wrap{padding:0 16px}nav{gap:13px}}
 @media(max-width:380px){header{gap:10px}nav{gap:10px}nav a{font-size:14px}.logo{font-size:19px}}
-@media (prefers-reduced-motion:reduce){.dial{animation:none}.btn,summary::after,nav a,input{transition:none}.progress div{animation-duration:3s}}
+@media (prefers-reduced-motion:reduce){.dial,.dq line.on{animation:none}.btn,summary::after,nav a,input{transition:none}.progress div{animation-duration:3s}}
 main:has(>.hero:only-child){display:flex;flex-direction:column}main>.hero:only-child{flex:1;margin-bottom:0!important}
 main:has(>.hero:only-child)+footer{margin-top:0;border-top:1px solid rgba(255,255,255,.14)}
 main.scan .leadbox h2,main.scan .lhfail h2{margin:0 0 8px}main.scan .fullbox h2{margin-top:0}
