@@ -66,8 +66,9 @@ section{padding-block:76px}
 .result.wait,.result.wait *{animation-play-state:paused!important}
 .rows{list-style:none;margin:12px 0 0;padding:0}
 .rows li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid #E8EDEC;font-size:15.5px;line-height:1.35}
-.st{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 13px/1 var(--text);margin-top:1px}
-.st.ok{background:var(--okbg);color:var(--ok)}.st.warn{background:var(--warnbg);color:var(--warn)}.st.bad{background:var(--badbg);color:var(--bad)}
+/* Znaki stanu: ramka z logo + znak rysowany kreską (bez kółek). Tekst ✓/✕/! zostaje w HTML dla czytników, wizualnie ukryty. */
+.st{flex:none;width:24px;height:24px;font-size:0;color:transparent;background:center/24px 24px no-repeat;margin-top:1px}
+.st.ok{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='1.25' y='1.25' width='21.5' height='21.5' rx='5.5' fill='%23fff' stroke='%23067647' stroke-width='2.5'/%3E%3Cpath d='M7.3 12.5l3.1 3.1 6.3-7' fill='none' stroke='%23067647' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}.st.warn{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='1.25' y='1.25' width='21.5' height='21.5' rx='5.5' fill='%23fff' stroke='%23B54708' stroke-width='2.5'/%3E%3Cpath d='M12 6.9v6M12 16.8v.1' fill='none' stroke='%23B54708' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}.st.bad{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='1.25' y='1.25' width='21.5' height='21.5' rx='5.5' fill='%23fff' stroke='%23B42318' stroke-width='2.5'/%3E%3Cpath d='M8.2 8.2l7.6 7.6M15.8 8.2l-7.6 7.6' fill='none' stroke='%23B42318' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 .rows small{display:block;color:var(--mute);font-size:13.5px}
 .result .cap{font-size:12.5px;color:var(--mute);margin-top:10px;text-align:right}
 /* --- „sześć pytań”: karta = dowód (makieta) + pytanie właściciela */
@@ -130,7 +131,7 @@ section{padding-block:76px}
 .get{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .price{font:500 15px var(--mono);color:var(--mute);margin-top:22px}.price b{font:700 44px/1 var(--disp);color:var(--ink);letter-spacing:-.03em;margin-right:8px}
 .ticks{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
-.ticks li{display:flex;gap:12px;font-size:17px}.ticks li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:var(--okbg);color:var(--ok);display:grid;place-items:center;font:700 13px/1 var(--text);margin-top:2px}
+.ticks li{display:flex;gap:12px;font-size:17px}.ticks li::before{content:"";flex:none;width:24px;height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='1.25' y='1.25' width='21.5' height='21.5' rx='5.5' fill='%23fff' stroke='%23067647' stroke-width='2.5'/%3E%3Cpath d='M7.3 12.5l3.1 3.1 6.3-7' fill='none' stroke='%23067647' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/24px 24px no-repeat;margin-top:1px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .pages{position:relative;height:440px}
 .pages figure{margin:0;position:absolute;width:52%;border-radius:8px;overflow:hidden;background:#fff;border:1px solid var(--edge);box-shadow:0 18px 40px -18px rgba(14,59,67,.45)}
