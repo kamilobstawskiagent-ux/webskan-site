@@ -6,12 +6,19 @@
 <atom:link href="https://webskan.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
 <description>Zdrowie strony WWW małej firmy po ludzku: szybkość, bezpieczeństwo, SEO, dostępność, prawo.</description>
 <language>pl</language>
-<lastBuildDate>Fri, 04 Dec 2026 07:00:00 GMT</lastBuildDate>
+<lastBuildDate>Tue, 08 Dec 2026 07:00:00 GMT</lastBuildDate>
+<item>
+<title>PrestaShop, WooCommerce, Shopify: co sklep wysyła, zanim klient cokolwiek kliknie</title>
+<link>https://webskan.com/blog/prestashop-woocommerce-shopify-wizyta-przed-kliknieciem/</link>
+<guid isPermaLink="true">https://webskan.com/blog/prestashop-woocommerce-shopify-wizyta-przed-kliknieciem/</guid>
+<pubDate>Tue, 08 Dec 2026 07:00:00 GMT</pubDate>
+<description>W naszej próbie 526 małych polskich sklepów wizytę do Google bez znaku o zgodzie albo do Facebooka zgłosiło 54 % sklepów na PrestaShop, 34 % na WooCommerce i 14 % na Shopify. Co policzyliśmy, czego ten wynik nie mówi i jak sprawdzić własny sklep.</description>
+</item>
 <item>
 <title>Co Facebook robi z informacją, że wszedłeś na stronę?</title>
 <link>https://webskan.com/blog/co-facebook-robi-z-informacja-ze-wszedles-na-strone/</link>
 <guid isPermaLink="true">https://webskan.com/blog/co-facebook-robi-z-informacja-ze-wszedles-na-strone/</guid>
-<pubDate>Fri, 04 Dec 2026 08:00:00 GMT</pubDate>
+<pubDate>Fri, 04 Dec 2026 07:00:00 GMT</pubDate>
 <description>W naszym badaniu co piąty sklep internetowy (109 z 526) dał znać Facebookowi o wejściu, zanim cokolwiek kliknęliśmy. Przeczytaliśmy, co Meta, właściciel Facebooka i Instagrama, sama pisze o tym, co dostaje, do czego tego używa i czym różni się to od Google.</description>
 </item>
 <item>

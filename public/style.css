@@ -562,3 +562,10 @@ header+main>.hero.rd:first-child{padding:20px 0 22px}.hero.rd h1{margin-bottom:1
 @media (max-width:600px){.res .bento{gap:12px;grid-auto-rows:auto}.res .bento>li,.res .bento>li.w2{grid-column:span 2}.res .bn{min-height:188px;padding:20px 20px 20px;border-radius:22px}.res .bn-h{min-height:430px;padding:24px 22px 22px}
  .bn-ring{width:220px;height:220px;top:-92px;right:-84px}.res .bn-h{min-height:400px}.bn-h .bn-k{padding-right:118px}.bn-n,.w2 .bn-n{font-size:68px}.bn-h .bn-n{font-size:112px}.bn-h .bn-c{font-size:17.5px}.bn-t,.w2 .bn-t{font-size:18.5px}.bn-h .bn-t{font-size:19px}}
 @media (prefers-reduced-motion:reduce){.tk.on,.lvl{transition:none}}
+/* wpis o platformach sklepowych (8.12): wykres w stylu .pbars z dwoma stanami + legenda */
+.post .pbars.plst .t{display:flex;gap:2px}.post .pbars.plst .t i{flex:none;border-radius:0}.post .pbars.plst .t i.a{background:#0E4A50}.post .pbars.plst .t i.b{background:#8DBDBA}
+.post ul.plleg{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;line-height:1.35;color:var(--soft)}
+.post ul.plleg li{display:flex;align-items:baseline;gap:8px;margin:0;line-height:1.35}.plleg .k{position:relative;top:1px}.plleg .k{flex:none;width:12px;height:12px;border-radius:3px}.plleg .k.a{background:#0E4A50}.plleg .k.b{background:#8DBDBA}.plleg .k.c{background:#E6EDEC}
+.post .pltab td:nth-child(3),.post .pltab td:nth-child(4){color:inherit;font-weight:400;white-space:normal}.nw{white-space:nowrap}
+@media(min-width:641px){.post .pltab td:nth-child(n+2){white-space:nowrap}}
+@media(max-width:640px){.post ul.plleg{flex-direction:column}}
