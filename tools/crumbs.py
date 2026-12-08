@@ -5,6 +5,7 @@ import re, os
 S=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','public')
 PAGES=[
  ('blog/prestashop-woocommerce-shopify-wizyta-przed-kliknieciem','pl','Platformy sklepowe'),
+ ('en/blog/prestashop-woocommerce-shopify-what-a-shop-sends-before-any-click','en','Shop platforms'),
  ('blog/szukasz-psychiatry-kto-wie-o-wizycie-na-stronie-poradni','pl','Kto wie, że szukasz lekarza'),
  ('en/blog/looking-for-a-psychiatrist-who-knows-you-visited-the-clinic-website','en','Who knows you are looking for a doctor'),
  ('blog/czy-ktos-moze-wyslac-maila-udajac-twoj-urzad','pl','Urzędy i poczta'),

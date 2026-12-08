@@ -183,6 +183,12 @@ const pages = {
 <div class="txt"><h1>Zanim klient cokolwiek kliknie</h1><p>W naszej próbie tyle sklepów zgłosiło wizytę do Google bez znaku o zgodzie<br>albo do Facebooka. Pomiar 27.11.2026.</p></div>
 ${koperty('o', [[404, 11], [673, 7], [940, 3]], 272, 34, 4, 40, 30)}${koperty('t', [[237, 11], [456, 7], [673, 3]], 572, 44, 3, 58, 46)}
 <div class="lab l1">PrestaShop<b>54 %</b></div><div class="lab l2">WooCommerce<b>34 %</b></div><div class="lab l3">Shopify<b>14 %</b></div>` },
+  // wpis EN o platformach (tłumaczenie 1:1 obrazka „platformy”; te same liczby i koperty)
+  platformy_en: { cls: 'platformy', pre: `<img class="ill" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/platformy-sklepy.jpg').toString('base64')}"><img class="ill2" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/platformy-sklepy-tel.jpg').toString('base64')}">`, foot: '<b>web<span>skan</span>.com</b> · measured 27 Nov 2026', html: `
+<div class="band"></div><div class="head"><h1 style="font-size:44px">Before the customer clicks anything</h1><p>In our sample, this share of shops reported the visit<br>to Google with no sign of consent, or to Facebook.</p></div>
+<div class="txt"><h1>Before the customer clicks anything</h1><p>In our sample, this share of shops reported the visit to Google with no sign<br>of consent, or to Facebook. Measured 27 Nov 2026.</p></div>
+${koperty('o', [[404, 11], [673, 7], [940, 3]], 272, 34, 4, 40, 30)}${koperty('t', [[237, 11], [456, 7], [673, 3]], 572, 44, 3, 58, 46)}
+<div class="lab l1">PrestaShop<b>54%</b></div><div class="lab l2">WooCommerce<b>34%</b></div><div class="lab l3">Shopify<b>14%</b></div>` },
   // wpis „Co Google robi z informacją…” (objaśniający; liczby 353 z 1 426 z research-zdrowie/wpis/nums.json – wpis-google/page.py to sprawdza)
   google: { pre: `<img class="ill" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/google-sortownia.jpg').toString('base64')}"><img class="ill2" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/google-sortownia-tel.jpg').toString('base64')}">`, foot: '<b>web<span>skan</span>.com</b><u> · </u>wyjaśniamy, grudzień 2026', html: `
 <div class="head"><h1>Co Google robi z informacją, że wszedłeś na stronę?</h1><p>Trzy możliwości: liczy odwiedziny, używa danych dla siebie, kieruje do Ciebie reklamy.</p></div>

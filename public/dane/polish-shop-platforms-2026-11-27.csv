@@ -1,0 +1,6 @@
+platform,shops,no_sign_of_consent_or_facebook,percent,ci95_from,ci95_to,google_only_with_consent_note,nothing
+PrestaShop,91,49,53.8,44,64,14,28
+WooCommerce,149,51,34.2,27,42,30,68
+Shopify,37,5,13.5,6,28,4,28
+Other and unrecognised,249,95,38.2,32,44,70,84
+Total,526,200,38.0,,,118,208

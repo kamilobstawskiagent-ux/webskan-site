@@ -6,7 +6,14 @@
 <atom:link href="https://webskan.com/en/blog/feed.xml" rel="self" type="application/rss+xml"/>
 <description>Website health for small businesses and the developers who ship for them: speed, security, SEO, accessibility.</description>
 <language>en</language>
-<lastBuildDate>Fri, 04 Dec 2026 07:00:00 GMT</lastBuildDate>
+<lastBuildDate>Tue, 08 Dec 2026 07:00:00 GMT</lastBuildDate>
+<item>
+<title>PrestaShop, WooCommerce, Shopify: what a shop sends before the customer clicks anything</title>
+<link>https://webskan.com/en/blog/prestashop-woocommerce-shopify-what-a-shop-sends-before-any-click/</link>
+<guid isPermaLink="true">https://webskan.com/en/blog/prestashop-woocommerce-shopify-what-a-shop-sends-before-any-click/</guid>
+<pubDate>Tue, 08 Dec 2026 07:00:00 GMT</pubDate>
+<description>In our sample of 526 small Polish online shops, 54% of shops on PrestaShop, 34% on WooCommerce and 14% on Shopify reported the visit to Google with no sign of consent, or to Facebook. What we counted, what this result does not say and how to check your own shop.</description>
+</item>
 <item>
 <title>What does Facebook do with the information that you visited a website?</title>
 <link>https://webskan.com/en/blog/what-facebook-does-with-the-information-that-you-visited-a-website/</link>
