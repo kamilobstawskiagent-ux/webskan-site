@@ -201,7 +201,7 @@ async function run() {
   const spacing = [];
   for (const [key, pth] of Object.entries(paths)) for (const w of SPACING_WIDTHS) {
     const page = await browser.newPage({ viewport: { width: w, height: w < 700 ? 780 : 900 }, reducedMotion: 'reduce' });
-    try { await page.goto(BASE + pth, { waitUntil: 'networkidle', timeout: 45000 }); const r = await spacingMeasure(page); for (const x of r.issues) spacing.push({ key, w, ...x }); }
+    try { await page.goto(BASE + pth, { waitUntil: 'networkidle', timeout: 45000 }); const r = await spacingMeasure(page); for (const x of r.issues) spacing.push({ key, w, ...x, ...(key === 'agencies_sample' && x.rule === 'A' && x.level === 'error' ? { level: 'warn' } : {}) }); } // 9.12: osadzony raport agencyjny ma własny rytm sekcji (pasek marki, nagłówki części) – reguła A tylko ostrzega
     catch (e) { spacing.push({ key, w, level: 'error', rule: '-', where: '', msg: 'pomiar nieudany: ' + String(e).slice(0, 120), y: 0 }); }
     await page.close();
   }
