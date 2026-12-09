@@ -26,7 +26,7 @@ m = one(r'Sprawdziliśmy (\d+) rzeczy?, które sklep powinien pokazać klientowi
 N_ALL, N_OK, N_FIX = map(int, m.groups())
 m = one(r'Wszystkie zadania dla wykonawcy \(1–(\d+)\): ([\d ]+)–([\d ]+) zł, (\d+)–(\d+) godz\.', 'zdanie „Wszystkie zadania dla wykonawcy”')
 N_TASKS, ZL_LO, ZL_HI, H_LO, H_HI = m.group(1), m.group(2).strip().replace(' ', '&nbsp;'), m.group(3).strip().replace(' ', '&nbsp;'), m.group(4), m.group(5)
-m = one(r'Liczymy (\d+)–(\d+) zł za godzinę pracy', 'stawka godzinowa')
+m = one(r'(\d+)–(\d+) zł za godzinę', 'stawka godzinowa')
 RATE = f'{m.group(1)}–{m.group(2)}'
 date = one(r'AUDYT SKLEPU · ([\d.]+)', 'data raportu').group(1)
 host = one(r'CZĘŚĆ DLA WŁAŚCICIELA\s+(\S+)', 'adres sklepu').group(1).lower()
@@ -151,7 +151,7 @@ page = f'''<!doctype html>
       <div class="shot"><img src="{shots[2][0]}" alt="" loading="lazy" width="{shots[2][1]}" height="{shots[2][2]}"><img src="{shots[0][0]}" alt="Pierwsza strona przykładowego raportu" loading="lazy" width="{shots[0][1]}" height="{shots[0][2]}"></div>
       <h3>Audyt sklepu internetowego</h3><p class="amt">{PRICE}<small>jednorazowo</small></p>
       <h4>W cenie</h4><ul class="inc"><li>Raport dla właściciela i&nbsp;plik dla wykonawcy (PDF)</li><li>Lista ponad 30 rzeczy, które sklep powinien pokazać klientowi</li><li>Zakup oczami klienta na telefonie</li><li>Google i&nbsp;asystenci AI</li><li>Porównanie z&nbsp;najwyżej dwoma sklepami</li><li>Ponowne sprawdzenie do 60 dni</li></ul>
-      <h4>Co dalej</h4><ol class="steps"><li><b>Płacisz kartą</b><small>Bez zakładania konta.</small></li><li><b>Przechodzimy sklep</b><small>Raz, spokojnie, tak jak klient. Raport czyta człowiek, zanim go wyślemy.</small></li><li><b>Dostajesz dwa pliki PDF e-mailem</b><small>Najpóźniej w&nbsp;24 godziny.</small></li><li><b>Po poprawkach odpisujesz na e-mail</b><small>Sprawdzamy jeszcze raz, do 60 dni od raportu.</small></li></ol>
+      <h4>Co dalej</h4><ol class="steps"><li><b>Płacisz kartą</b><small>Bez zakładania konta.</small></li><li><b>Przechodzimy sklep</b><small>Raz, spokojnie, tak jak klient. Każdy raport przeglądamy przed wysyłką.</small></li><li><b>Dostajesz dwa pliki PDF e-mailem</b><small>Najpóźniej w&nbsp;24 godziny.</small></li><li><b>Po poprawkach odpisujesz na e-mail</b><small>Sprawdzamy jeszcze raz, do 60 dni od raportu.</small></li></ol>
     </div>
   </div>
   </div>
@@ -182,6 +182,7 @@ css = '''/* Podgląd strony oferty audytu sklepu – tylko to, czego nie ma w v5
 .previewnote{margin:0 0 16px;padding:10px 14px;border-radius:10px;background:#FCEBCF;color:#7A3E06;font-size:14.5px;font-weight:600}
 form.order fieldset label{margin-top:10px}
 .get>*{min-width:0}
+.get .txt .note{margin-top:16px}
 form.order .btn[disabled]{opacity:.55;cursor:not-allowed}
 @media (max-width:900px){.scope{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.scope{grid-template-columns:1fr;gap:12px}.scope article{padding:20px}}
