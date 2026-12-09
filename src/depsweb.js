@@ -223,7 +223,7 @@ export async function depsOrder(request, env) {
   const productId = env[`POLAR_PRODUCT_DEPS${plan}_${lang.toUpperCase()}`];
   if (!env.POLAR_TOKEN || !productId) return msg(t.fail, 503);
   const origin = new URL(request.url).origin, ip = request.headers.get("cf-connecting-ip") || "";
-  const r = await fetch(`${env.POLAR_API}/v1/checkouts/`, { method: "POST", headers: { authorization: `Bearer ${env.POLAR_TOKEN}`, "content-type": "application/json" },
+  const r = await fetch(`${env.POLAR_API}/v1/checkouts/`, { method: "POST", headers: { authorization: `Bearer ${env.POLAR_TOKEN}`, "content-type": "application/json", "polar-version": "2026-10" },
     body: JSON.stringify({ products: [productId], customer_email: email, metadata: { product: "deps", plan: String(plan), lang, source: "webskan" }, success_url: `${origin}${t.thanks}?checkout_id={CHECKOUT_ID}`, locale: lang === "pl" ? "pl-PL" : "en-US", currency: lang === "pl" ? "pln" : "usd", customer_ip_address: ip || undefined, allow_discount_codes: true }) });
   if (r.ok) { const c = await r.json(); return Response.redirect(c.url, 303); }
   const err = await r.text();

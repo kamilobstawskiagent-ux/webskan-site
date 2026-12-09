@@ -24,10 +24,11 @@
 </ul>
 <h2>Jak powstaje wynik</h2>
 <p>Zaczynamy od 100 punktów i odejmujemy za każde ustalenie:</p>
-<table><tr><th>Waga ustalenia</th><th>Punkty</th><th>Przykład</th></tr>
+<table class="vitals headers"><thead><tr><th>Waga ustalenia</th><th>Punkty</th><th>Przykład</th></tr></thead>
+<tbody>
 <tr><td>ważne</td><td>−25</td><td>wersja WordPressa oznaczona przez WordPress.org jako niebezpieczna; składnik z luką z listy CISA KEV (luki wykorzystywane w atakach); publicznie dostępna kopia bazy; aplikacja w trybie DEBUG</td></tr>
 <tr><td>warto poprawić</td><td>−8</td><td>brak rekordu DMARC; wtyczka lub motyw w wersji, którą publiczne bazy luk obejmują zakresem (ocena wpisu od 4/10 albo nieznana)</td></tr>
-<tr><td>drobiazg</td><td>−2</td><td>włączony XML-RPC; nieaktualna wtyczka bez znanych luk</td></tr></table>
+<tr><td>drobiazg</td><td>−2</td><td>włączony XML-RPC; nieaktualna wtyczka bez znanych luk</td></tr></tbody></table>
 <ul>
 <li>Brakujące nagłówki bezpieczeństwa odejmują łącznie najwyżej 12 punktów – same nagłówki nie robią ze strony „czerwonej”.</li>
 <li>Jedno ustalenie „ważne” oznacza wynik nie wyższy niż 49. Strona z poważną luką nie dostanie żółtej oceny dlatego, że resztę ma w porządku.</li>

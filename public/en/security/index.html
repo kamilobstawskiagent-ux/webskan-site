@@ -24,10 +24,11 @@
 </ul>
 <h2>How the score is calculated</h2>
 <p>We start from 100 points and subtract for every finding:</p>
-<table><tr><th>Finding weight</th><th>Points</th><th>Example</th></tr>
+<table class="vitals headers"><thead><tr><th>Finding weight</th><th>Points</th><th>Example</th></tr></thead>
+<tbody>
 <tr><td>important</td><td>−25</td><td>a WordPress version that WordPress.org marks as insecure; a component with a vulnerability on the CISA KEV list (exploited in real attacks); a publicly reachable database backup; an application left in DEBUG mode</td></tr>
 <tr><td>worth fixing</td><td>−8</td><td>no DMARC record; a plugin or theme in a version covered by entries in public vulnerability databases (entry scored 4/10 or higher, or unscored)</td></tr>
-<tr><td>minor</td><td>−2</td><td>XML-RPC enabled; an outdated plugin with no known vulnerabilities</td></tr></table>
+<tr><td>minor</td><td>−2</td><td>XML-RPC enabled; an outdated plugin with no known vulnerabilities</td></tr></tbody></table>
 <ul>
 <li>Missing security headers subtract at most 12 points in total – headers alone do not turn a site red.</li>
 <li>One “important” finding caps the score at 49. A site with a serious vulnerability does not get an amber score because everything else is fine.</li>

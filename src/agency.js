@@ -42,7 +42,7 @@ export async function agencyTrial(request, env) {
   if (paid) { // plan 149 zł netto (10 raportów) albo 349 zł netto (30 raportów) od razu: checkout Polar w PLN; zamówienie odbiera poller (product: agency)
     if (!env.POLAR_TOKEN || !agProduct || env.SALES_MODE === "presale") return bad("Płatność chwilowo niedostępna", "Napisz na kontakt@webskan.com – wyślemy link do płatności.");
     const origin = new URL(request.url).origin;
-    const r = await fetch(`${env.POLAR_API}/v1/checkouts/`, { method: "POST", headers: { authorization: `Bearer ${env.POLAR_TOKEN}`, "content-type": "application/json" },
+    const r = await fetch(`${env.POLAR_API}/v1/checkouts/`, { method: "POST", headers: { authorization: `Bearer ${env.POLAR_TOKEN}`, "content-type": "application/json", "polar-version": "2026-10" },
       body: JSON.stringify({ products: [agProduct], customer_email: email, currency: "pln", locale: "pl-PL", customer_ip_address: ip !== "0" ? ip : undefined,
         success_url: `${origin}/agencje/dziekujemy/`, metadata: { product: "agency", limit: agLimit, agency: agency.slice(0, 120), url, site, source: "webskan", ...(note ? { note: note.slice(0, 400) } : {}) } }) });
     if (!r.ok) return bad("Nie udało się otworzyć płatności", "Spróbuj ponownie za chwilę albo napisz na kontakt@webskan.com.");

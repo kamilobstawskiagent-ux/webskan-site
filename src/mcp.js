@@ -62,7 +62,7 @@ async function resolvePlan(request, env) {
   if (env.POLAR_ORG_ID) {
     try {
       const r = await fetch(`${env.POLAR_API || 'https://api.polar.sh'}/v1/customer-portal/license-keys/validate`, {
-        method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' },
+        method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json', 'polar-version': '2026-10' },
         body: JSON.stringify({ key, organization_id: env.POLAR_ORG_ID }),
       });
       if (r.ok) {

@@ -86,7 +86,7 @@ async function handleOrder(request, env) {
     };
     const r = await fetch(`${env.POLAR_API}/v1/checkouts/`, {
       method: "POST",
-      headers: { authorization: `Bearer ${env.POLAR_TOKEN}`, "content-type": "application/json" },
+      headers: { authorization: `Bearer ${env.POLAR_TOKEN}`, "content-type": "application/json", "polar-version": "2026-10" },
       body: JSON.stringify(body),
     });
     if (r.ok) {
@@ -145,7 +145,7 @@ async function route(request, env, pathname, ctx) {
       if (request.method !== "POST") return Response.redirect(new URL("/developers/#teams", request.url).href, 302); // 12.11: tylko POST z przycisku – crawlery wchodzące w link GET tworzyły puste checkouty w Polar
       if (!env.POLAR_TOKEN || !env.POLAR_PRODUCT_DEVELOPER) return Response.redirect("https://buy.polar.sh/polar_cl_RMFoXX3b2OZdyFTRd7Y4iaSYgL769CDQOrA413aqatO", 302);
       const ip = request.headers.get("cf-connecting-ip") || "";
-      const r = await fetch(`${env.POLAR_API}/v1/checkouts/`, { method: "POST", headers: { authorization: `Bearer ${env.POLAR_TOKEN}`, "content-type": "application/json" },
+      const r = await fetch(`${env.POLAR_API}/v1/checkouts/`, { method: "POST", headers: { authorization: `Bearer ${env.POLAR_TOKEN}`, "content-type": "application/json", "polar-version": "2026-10" },
         body: JSON.stringify({ products: [env.POLAR_PRODUCT_DEVELOPER], currency: "usd", locale: "en-US", customer_ip_address: ip || undefined, allow_discount_codes: true, metadata: { product: "developer", source: "webskan" } }) });
       if (r.ok) { const c = await r.json(); return Response.redirect(c.url, 303); }
       return Response.redirect("https://buy.polar.sh/polar_cl_RMFoXX3b2OZdyFTRd7Y4iaSYgL769CDQOrA413aqatO", 302); // awaryjnie: link Polar (waluta po IP)

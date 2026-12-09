@@ -548,7 +548,7 @@ header+main>.hero.rd:first-child{padding:20px 0 22px}.hero.rd h1{margin-bottom:1
 .s-teal{background:var(--brand2);--f:#0F5759}.res .bn.s-teal{color:#fff}.s-teal .bn-go{background:rgba(255,255,255,.14)}
 .w2 .bn-n{font-size:clamp(64px,7vw,92px)}.w2 .bn-c{max-width:440px;font-size:16px}.w2 .bn-t{font-size:19px}
 .res .bn-h{padding:28px 30px 26px;color:#fff;background:radial-gradient(120% 90% at 100% 0,#1B7F7C 0,rgba(27,127,124,0) 55%),radial-gradient(70% 60% at 0 100%,rgba(233,185,73,.2) 0,rgba(233,185,73,0) 70%),var(--brand)}
-.bn-h .bn-k{color:#B9D3D0;opacity:1}
+.bn-h .bn-k{color:#B9D3D0;opacity:1;padding-right:250px}
 .bn-ring{position:absolute;z-index:-1;top:-64px;right:-74px;width:340px;height:340px}.bn-ring svg{display:block;width:100%;height:100%;transform:rotate(172deg);filter:drop-shadow(0 0 6px rgba(88,207,194,.3))}
 .bn-h .bn-n{font-size:clamp(104px,12vw,156px);line-height:.86}
 .bn-h .bn-c{margin-top:18px;max-width:430px;font-size:19px;line-height:1.42;color:#DCE9E7}

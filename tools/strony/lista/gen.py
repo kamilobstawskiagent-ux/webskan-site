@@ -75,8 +75,31 @@ def ring(p,n=100,r1=80,r2=97,size=200):
         out.append(f'<line class="tk{" on" if on else ""}" x1="{c+r1*math.cos(a):.1f}" y1="{c+r1*math.sin(a):.1f}" x2="{c+r2*math.cos(a):.1f}" y2="{c+r2*math.sin(a):.1f}"{st}/>')
     return f'<svg class="tks" viewBox="0 0 {size} {size}" stroke-width="2.4" aria-hidden="true">{"".join(out)}</svg>'
 SKINS=(('s-och',''),('s-pale',''),('s-white','w2'),('s-teal','w2'),('s-cream','w2'))
+def widths(n):
+    """Szerokości małych kafli (1 albo 2 kolumny z 4) dobrane tak, żeby żaden rząd nie został niepełny.
+    Duży kafel zajmuje 2×2, więc dwa pierwsze rzędy mają po 2 wolne kolumny, kolejne po 4.
+    Wybieramy układ najbliższy wzorowi SKINS (9.12: przy 7 badaniach ostatni kafel zostawał sam w rzędzie)."""
+    base=[2 if SKINS[i%len(SKINS)][1] else 1 for i in range(n)]
+    def full(ws):
+        cap=[2,2]; row=0; free=cap[0]
+        for w in ws:
+            if w>free:
+                if free!=(cap[row] if row<2 else 4): return False   # rząd zostałby z dziurą
+                row+=1; free=cap[row] if row<2 else 4
+                if w>free: return False
+            free-=w
+            if free==0: row+=1; free=cap[row] if row<2 else 4
+        return free==(cap[row] if row<2 else 4)
+    best=None
+    for mask in range(1<<n):
+        ws=[2 if mask>>i&1 else 1 for i in range(n)]
+        if not full(ws): continue
+        d=sum(a!=b for a,b in zip(ws,base))
+        if best is None or d<best[0]: best=(d,ws)
+    return best[1] if best else base
+nbn=lambda x:re.sub(r'(\d) (?=\d)',r'\1&nbsp;',e(x))   # wąski kafel: próba może się złamać między słowami (nie nachodzi na strzałkę)
 def bento(rows,L):
-    out=[]
+    out=[]; W=widths(len(rows)-1)
     for i,r in enumerate(rows):
         p=num(r); k=e(' '.join([r['t'],r['topic'],r['c'],r['d'],r['k']]).lower())
         hl=f' hreflang="{r["hl"]}"' if r.get('hl') else ''
@@ -87,7 +110,8 @@ def bento(rows,L):
                 f'{cn(p,"bn-n",True)}<span class="bn-c">{tx(r["c"])}</span>{m}'
                 f'<span class="bn-f"><span class="bn-t">{tx(r["t"])}</span><span class="bn-go">{ARROW}</span></span></a></li>')
         else:
-            sk,w=SKINS[(i-1)%len(SKINS)]
+            sk=SKINS[(i-1)%len(SKINS)][0]; w='w2' if W[i-1]==2 else ''
+            if not w: m=f'<span class="bn-m"><span>{L[0]}: {nbn(r.get("hn",r["n"]))}</span><span>{L[1]}: {nb(r.get("hdate",r["date"]))}</span></span>'
             out.append(f'<li{f" class=\"{w}\"" if w else ""} data-k="{k}"><a class="bn {sk}" href="{r["u"]}"{hl} data-g style="--p:{p}"><i class="lvl" aria-hidden="true"></i>'
                 f'<span class="bn-k">{e(r["topic"])}</span><span class="bn-t">{tx(r["t"])}</span>{cn(p,"bn-n")}'
                 f'<span class="bn-c">{tx(r["c"])}</span>{m}<span class="bn-go">{ARROW}</span></a></li>')
