@@ -109,7 +109,7 @@ body.tel.k-marki .ill{display:none}body.tel.k-marki .ill2{display:block;position
 body.tel.k-marki .txt{display:none}body.tel.k-marki .logo{display:flex;left:50%;top:34px;transform:translateX(-50%)}
 body.tel.k-marki .head{display:block;position:absolute;z-index:2;left:40px;right:40px;top:96px;text-align:center}
 body.tel.k-marki .head h1{font-size:92px;line-height:1;letter-spacing:-3px}body.tel.k-marki .head p{margin-top:10px;font-size:29px;line-height:1.24}
-body.tel.k-marki .foot{left:0;right:0;bottom:14px;text-align:center;font-size:21px;color:#EAF2F1}
+body.tel.k-marki .foot{left:0;right:0;bottom:12px;text-align:center;font-size:28px;color:#EAF2F1}
 /* google (3.12 noc): ilustracja od Kamila (Grok, scena „sortownia”) jako tło; wolne miejsce jest u góry, więc napis idzie szerokim pasem */
 .k-google{background:#144450}
 .k-google .txt{top:112px;width:1072px}.k-google .txt h1{font-size:54px;line-height:1.02;letter-spacing:-1.8px}.k-google .txt p{font-size:25px;line-height:1.3;margin-top:12px}
@@ -194,12 +194,12 @@ ${koperty('o', [[404, 11], [673, 7], [940, 3]], 272, 34, 4, 40, 30)}${koperty('t
 <div class="lab l1">PrestaShop<b>54 %</b></div><div class="lab l2">WooCommerce<b>34 %</b></div><div class="lab l3">Shopify<b>14 %</b></div>` },
   // wpis o poczcie znanych marek (liczby z research-podszycie/wpis/nums.json; page.py pilnuje zgodności przez wpis/obrazek.json)
   marki: { pre: `<img class="ill" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/marki-maska.jpg').toString('base64')}"><img class="ill2" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/marki-maska-tel.jpg').toString('base64')}">`, foot: '<b>web<span>skan</span>.com</b> · stan z 10.12.2026', html: `
-<div class="head"><h1>17 z 94</h1><p>znanych marek nie prosi skrzynek o zatrzymywanie<br>fałszywych e-maili z ich adresem.</p></div>
-<div class="txt"><h1>17 z 94</h1><p>znanych marek nie prosi skrzynek<br>o zatrzymywanie fałszywych e-maili<br>z ich adresem.</p></div>` },
+<div class="head"><h1>17 z 94</h1><p>znanych marek nie prosi skrzynek o zatrzymywanie<br>fałszywych e-maili z adresem marki.</p></div>
+<div class="txt"><h1>17 z 94</h1><p>znanych marek nie prosi skrzynek<br>o zatrzymywanie fałszywych e-maili<br>z adresem marki.</p></div>` },
   // wpis EN o poczcie znanych marek (tłumaczenie 1:1 obrazka „marki”; liczby pilnuje research-podszycie/wpis/page_en.py)
   marki_en: { cls: 'marki', pre: `<img class="ill" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/marki-maska.jpg').toString('base64')}"><img class="ill2" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/marki-maska-tel.jpg').toString('base64')}">`, foot: '<b>web<span>skan</span>.com</b> · as of 10 Dec 2026', html: `
-<div class="head"><h1>17 of 94</h1><p>well-known brands in Poland do not ask mailboxes<br>to stop fake emails sent from their address.</p></div>
-<div class="txt"><h1>17 of 94</h1><p>well-known brands in Poland<br>do not ask mailboxes to stop fake<br>emails sent from their address.</p></div>` },
+<div class="head"><h1>17 of 94</h1><p>well-known brands in Poland do not ask mailboxes<br>to stop fake emails that use the brand’s address.</p></div>
+<div class="txt"><h1>17 of 94</h1><p>well-known brands in Poland<br>do not ask mailboxes to stop fake<br>emails that use the brand’s address.</p></div>` },
   // wpis EN o platformach (tłumaczenie 1:1 obrazka „platformy”; te same liczby i koperty)
   platformy_en: { cls: 'platformy', pre: `<img class="ill" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/platformy-sklepy.jpg').toString('base64')}"><img class="ill2" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/platformy-sklepy-tel.jpg').toString('base64')}">`, foot: '<b>web<span>skan</span>.com</b> · measured 27 Nov 2026', html: `
 <div class="band"></div><div class="head"><h1 style="font-size:44px">Before the customer clicks anything</h1><p>In our sample, this share of shops reported the visit<br>to Google with no sign of consent, or to Facebook.</p></div>
