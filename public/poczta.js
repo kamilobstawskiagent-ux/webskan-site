@@ -68,6 +68,34 @@
       err: 'The domain could not be checked right now. Try again in a moment.', conn: 'Could not connect. Try again in a moment.'
     };
   }
+  // Wpis o markach (form data-slownik="marki"): to samo słownictwo co w tekście – „prosi”, „instrukcja”, „fałszywy e-mail”, nazwy ustawień.
+  if (form.getAttribute('data-slownik') === 'marki') {
+    if (document.documentElement.lang === 'en') {
+      V.chroni = ['ok', 'The company asks mailboxes to stop fake emails that use this address'];
+      V.tylko_raporty = ['mid', 'Monitor only: the company does not ask mailboxes to stop fake emails'];
+      V.brak = ['mid', 'No instruction: the company does not tell mailboxes what to do with a fake email'];
+      V.niepelne = ['mid', 'There is an instruction, but it is faulty or covers only some messages'];
+      D.reject = 'Setting “reject”: the company asks mailboxes not to accept messages that use its address but cannot be confirmed as coming from it.';
+      D.quarantine = 'Setting “to spam”: the company asks mailboxes to put in spam messages that use its address but cannot be confirmed as coming from it.';
+      D.none = 'Setting “monitor only” (p=none): the company only asks for reports; what to do with a fake email is up to the mailbox.';
+      D.brak = 'There is no instruction (DMARC). What to do with a fake email is up to the mailbox.';
+      D.wiele = 'There is more than one instruction at once, and in that case mailboxes ignore all of them.';
+      D.bledny = 'There is an instruction, but the setting cannot be read from it.';
+      T.format = 'This does not look like an email address or a domain. Enter, for example: support@your-supplier.com';
+    } else {
+      V.chroni = ['ok', 'Firma prosi skrzynki o zatrzymywanie fałszywych e-maili z tym adresem'];
+      V.tylko_raporty = ['mid', 'Tylko obserwuje: firma nie prosi o zatrzymywanie fałszywych e-maili'];
+      V.brak = ['mid', 'Brak instrukcji: firma nie mówi skrzynkom, co zrobić z fałszywym e-mailem'];
+      V.niepelne = ['mid', 'Instrukcja jest, ale błędna albo obejmuje tylko część wiadomości'];
+      D.reject = 'Ustawienie „odrzucaj”: firma prosi skrzynki, żeby nie przyjmowały wiadomości, które mają jej adres, ale których nie da się potwierdzić.';
+      D.quarantine = 'Ustawienie „do spamu”: firma prosi skrzynki, żeby odkładały do spamu wiadomości, które mają jej adres, ale których nie da się potwierdzić.';
+      D.none = 'Ustawienie „tylko obserwuje” (p=none): firma prosi tylko o raporty, a co zrobić z fałszywym e-mailem, skrzynka decyduje sama.';
+      D.brak = 'Nie ma instrukcji (DMARC). Co zrobić z fałszywym e-mailem, skrzynka decyduje sama.';
+      D.wiele = 'Jest więcej niż jedna instrukcja naraz, a wtedy skrzynki pomijają wszystkie.';
+      D.bledny = 'Instrukcja jest, ale nie da się z niej odczytać ustawienia.';
+      T.format = 'To nie wygląda na adres e-mail ani domenę. Wpisz na przykład: bok@twoj-dostawca.pl';
+    }
+  }
   function show(r) {
     out.textContent = '';
     var v = V[r.verdict] || V.niepelne;
