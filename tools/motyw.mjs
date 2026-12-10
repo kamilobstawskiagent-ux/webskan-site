@@ -101,6 +101,15 @@ body.tel.k-platformy .logo{display:flex;left:50%;transform:translateX(-50%)}
 body.tel.k-platformy .foot{display:block;z-index:2;left:0;right:0;top:auto;bottom:10px;text-align:center;font-size:20px}
 body.tel.k-platformy .lab{bottom:42px;width:250px;margin-left:-125px;font-size:21px;line-height:1.1}body.tel.k-platformy .lab b{display:block;font-size:46px;margin:5px 0 0}
 body.tel.k-platformy .l1{left:237px}body.tel.k-platformy .l2{left:456px}body.tel.k-platformy .l3{left:673px}
+/* marki (10.12): scena z Groka „koperta w masce w szczelinie na listy”; puste miejsce po lewej (og) i u góry (tel) na napis; liczby 17 z 94 sprawdza research-podszycie/wpis/page.py */
+.k-marki{background:#063D4C}.k-marki .ill{left:0;top:-22px;width:1200px;height:675px}
+.k-marki .txt{top:168px;width:560px}.k-marki .txt h1{font-size:112px;line-height:.95;letter-spacing:-4px}.k-marki .txt p{font-size:31px;line-height:1.26;margin-top:20px}
+.k-marki .head{display:none}.k-marki .foot{z-index:2}
+body.tel.k-marki .ill{display:none}body.tel.k-marki .ill2{display:block;position:absolute;left:0;top:-67px;width:800px}
+body.tel.k-marki .txt{display:none}body.tel.k-marki .logo{display:flex;left:50%;top:34px;transform:translateX(-50%)}
+body.tel.k-marki .head{display:block;position:absolute;z-index:2;left:40px;right:40px;top:96px;text-align:center}
+body.tel.k-marki .head h1{font-size:92px;line-height:1;letter-spacing:-3px}body.tel.k-marki .head p{margin-top:10px;font-size:29px;line-height:1.24}
+body.tel.k-marki .foot{left:0;right:0;bottom:14px;text-align:center;font-size:21px;color:#EAF2F1}
 /* google (3.12 noc): ilustracja od Kamila (Grok, scena „sortownia”) jako tło; wolne miejsce jest u góry, więc napis idzie szerokim pasem */
 .k-google{background:#144450}
 .k-google .txt{top:112px;width:1072px}.k-google .txt h1{font-size:54px;line-height:1.02;letter-spacing:-1.8px}.k-google .txt p{font-size:25px;line-height:1.3;margin-top:12px}
@@ -183,6 +192,10 @@ const pages = {
 <div class="txt"><h1>Zanim klient cokolwiek kliknie</h1><p>W naszej próbie tyle sklepów zgłosiło wizytę do Google bez znaku o zgodzie<br>albo do Facebooka. Pomiar 27.11.2026.</p></div>
 ${koperty('o', [[404, 11], [673, 7], [940, 3]], 272, 34, 4, 40, 30)}${koperty('t', [[237, 11], [456, 7], [673, 3]], 572, 44, 3, 58, 46)}
 <div class="lab l1">PrestaShop<b>54 %</b></div><div class="lab l2">WooCommerce<b>34 %</b></div><div class="lab l3">Shopify<b>14 %</b></div>` },
+  // wpis o poczcie znanych marek (liczby z research-podszycie/wpis/nums.json; page.py pilnuje zgodności przez wpis/obrazek.json)
+  marki: { pre: `<img class="ill" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/marki-maska.jpg').toString('base64')}"><img class="ill2" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/marki-maska-tel.jpg').toString('base64')}">`, foot: '<b>web<span>skan</span>.com</b> · stan z 10.12.2026', html: `
+<div class="head"><h1>17 z 94</h1><p>znanych marek nie prosi skrzynek o zatrzymywanie<br>e-maili, które tylko udają ich adres.</p></div>
+<div class="txt"><h1>17 z 94</h1><p>znanych marek nie prosi skrzynek<br>o zatrzymywanie e-maili, które<br>tylko udają ich adres.</p></div>` },
   // wpis EN o platformach (tłumaczenie 1:1 obrazka „platformy”; te same liczby i koperty)
   platformy_en: { cls: 'platformy', pre: `<img class="ill" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/platformy-sklepy.jpg').toString('base64')}"><img class="ill2" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/platformy-sklepy-tel.jpg').toString('base64')}">`, foot: '<b>web<span>skan</span>.com</b> · measured 27 Nov 2026', html: `
 <div class="band"></div><div class="head"><h1 style="font-size:44px">Before the customer clicks anything</h1><p>In our sample, this share of shops reported the visit<br>to Google with no sign of consent, or to Facebook.</p></div>
