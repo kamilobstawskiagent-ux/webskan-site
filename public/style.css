@@ -569,3 +569,19 @@ header+main>.hero.rd:first-child{padding:20px 0 22px}.hero.rd h1{margin-bottom:1
 .post .pltab td:nth-child(3),.post .pltab td:nth-child(4){color:inherit;font-weight:400;white-space:normal}.nw{white-space:nowrap}
 @media(min-width:641px){.post .pltab td:nth-child(n+2){white-space:nowrap}}
 @media(max-width:640px){.post ul.plleg{flex-direction:column}}
+
+/* wpis o markach i poczcie (11.12.2026) */
+.post ul.blist{list-style:none;margin:18px 0 26px;padding:0;background:var(--paper,#fff);border-radius:14px;box-shadow:var(--lift,0 2px 14px rgba(14,59,67,.08))}
+.post ul.blist li{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin:0;padding:12px 18px;border-bottom:1px solid var(--line);line-height:1.35}
+.post ul.blist li:last-child{border-bottom:0}
+.blist .n{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;min-width:0;padding-top:3px}.blist .n b{font-weight:600}.blist .n code{font-size:13.5px;color:var(--mute);background:none;border:0;padding:0;overflow-wrap:anywhere}
+.blist .n small{flex-basis:100%;font-size:14.5px;color:var(--soft);line-height:1.4;margin-top:3px}
+.post ul.blist li{flex-wrap:wrap}.blist .n{flex:1 1 0}.blist small.u{flex-basis:100%;font-size:14.5px;color:var(--soft);line-height:1.45;margin-top:-6px}
+.blist.legend .n small{font-size:15.5px;color:inherit;margin-top:0}.post ul.blist.legend li{align-items:center}.blist.legend .n{padding-top:0}
+.blist .st{flex:none;font:600 12.5px/1 var(--mono);padding:7px 10px;border-radius:999px;white-space:nowrap}
+.blist .st.odrzucaj{background:#0E4A50;color:#fff}.blist .st.spam{background:#8DBDBA;color:#0B2F34}.blist .st.czesc,.blist .st.sprzeczne{background:#E6EDEC;color:#0B2F34}
+.blist .st.obserwuje,.blist .st.brak{background:#FBF1D8;color:#5A4208}.nw{white-space:nowrap}
+.post .ball h3{margin:26px 0 0;font-size:17px}.post .ball h3 span{color:var(--mute);font-weight:400}.post .ball p.gnote{margin:4px 0 0;font-size:14.5px;color:var(--soft)}
+.post .ball ul.blist{margin:10px 0 0;box-shadow:none;border:0;background:none}.post .ball ul.blist li{padding:9px 2px}
+.post .pbars li.sep{margin-top:10px;padding-top:14px;border-top:1px dashed var(--line)}
+@media(max-width:480px){.post ul.blist li{padding:11px 14px;gap:10px}.blist .st{font-size:11.5px;padding:6px 8px}.blist .n code{flex-basis:100%}}

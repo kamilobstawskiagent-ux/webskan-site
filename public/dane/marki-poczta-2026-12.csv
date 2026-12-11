@@ -1,0 +1,99 @@
+grupa,marka,domena,ustawienie,rekord_dmarc_txt,drugi_rekord_przez_cname,spf_koncowka,ma_rekord_mx,data_pomiaru
+Wymienione w raporcie CERT Polska,OLX,olx.pl,odrzucaj,v=DMARC1; p=reject; rua=mailto:k6zc3g74cn@rua.powerdmarc.com; ruf=mailto:k6zc3g74cn@ruf.powerdmarc.com; fo=1;,,-all,tak,2026-12-11
+Wymienione w raporcie CERT Polska,Allegro,allegro.pl,do spamu,v=DMARC1; p=quarantine; adkim=r; aspf=r; rf=afrf;,,-all,tak,2026-12-11
+Wymienione w raporcie CERT Polska,Orlen,orlen.pl,do spamu,v=DMARC1;p=quarantine;sp=none;rua=mailto:3ce0984604@rua.easydmarc.eu;ruf=mailto:3ce0984604@ruf.easydmarc.eu;fo=1,,-all,tak,2026-12-11
+Wymienione w raporcie CERT Polska,TVN,tvn.pl,odrzucaj,v=DMARC1; p=reject; rua=mailto:dmarc_agg@vali.email; ruf=mailto:MjczNDM4@ruf.vali.email; fo=1; ri=3600,,~all,tak,2026-12-11
+Wymienione w raporcie CERT Polska,Polsat News,polsatnews.pl,brak instrukcji,,,brak,tak,2026-12-11
+Wymienione w raporcie CERT Polska,Wprost,wprost.pl,tylko obserwuje,"v=DMARC1; p=none; rua=mailto:postmaster@wprost.pl, mailto:dmarc@wprost.pl; pct=100; adkim=r; aspf=r",,~all,tak,2026-12-11
+Wymienione w raporcie CERT Polska,e-TOLL,etoll.gov.pl,do spamu,v=DMARC1; p=quarantine;  rua=mailto:postmaster@etoll.gov.pl,,-all,tak,2026-12-11
+Wymienione w raporcie CERT Polska,Urząd Patentowy RP,uprp.gov.pl,do spamu,v=DMARC1; p=quarantine; sp=quarantine; rua=mailto:dmarc@uprp.gov.pl;,,-all,tak,2026-12-11
+Wymienione w raporcie CERT Polska,BLIK,blik.com,do spamu,v=DMARC1;p=quarantine;sp=none;fo=1:d:s;pct=100;rua=mailto:dmarc@blik.com;ruf=mailto:dmarc@blik.com;adkim=r;aspf=r;ri=3600,,-all,tak,2026-12-11
+Wymienione w raporcie CERT Polska,Tauron,tauron.pl,odrzucaj,v=DMARC1;p=reject;sp=reject;aspf=s;adkim=s;fo=1:d:s;rua=mailto:dmarc-reports@tauron.pl;ruf=mailto:dmarc-reports@tauron.pl,,-all,tak,2026-12-11
+Wymienione w raporcie CERT Polska,InPost,inpost.pl,do spamu,"v=DMARC1;p=quarantine;rua=mailto:dmarcreports@inpost.pl,mailto:dmarc_agg@vali.email;ruf=mailto:dmarcforensics@inpost.pl;",,-all,tak,2026-12-11
+Wymienione w raporcie CERT Polska,Urząd Statystyczny w Warszawie (GUS),stat.gov.pl,odrzucaj,v=DMARC1; p=reject; sp=reject; rua=mailto:dmarc.rua@stat.gov.pl; ruf=mailto:dmarc.ruf@stat.gov.pl;,,-all,tak,2026-12-11
+Wymienione w raporcie CERT Polska,Narodowy Fundusz Zdrowia,nfz.gov.pl,do spamu,v=DMARC1; p=quarantine; rua=mailto:hostmaster@nfz.gov.pl,,-all,tak,2026-12-11
+Wymienione w raporcie CERT Polska,e-Urząd Skarbowy,podatki.gov.pl,do spamu,v=DMARC1;p=quarantine;pct=100;rua=mailto:postmaster@podatki.gov.pl,,-all,tak,2026-12-11
+Wymienione w raporcie CERT Polska,Ministerstwo Finansów / KAS,mf.gov.pl,odrzucaj,v=DMARC1; p=reject; rua=mailto:postmaster@mf.gov.pl,,-all,tak,2026-12-11
+Wymienione w raporcie CERT Polska,PKO Bank Polski,pkobp.pl,odrzucaj,v=DMARC1;p=reject;sp=quarantine;fo=1:d:s;pct=100;rua=mailto:dmarc@pkobp.pl;ruf=mailto:dmarc@pkobp.pl;adkim=r;aspf=r;ri=43200,,-all,tak,2026-12-11
+Wymienione w raporcie CERT Polska,Spotify,spotify.com,odrzucaj,v=DMARC1; p=reject; sp=reject; pct=100; fo=1; rf=afrf; rua=mailto:6jxge2ly@ag.eu.dmarcian.com;,,~all,tak,2026-12-11
+Wymienione w raporcie CERT Polska,Poczta Polska,poczta-polska.pl,do spamu,v=DMARC1; p=quarantine; rua=mailto:dmarc@poczta-polska.pl; ruf=mailto:dmarc@poczta-polska.pl; sp=quarantine; fo=1; pct=100; ri=86400,,-all,tak,2026-12-11
+Wymienione w raporcie CERT Polska,e-Doręczenia,edoreczenia.gov.pl,do spamu,v=DMARC1; p=quarantine; rua=mailto:dmarc@coi.gov.pl; ruf=mailto:security@coi.gov.pl,,-all,tak,2026-12-11
+Wymienione w raporcie CERT Polska,Biznes.gov.pl,biznes.gov.pl,odrzucaj,v=DMARC1; p=reject; rua=mailto:postmaster@biznes.gov.pl; fo=1;,,-all,tak,2026-12-11
+Wymienione w raporcie CERT Polska,Przelewy24,przelewy24.pl,tylko obserwuje,v=DMARC1; p=none; rua=mailto:dmarc-rua@przelewy24.pl,,-all,tak,2026-12-11
+Wymienione w raporcie CERT Polska,Ministerstwo Spraw Zagranicznych,msz.gov.pl,do spamu,v=DMARC1; p=quarantine; aspf=r; sp=reject; rua=mailto:dmarc@msz.gov.pl; ruf=mailto:dmarc@msz.gov.pl,,-all,tak,2026-12-11
+Wymienione w raporcie CERT Polska,Ministerstwo Cyfryzacji,cyfra.gov.pl,do spamu,v=DMARC1; p=quarantine; rua=mailto:dmarc@coi.gov.pl; ruf=mailto:security@coi.gov.pl,,-all,tak,2026-12-11
+Banki,Bank Pekao,pekao.com.pl,do spamu,v=DMARC1;p=quarantine;rua=mailto:dmarc.info@pekao.com.pl!5m;pct=100;adkim=r;aspf=r;ri=86400,,-all,tak,2026-12-11
+Banki,Erste Bank Polska (dawniej Santander Bank Polska),erste.pl,odrzucaj,v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s; rua=mailto:dmarc_rua@emaildefense.proofpoint.com; ruf=mailto:dmarc_ruf@emaildefense.proofpoint.com,,-all,tak,2026-12-11
+Banki,ING Bank Śląski,ing.pl,odrzucaj,"v=DMARC1; p=reject; rua=mailto:DMARC.feedback@ing.pl,mailto:ejdvezzq@ag.eu.dmarcadvisor.com; fo=1; pct=100",,-all,tak,2026-12-11
+Banki,mBank,mbank.pl,do spamu,v=DMARC1;p=quarantine;rua=mailto:dmarc-reports@mbank.pl;ruf=mailto:dmarc-reports@mbank.pl;sp=quarantine;fo=1:d:s;pct=100;ri=43200;adkim=r;aspf=r,,-all,tak,2026-12-11
+Banki,BNP Paribas Bank Polska,bnpparibas.pl,odrzucaj,v=DMARC1; p=reject; fo=1; rua=mailto:f1rg2pej@ag.eu.dmarcian.com; ruf=mailto:f1rg2pej@fr.eu.dmarcian.com,,-all,tak,2026-12-11
+Banki,Bank Millennium,bankmillennium.pl,odrzucaj,v=DMARC1; p=reject; sp=reject; np=reject; adkim=s; aspf=s; rua=mailto:dmarc-raport@bankmillennium.pl; ruf=mailto:dmarc-raport@bankmillennium.pl; fo=1;,,-all,tak,2026-12-11
+Banki,Citi Handlowy (Bank Handlowy w Warszawie),citihandlowy.pl,odrzucaj,"v=DMARC1; p=reject; rua=mailto:dmarc_rua@emaildefense.proofpoint.com,mailto:dmarc.reports.rua@citi.com",,-all,tak,2026-12-11
+Banki,SGB-Bank (Spółdzielcza Grupa Bankowa),sgb.pl,"do spamu, połowa",v=DMARC1; p=quarantine; sp=none; rua=mailto:DMARC.Report@sgb.pl; ruf=mailto:DMARC.Report@sgb.pl; pct=50; fo=1;,,-all,tak,2026-12-11
+Banki,Bank Polskiej Spółdzielczości (Grupa BPS),bankbps.pl,tylko obserwuje,v=DMARC1; p=none; rua=mailto:dmarc@bankbps.pl,,~all,tak,2026-12-11
+Banki,Alior Bank,alior.pl,do spamu,v=DMARC1; p=quarantine; pct=100; rua=mailto:dmarc-aggregate@alior.pl; ruf=mailto:dmarc-forensic@alior.pl; adkim=r; rf=afrf; fo=1,,-all,tak,2026-12-11
+Banki,Credit Agricole Bank Polska,credit-agricole.pl,tylko obserwuje,v=DMARC1; p=none; sp=none; rua=mailto:dmarc@credit-agricole.pl; ruf=mailto:dmarc@credit-agricole.pl; fo=1,,-all,tak,2026-12-11
+Banki,VeloBank,velobank.pl,do spamu,v=DMARC1; p=quarantine; pct=100; rua=mailto:dmarc-reports@velobank.pl; ruf=mailto:dmarc-reports@velobank.pl; rf=afrf; sp=reject; fo=d:s; adkim=r; aspf=r,,-all,tak,2026-12-11
+Banki,Nest Bank,nestbank.pl,odrzucaj,v=DMARC1; p=reject; rua=mailto:re+qfj2k3ppzsd@dmarc.postmarkapp.com; sp=reject; aspf=r;,,-all,tak,2026-12-11
+Banki,BOŚ Bank (Bank Ochrony Środowiska),bosbank.pl,do spamu,v=DMARC1; p=quarantine; rua=mailto:dmarc_rua@bosbank.pl; ruf=mailto:dmarc_ruf@bosbank.pl;fo=1,,-all,tak,2026-12-11
+Banki,Bank Pocztowy,pocztowy.pl,do spamu,v=DMARC1; p=quarantine; rua=mailto:dmarc@pocztowy.pl;,,~all,tak,2026-12-11
+Banki,Revolut,revolut.com,do spamu,"v=DMARC1; p=quarantine; pct=100; sp=quarantine; rua=mailto:revolut@rua.netcraft.com,mailto:dmarc@revolut.com; ruf=mailto:revolut@ruf.netcraft.com,mailto:dmarc@revolut.com;",,~all,tak,2026-12-11
+Banki,UniCredit,unicredit.pl,do spamu,v=DMARC1;p=quarantine;rua=mailto:dmarc-aggregate@unicredit.pl,,~all,tak,2026-12-11
+Kurierzy i poczta,DPD Polska,dpd.com.pl,do spamu,v=DMARC1; p=quarantine; sp=none; rf=afrf; ri=86400; rua=mailto:dmarc-report@dpd.com.pl;,,-all,tak,2026-12-11
+Kurierzy i poczta,ORLEN Paczka,orlenpaczka.pl,do spamu,v=DMARC1; p=quarantine; pct=100; rua=mailto:dmarc@orlenpaczka.pl,,~all,tak,2026-12-11
+Kurierzy i poczta,GLS Poland,gls-group.eu,do spamu,"v=DMARC1;  p=quarantine; pct=100; sp=quarantine; rua=mailto:dmarc-reports@gls-group.com,  mailto:mpmiqzah@ag.eu.dmarcadvisor.com",,-all,tak,2026-12-11
+Kurierzy i poczta,UPS Polska,ups.com,odrzucaj,v=DMARC1; p=reject; rua=mailto:dmarc_rua@emaildefense.proofpoint.com;ruf=mailto:dmarc_ruf@emaildefense.proofpoint.com; fo=1,,-all,tak,2026-12-11
+Kurierzy i poczta,FedEx Express Poland,fedex.com,odrzucaj,"v=DMARC1; p=reject; pct=100; rua=mailto:dmarc_rua@emaildefense.proofpoint.com,mailto:dmarc@fedex.com; ruf=mailto:dmarc_ruf@emaildefense.proofpoint.com,mailto:dmarc@fedex.com; fo=1",,-all,tak,2026-12-11
+Kurierzy i poczta,Meest,meest.com,do spamu,"v=DMARC1; p=quarantine; rua=mailto:1f6bcbdfe4b543139a21353f54bc8280@dmarc-reports.cloudflare.net,mailto:smg.spam@meest.com;",,-all,tak,2026-12-11
+Kurierzy i poczta,DHL (eCommerce i Express),dhl.com,odrzucaj,v=DMARC1; p=reject; fo=0; rua=mailto:dmarc-reports@dhl.com;,,~all,tak,2026-12-11
+Kurierzy i poczta,Nova Post,novapost.com,tylko obserwuje,v=DMARC1;p=none;rua=mailto:dmarc@novadigital.com;ruf=mailto:dmarc@novadigital.com;fo=1,,~all,tak,2026-12-11
+Energia i gaz,PGE (PGE Obrót),gkpge.pl,do spamu,v=DMARC1;p=quarantine;sp=quarantine;adkim=r;aspf=r;rua=mailto:dmarc.reports@gkpge.pl;ruf=mailto:dmarc.reports@gkpge.pl;fo=1:d:s,,-all,tak,2026-12-11
+Energia i gaz,Enea,enea.pl,do spamu,v=DMARC1;p=quarantine;sp=quarantine;pct=100;rua=mailto:dmarc@enea.pl;ruf=mailto:dmarc@enea.pl,,-all,tak,2026-12-11
+Energia i gaz,Energa (Energa Obrót),energa.pl,brak instrukcji,,,~all,tak,2026-12-11
+Energia i gaz,E.ON Polska,eon.pl,odrzucaj,v=DMARC1; p=reject; sp=reject; fo=1; rua=mailto:dmarc.reporting@eon.pl,,-all,tak,2026-12-11
+Energia i gaz,myORLEN (dawniej PGNiG Obrót Detaliczny),myorlen.pl,do spamu,v=DMARC1;p=quarantine;sp=none;rua=mailto:3ce0984604@rua.easydmarc.eu;ruf=mailto:3ce0984604@ruf.easydmarc.eu;fo=1,,-all,tak,2026-12-11
+Energia i gaz,PGE Dystrybucja,pgedystrybucja.pl,do spamu,v=DMARC1;p=quarantine;sp=quarantine;adkim=r;aspf=r;rua=mailto:dmarc.reports@pgedystrybucja.pl;ruf=mailto:dmarc.reports@pgedystrybucja.pl;fo=1:d:s,,-all,tak,2026-12-11
+Energia i gaz,Tauron Dystrybucja,tauron-dystrybucja.pl,odrzucaj,v=DMARC1;p=reject;sp=reject;aspf=s;adkim=s;fo=1:d:s;rua=mailto:dmarc-reports@tauron-dystrybucja.pl;ruf=mailto:dmarc-reports@tauron-dystrybucja.pl,,-all,tak,2026-12-11
+Energia i gaz,Energa-Operator,energa-operator.pl,brak instrukcji,,,~all,tak,2026-12-11
+Energia i gaz,Stoen Operator,stoen.pl,do spamu,v=DMARC1; p=quarantine; sp=reject; rua=mailto:admin@stoen.pl;,,-all,tak,2026-12-11
+Ubezpieczyciele,PZU,pzu.pl,do spamu,v=DMARC1; p=quarantine; rua=mailto:admin@pzu.pl; ruf=mailto:admin@pzu.pl; fo=1,,-all,tak,2026-12-11
+Ubezpieczyciele,Warta,warta.pl,do spamu,v=DMARC1; p=quarantine; sp=quarantine;,,-all,tak,2026-12-11
+Ubezpieczyciele,ERGO Hestia,ergohestia.pl,tylko obserwuje,v=DMARC1;p=none;rua=mailto:dmarc@ergohestia.pl;ruf=mailto:dmarc@ergohestia.pl,,-all,tak,2026-12-11
+Ubezpieczyciele,UNIQA,uniqa.pl,do spamu,"v=DMARC1; p=quarantine; fo=1; rua=mailto:dmarc_rua@emaildefense.proofpoint.com,mailto:dmarc-reports@uniqa.pl; ruf=mailto:dmarc_ruf@emaildefense.proofpoint.com,mailto:dmarc-reports@uniqa.pl;",,-all,tak,2026-12-11
+Ubezpieczyciele,Allianz,allianz.pl,odrzucaj,v=DMARC1; p=reject; fo=1; ri=3600; rua=mailto:Rua-allianz@allianz.com; ruf=mailto:Ruf-allianz@allianz.com,,~all,tak,2026-12-11
+Ubezpieczyciele,Compensa,compensa.pl,do spamu,v=DMARC1; p=quarantine; pct=100; ruf=mailto:dmarc.admin@compensa.pl; rua=mailto:dmarc.admin@compensa.pl; adkim=r; aspf=r,,-all,tak,2026-12-11
+Ubezpieczyciele,Generali,generali.pl,do spamu,v=DMARC1; p=quarantine; fo=1; rua=mailto:dmarc-rua@generali.pl,,-all,tak,2026-12-11
+Ubezpieczyciele,Nationale-Nederlanden,nn.pl,odrzucaj,"v=DMARC1; p=reject; sp=reject; adkim=r; aspf=r; rua=mailto:dmarc@nn.pl,mailto:dmarc_agg@vali.email",,-all,tak,2026-12-11
+Ubezpieczyciele,InterRisk,interrisk.pl,do spamu,v=DMARC1; p=quarantine; pct=100; ruf=mailto:dmarc.admin@interrisk.pl; rua=mailto:dmarc.admin@interrisk.pl; adkim=r; aspf=r,,-all,tak,2026-12-11
+Ubezpieczyciele,Vienna Life,viennalife.pl,do spamu,v=DMARC1; p=quarantine; pct=100; ruf=mailto:dmarc.admin@viennalife.pl; rua=mailto:dmarc.admin@viennalife.pl; adkim=r; aspf=r,,-all,tak,2026-12-11
+"Telefon, internet, telewizja",Orange Polska,orange.pl,tylko obserwuje,v=DMARC1;p=none;sp=none;pct=100;rua=mailto:dmarc@orange.pl;,,-all,tak,2026-12-11
+"Telefon, internet, telewizja",Play (P4),play.pl,do spamu,v=DMARC1; p=quarantine; rua=mailto:mailauth-reports@play.pl; ruf=mailto:mailauth-reports@play.pl;,,-all,tak,2026-12-11
+"Telefon, internet, telewizja",T-Mobile Polska,t-mobile.pl,do spamu,v=DMARC1; p=quarantine; sp=quarantine; pct=100; rua=mailto:rua@t-mobile.pl; ruf=mailto:ruf@t-mobile.pl; fo=1,,brak odczytu (błąd DNS w dniu pomiaru),tak,2026-12-11
+"Telefon, internet, telewizja",Plus (Polkomtel),plus.pl,tylko obserwuje,v=DMARC1; p=none; rua=mailto:raportydmarc@plus.pl; ruf=mailto:raportydmarc@plus.pl; fo=1; sp=none;,,-all,tak,2026-12-11
+"Telefon, internet, telewizja",Vectra,vectra.pl,tylko obserwuje,v=DMARC1; p=none; rua=mailto:dmarc-reports@vectra.pl,,-all,tak,2026-12-11
+"Telefon, internet, telewizja",Netia,netia.pl,tylko obserwuje,"v=DMARC1; p=none; rua=mailto:DMARC.Reports@netia.pl,mailto:dmarc_agg@vali.email; sp=none;",,-all,tak,2026-12-11
+"Telefon, internet, telewizja",Polsat Box (Cyfrowy Polsat),polsatbox.pl,odrzucaj,v=DMARC1; p=reject;,,-all,tak,2026-12-11
+"Telefon, internet, telewizja",CANAL+ Polska,canalplus.com,odrzucaj,"v=DMARC1;p=reject;rua=mailto:canalplus.rua@emailsecurity.merox.io,mailto:dmarcsecurity@canal-plus.com;ruf=mailto:canalplus.ruf@emailsecurity.merox.io,mailto:dmarcsecurity@canal-plus.com;adkim=s;fo=1",,-all,tak,2026-12-11
+Serwisy państwowe,ZUS,zus.pl,do spamu,v=DMARC1; p=quarantine; pct=100; adkim=s; aspf=s; ruf=mailto:dmarc_report@zus.pl; rua=mailto:dmarc_report@zus.pl; rf=afrf; fo=1;,,-all,tak,2026-12-11
+Serwisy państwowe,Internetowe Konto Pacjenta (pacjent.gov.pl),pacjent.gov.pl,tylko obserwuje,v=DMARC1;p=none;adkim=r;aspf=r;rua=mailto:dmarc@cez.gov.pl,,-all,tak,2026-12-11
+Serwisy państwowe,mObywatel,mobywatel.gov.pl,brak instrukcji,,,brak,nie,2026-12-11
+Serwisy państwowe,Policja,policja.pl,do spamu,v=DMARC1; p=quarantine; sp=none; rua=mailto:dmarc@policja.pl; ruf=mailto:dmarc@policja.pl;fo=1,,-all,tak,2026-12-11
+Serwisy państwowe,Portal Informacyjny Sądów Powszechnych,wroclaw.sa.gov.pl,do spamu,v=DMARC1; p=quarantine; rua=mailto:dmarc-rua@wroclaw.sa.gov.pl; ruf=mailto:dmarc-ruf@wroclaw.sa.gov.pl; fo=1,,-all,tak,2026-12-11
+Serwisy państwowe,CEPiK – Historia Pojazdu,historiapojazdu.gov.pl,do spamu,v=DMARC1; p=quarantine; rua=mailto:dmarc@coi.gov.pl; ruf=mailto:security@coi.gov.pl,,-all,tak,2026-12-11
+Serwisy państwowe,Profil Zaufany,pz.gov.pl,do spamu,v=DMARC1; p=quarantine; rua=mailto:dmarc@coi.gov.pl; ruf=mailto:security@coi.gov.pl,,-all,tak,2026-12-11
+Zakupy i płatności,Temu,temu.com,odrzucaj,v=DMARC1; p=reject; rua=mailto:dmarc_reports@temu.com,,-all,tak,2026-12-11
+Zakupy i płatności,Media Expert,mediaexpert.pl,odrzucaj,v=DMARC1; p=reject; rua=mailto:postmaster@sungroup.pl,,~all,tak,2026-12-11
+Zakupy i płatności,AliExpress,aliexpress.com,odrzucaj,v=DMARC1; p=reject; rua=mailto:dmarc-ap@service.alibaba.com; ruf=mailto:dmarc-ap@service.alibaba.com,,-all,tak,2026-12-11
+Zakupy i płatności,SHEIN,shein.com,do spamu,v=DMARC1; p=quarantine; rua=mailto:mailauth-reports@shein.com,,~all,tak,2026-12-11
+Zakupy i płatności,Empik,empik.com,odrzucaj,v=DMARC1;p=reject;pct=100;rua=mailto:dmarc@empik.com;ri=86400;fo=1;,,-all,tak,2026-12-11
+Zakupy i płatności,Rossmann,rossmann.pl,tylko obserwuje,v=DMARC1; p=none; rua=mailto:ms@rossmann.pl; ruf=mailto:ms@rossmann.pl; fo=1,,-all,tak,2026-12-11
+Zakupy i płatności,Erli,erli.pl,tylko obserwuje,v=DMARC1; p=none; rua=mailto:reportmessages@erli.pl,v=DMARC1; p=none; rua=mailto:dmarc@emaillabs.net.pl,-all,tak,2026-12-11
+Zakupy i płatności,Amazon,amazon.pl,do spamu,v=DMARC1;p=quarantine;pct=100;rua=mailto:report@dmarc.amazon.com;ruf=mailto:report@dmarc.amazon.com,,-all,tak,2026-12-11
+Zakupy i płatności,Vinted,vinted.pl,do spamu,v=DMARC1; p=quarantine; pct=100; rua=mailto:dmarc-reports@vinted.com;,,-all,tak,2026-12-11
+Zakupy i płatności,PayU,payu.com,do spamu,v=DMARC1;p=quarantine;adkim=r;aspf=r;rua=mailto:dns-tech@payu.com;ruf=mailto:dns-tech@payu.com;fo=1:d:s,,-all,tak,2026-12-11
+Zakupy i płatności,Autopay (dawniej Blue Media),autopay.pl,odrzucaj,"v=DMARC1; p=reject; pct=100; fo=1; ri=86400; rua=mailto:78778734@inbox.ondmarc.com,mailto:cfe068d7@inbox.eu.redsift.cloud,mailto:65a1eed7@in.mailhardener.com,mailto:helpdesk.dmarc@autopay.pl; ruf=mailto:78778734@inbox.ondmarc.com,mailto:cfe068d7@inbox.eu.redsift.cloud,mailto:65a1eed7@in.mailhardener.com,mailto:helpdesk.dmarc@autopay.pl",,~all,tak,2026-12-11
+Zakupy i płatności,Tpay,tpay.com,dwie sprzeczne instrukcje,"v=DMARC1; p=quarantine; rua=mailto:dmarc@tpay.com, mailto:re+lsw8jfuyss8@dmarc.postmarkapp.com;pct=100;",v=DMARC1;p=none;pct=0;rua=mailto:dmarc@vercom.pl,-all,tak,2026-12-11
+Serwisy z darmową pocztą (poza zestawieniem),Gazeta.pl,gazeta.pl,do spamu,"v=DMARC1; p=quarantine; sp=quarantine; pct=100; ri=86400; rua=mailto:qk2fagnit3@rua.powerdmarc.com,mailto:dmadmin@gazeta.pl; ruf=mailto:qk2fagnit3@ruf.powerdmarc.com,mailto:dmadmin@gazeta.pl; fo=0:1:d:s",,-all,tak,2026-12-11
+Serwisy z darmową pocztą (poza zestawieniem),Onet,onet.pl,do spamu,"v=DMARC1; p=quarantine; sp=quarantine; rua=mailto:dfe19035@in.mailhardener.com,mailto:dmarc-reports@onet.pl; ruf=mailto:dfe19035@in.mailhardener.com,mailto:dmarc-reports@onet.pl",,-all,tak,2026-12-11
+Serwisy z darmową pocztą (poza zestawieniem),Interia,interia.pl,tylko obserwuje,v=DMARC1; p=none; rua=mailto:dmarc.reports@interia.pl; ruf=mailto:dmarc.reports@interia.pl,,-all,tak,2026-12-11
+Serwisy z darmową pocztą (poza zestawieniem),Wirtualna Polska,wp.pl,tylko obserwuje,v=DMARC1; p=none; rua=mailto:dmarc@grupawp.pl,,-all,tak,2026-12-11

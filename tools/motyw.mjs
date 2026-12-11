@@ -193,11 +193,11 @@ const pages = {
 ${koperty('o', [[404, 11], [673, 7], [940, 3]], 272, 34, 4, 40, 30)}${koperty('t', [[237, 11], [456, 7], [673, 3]], 572, 44, 3, 58, 46)}
 <div class="lab l1">PrestaShop<b>54 %</b></div><div class="lab l2">WooCommerce<b>34 %</b></div><div class="lab l3">Shopify<b>14 %</b></div>` },
   // wpis o poczcie znanych marek (liczby z research-podszycie/wpis/nums.json; page.py pilnuje zgodności przez wpis/obrazek.json)
-  marki: { pre: `<img class="ill" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/marki-maska.jpg').toString('base64')}"><img class="ill2" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/marki-maska-tel.jpg').toString('base64')}">`, foot: '<b>web<span>skan</span>.com</b> · stan z 10.12.2026', html: `
+  marki: { pre: `<img class="ill" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/marki-maska.jpg').toString('base64')}"><img class="ill2" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/marki-maska-tel.jpg').toString('base64')}">`, foot: '<b>web<span>skan</span>.com</b> · stan z 11.12.2026', html: `
 <div class="head"><h1>17 z 94</h1><p>znanych marek nie prosi skrzynek o zatrzymywanie<br>fałszywych e-maili z adresem marki.</p></div>
 <div class="txt"><h1>17 z 94</h1><p>znanych marek nie prosi skrzynek<br>o zatrzymywanie fałszywych e-maili<br>z adresem marki.</p></div>` },
   // wpis EN o poczcie znanych marek (tłumaczenie 1:1 obrazka „marki”; liczby pilnuje research-podszycie/wpis/page_en.py)
-  marki_en: { cls: 'marki', pre: `<img class="ill" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/marki-maska.jpg').toString('base64')}"><img class="ill2" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/marki-maska-tel.jpg').toString('base64')}">`, foot: '<b>web<span>skan</span>.com</b> · as of 10 Dec 2026', html: `
+  marki_en: { cls: 'marki', pre: `<img class="ill" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/marki-maska.jpg').toString('base64')}"><img class="ill2" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/marki-maska-tel.jpg').toString('base64')}">`, foot: '<b>web<span>skan</span>.com</b> · as of 11 Dec 2026', html: `
 <div class="head"><h1>17 of 94</h1><p>well-known brands in Poland do not ask mailboxes<br>to stop fake emails that use the brand’s address.</p></div>
 <div class="txt"><h1>17 of 94</h1><p>well-known brands in Poland<br>do not ask mailboxes to stop fake<br>emails that use the brand’s address.</p></div>` },
   // wpis EN o platformach (tłumaczenie 1:1 obrazka „platformy”; te same liczby i koperty)
