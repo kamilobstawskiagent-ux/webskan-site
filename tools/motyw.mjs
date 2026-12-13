@@ -114,7 +114,7 @@ body.tel.k-marki .head{display:block;position:absolute;z-index:2;left:40px;right
 .k-certlista .head{display:none}.k-certlista .foot{z-index:2}
 body.tel.k-certlista .ill{display:none}body.tel.k-certlista .ill2{display:block;position:absolute;left:0;top:-67px;width:800px}
 body.tel.k-certlista .txt{display:none}body.tel.k-certlista .logo{display:flex;left:50%;top:34px;transform:translateX(-50%)}
-body.tel.k-certlista .head{display:block;position:absolute;z-index:2;left:40px;right:40px;top:96px;text-align:center}body.tel.k-certlista .head h1{font-size:120px}
+body.tel.k-certlista .head{display:block;position:absolute;z-index:2;left:44px;right:200px;top:104px;text-align:left}body.tel.k-certlista .head h1{font-size:120px}body.tel.k-certlista .head p{font-size:29px;line-height:1.26}body.tel.k-certlista .logo{left:44px;transform:none}
 body.tel.k-certlista .foot{left:0;right:0;bottom:16px;text-align:center;font-size:21px;white-space:nowrap;color:#EAF2F1}
 body.tel.k-marki .head h1{font-size:92px;line-height:1;letter-spacing:-3px}body.tel.k-marki .head p{margin-top:10px;font-size:29px;line-height:1.24}
 body.tel.k-marki .foot{left:0;right:0;bottom:12px;text-align:center;font-size:28px;color:#EAF2F1}
@@ -205,9 +205,9 @@ ${koperty('o', [[404, 11], [673, 7], [940, 3]], 272, 34, 4, 40, 30)}${koperty('t
 <div class="head"><h1>17 z 94</h1><p>znanych marek nie prosi skrzynek o zatrzymywanie<br>fałszywych e-maili z adresem marki.</p></div>
 <div class="txt"><h1>17 z 94</h1><p>znanych marek nie prosi skrzynek<br>o zatrzymywanie fałszywych e-maili<br>z adresem marki.</p></div>` },
   // wpis o liście ostrzeżeń CERT Polska (13.12): liczba główna 69 % – pilnuje research-cert-lista/wpis/page.py
-  certlista: { pre: `<img class="ill" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/certlista-hak.jpg').toString('base64')}"><img class="ill2" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/certlista-hak-tel.jpg').toString('base64')}">`, foot: '<b>web<span>skan</span>.com</b> · lista ostrzeżeń CERT Polska, 1.01.2025–9.12.2026', html: `
-<div class="head"><h1>69 %</h1><p>fałszywych stron ze znaną nazwą w adresie<br>nosi nazwę Allegro, OLX albo Vinted.</p></div>
-<div class="txt"><h1>69 %</h1><p>fałszywych stron ze znaną nazwą<br>w adresie nosi nazwę Allegro,<br>OLX albo Vinted.</p></div>` },
+  certlista: { pre: `<img class="ill" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/certlista-hak.jpg').toString('base64')}"><img class="ill2" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/certlista-hak-tel.jpg').toString('base64')}">`, foot: '<b>web<span>skan</span>.com</b> · adresy dopisane 1.01.2025–9.12.2026', html: `
+<div class="head"><h1>69 %</h1><p>adresów ze znaną nazwą<br>na liście ostrzeżeń CERT Polska<br>ma w sobie nazwę Allegro,<br>OLX albo Vinted.</p></div>
+<div class="txt"><h1>69 %</h1><p>adresów ze znaną nazwą na liście<br>ostrzeżeń CERT Polska ma w sobie<br>nazwę Allegro, OLX albo Vinted.</p></div>` },
   // wpis EN o poczcie znanych marek (tłumaczenie 1:1 obrazka „marki”; liczby pilnuje research-podszycie/wpis/page_en.py)
   marki_en: { cls: 'marki', pre: `<img class="ill" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/marki-maska.jpg').toString('base64')}"><img class="ill2" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/marki-maska-tel.jpg').toString('base64')}">`, foot: '<b>web<span>skan</span>.com</b> · as of 11 Dec 2026', html: `
 <div class="head"><h1>17 of 94</h1><p>well-known brands in Poland do not ask mailboxes<br>to stop fake emails that use the brand’s address.</p></div>
