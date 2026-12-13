@@ -205,13 +205,13 @@ ${koperty('o', [[404, 11], [673, 7], [940, 3]], 272, 34, 4, 40, 30)}${koperty('t
 <div class="head"><h1>17 z 94</h1><p>znanych marek nie prosi skrzynek o zatrzymywanie<br>fałszywych e-maili z adresem marki.</p></div>
 <div class="txt"><h1>17 z 94</h1><p>znanych marek nie prosi skrzynek<br>o zatrzymywanie fałszywych e-maili<br>z adresem marki.</p></div>` },
   // wpis o liście ostrzeżeń CERT Polska (13.12): liczba główna 69 % – pilnuje research-cert-lista/wpis/page.py
-  certlista: { pre: `<img class="ill" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/certlista-hak.jpg').toString('base64')}"><img class="ill2" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/certlista-hak-tel.jpg').toString('base64')}">`, foot: '<b>web<span>skan</span>.com</b> · adresy dopisane 1.01.2025–9.12.2026', html: `
-<div class="head"><h1>69 %</h1><p>adresów ze znaną nazwą<br>na liście ostrzeżeń CERT Polska<br>ma w sobie nazwę Allegro,<br>OLX albo Vinted.</p></div>
-<div class="txt"><h1>69 %</h1><p>adresów ze znaną nazwą na liście<br>ostrzeżeń CERT Polska ma w sobie<br>nazwę Allegro, OLX albo Vinted.</p></div>` },
+  certlista: { pre: `<img class="ill" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/certlista-hak.jpg').toString('base64')}"><img class="ill2" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/certlista-hak-tel.jpg').toString('base64')}">`, foot: '<b>web<span>skan</span>.com</b> · lista ostrzeżeń CERT Polska, 1.01.2025–9.12.2026', html: `
+<div class="head"><h1>69 %</h1><p>fałszywych linków<br>ze znaną nazwą udaje<br>Allegro, OLX albo Vinted.</p></div>
+<div class="txt"><h1>69 %</h1><p>fałszywych linków ze znaną nazwą<br>udaje Allegro, OLX albo Vinted.</p></div>` },
   // wpis EN o liście ostrzeżeń CERT Polska (tłumaczenie 1:1 obrazka „certlista”; napis pilnuje research-cert-lista/wpis/page_en.py)
-  certlista_en: { cls: 'certlista', pre: `<img class="ill" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/certlista-hak.jpg').toString('base64')}"><img class="ill2" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/certlista-hak-tel.jpg').toString('base64')}">`, foot: '<b>web<span>skan</span>.com</b> · addresses added 1 Jan 2025–9 Dec 2026', html: `
-<div class="head"><h1>69%</h1><p>of addresses with a well-known<br>name on CERT Polska's warning list<br>contain the name Allegro,<br>OLX or Vinted.</p></div>
-<div class="txt"><h1>69%</h1><p>of addresses with a well-known name<br>on CERT Polska's warning list contain<br>the name Allegro, OLX or Vinted.</p></div>` },
+  certlista_en: { cls: 'certlista', pre: `<img class="ill" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/certlista-hak.jpg').toString('base64')}"><img class="ill2" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/certlista-hak-tel.jpg').toString('base64')}">`, foot: "<b>web<span>skan</span>.com</b> · CERT Polska's warning list, 1 Jan 2025–9 Dec 2026", html: `
+<div class="head"><h1>69%</h1><p>of scam links with<br>a well-known name imitate<br>Allegro, OLX or Vinted.</p></div>
+<div class="txt"><h1>69%</h1><p>of scam links with a well-known name<br>imitate Allegro, OLX or Vinted.</p></div>` },
   // wpis EN o poczcie znanych marek (tłumaczenie 1:1 obrazka „marki”; liczby pilnuje research-podszycie/wpis/page_en.py)
   marki_en: { cls: 'marki', pre: `<img class="ill" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/marki-maska.jpg').toString('base64')}"><img class="ill2" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/marki-maska-tel.jpg').toString('base64')}">`, foot: '<b>web<span>skan</span>.com</b> · as of 11 Dec 2026', html: `
 <div class="head"><h1>17 of 94</h1><p>well-known brands in Poland do not ask mailboxes<br>to stop fake emails that use the brand’s address.</p></div>

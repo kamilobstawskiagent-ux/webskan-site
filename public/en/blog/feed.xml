@@ -6,7 +6,14 @@
 <atom:link href="https://webskan.com/en/blog/feed.xml" rel="self" type="application/rss+xml"/>
 <description>Website health for small businesses and the developers who ship for them: speed, security, SEO, accessibility.</description>
 <language>en</language>
-<lastBuildDate>Fri, 11 Dec 2026 07:00:00 GMT</lastBuildDate>
+<lastBuildDate>Sun, 13 Dec 2026 07:00:00 GMT</lastBuildDate>
+<item>
+<title>When a scam link on Poland's warning list uses a well-known name, 69% of the time it's Allegro, OLX or Vinted</title>
+<link>https://webskan.com/en/blog/well-known-names-cert-polska-warning-list/</link>
+<guid isPermaLink="true">https://webskan.com/en/blog/well-known-names-cert-polska-warning-list/</guid>
+<pubDate>Sun, 13 Dec 2026 07:00:00 GMT</pubDate>
+<description>We counted nearly half a million addresses of phishing pages that CERT Polska has put on its warning list since January 2025. One in five contains a well-known name. Among those, 69% use the name Allegro, OLX or Vinted. Shops are a small share, but there are several times as many as a year ago. December is not the peak.</description>
+</item>
 <item>
 <title>17 of 94 well-known brands in Poland do not ask mailboxes to stop fake emails</title>
 <link>https://webskan.com/en/blog/fake-emails-94-well-known-brands-in-poland/</link>
