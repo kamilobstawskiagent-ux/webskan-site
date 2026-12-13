@@ -233,7 +233,7 @@ footer a{color:#EAF2F1;text-decoration:none;padding:4px 0}footer a:hover{text-de
   .headers td:nth-child(3),.headers td:nth-child(4){display:block;margin:4px 0 0}.headers td[data-l]{font-size:14px}
   .dev .limits,.dev .limits tbody,.dev .limits tr,.dev .limits td{display:block}.dev .limits thead{display:none}.dev .limits tr{border-bottom:1px solid #E8EDEC;padding:12px 14px}.dev .limits td{border:0;padding:3px 0}.dev .limits td[data-l]::before{content:attr(data-l) ": ";color:var(--mute);font-weight:500}.dev .limits td:first-child code{white-space:normal;overflow-wrap:anywhere}
   .dev .hero pre{font-size:13px}.dev .tool{padding:18px}
-  .dials{padding:18px 10px 14px;gap:4px}.dial{--dqs:clamp(56px,17vw,76px)}.dial .dn{font-size:12.5px}
+  .dials{padding:18px 10px 14px;gap:6px;grid-template-columns:repeat(4,auto);justify-content:space-between}.dial{--dqs:clamp(56px,17vw,76px);min-width:0}.dial .dn{font-size:12.5px;overflow-wrap:anywhere;hyphens:auto}
   .grid3{grid-template-columns:1fr}.grid3>div{display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:baseline}.grid3>div p:last-child{grid-column:1/-1}
   .imgtag{left:8px;bottom:-10px}footer{margin-top:64px}
 }
