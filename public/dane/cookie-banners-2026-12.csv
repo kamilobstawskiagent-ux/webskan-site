@@ -1,0 +1,38 @@
+site,publisher_group,clicks_to_consent,clicks_to_refuse,refusal_path_button_labels,consent_button_label,partners_stated_in_banner,ad_and_measurement_companies_after_refusal,of_which_advertising_after_refusal,ad_and_measurement_companies_after_consent,note
+allegro.pl,Allegro.eu,1,1,Nie zgadzam się,Zgadzam się,,,,,after the reload an “are you human” check appeared; traffic after the choice was not measured
+biedronka.pl,Jeronimo Martins,1,2,Ustawienia plików cookie → Odrzucenie wszystkich,Akceptuj,,1,1,5,
+blik.com,Polski Standard Płatności,1,1,Nie zgadzam się,Akceptuj wszystkie cookies,,3,3,3,"after consent, addresses appeared that are not in our company table (not counted)"
+businessinsider.com.pl,Ringier Axel Springer,1,2,USTAWIENIA ZAAWANSOWANE → NIE WYRAŻAM ZGODY,PRZEJDŹ DO SERWISU,1039 + 333,5,1,80,
+ceneo.pl,Allegro.eu,1,1,Nie zgadzam się,"Ok, zgadzam się",,,,4,"on 8 Dec the refusal visit did not load; the “Nie zgadzam się” button is visible in the 8 Dec screenshots, the click was repeated on 9 Dec"
+empik.com,Empik,1,2,Dostosuj zgody → Zapisz ustawienia,Zaakceptuj zgody,,2,0,23,no separate refuse button: refusal = saving the settings with the visible toggles off
+fakt.pl,Ringier Axel Springer,1,2,USTAWIENIA ZAAWANSOWANE → NIE WYRAŻAM ZGODY,PRZEJDŹ DO SERWISU,1039 + 333,5,1,78,
+filmweb.pl,Filmweb,1,2,Dowiedz się więcej → Nie akceptuj żadnego,Akceptuję i przechodzę do serwisu,1042,3,1,12,the refuse button is visible only after scrolling the second screen
+gazeta.pl,Grupa Agora,1,2,USTAWIENIA ZAAWANSOWANE → NIE WYRAŻAM ZGODY,AKCEPTUJĘ,666,15,14,18,
+gazetaprawna.pl,INFOR,1,2,USTAWIENIA ZAAWANSOWANE → ODRZUĆ WSZYSTKO,AKCEPTUJĘ I PRZECHODZĘ DO SERWISU,1042,30,25,48,
+gov.pl,Ministerstwo Cyfryzacji,1,1,Odrzuć,Zezwól na wszystkie,,0,0,0,
+hebe.pl,Jeronimo Martins,1,1,TYLKO NIEZBĘDNE,WYRAŻAM ZGODĘ,,,,,after the reload an “are you human” check appeared; traffic after the choice was not measured
+i.pl,Polska Press,1,2,Ustawienia zaawansowane → Nie akceptuj żadnego,Akceptuję i przechodzę do serwisu,1120,,,,after the reload an “are you human” check appeared; traffic after the choice was not measured
+infor.pl,INFOR,1,2,USTAWIENIA ZAAWANSOWANE → ODRZUĆ WSZYSTKO,AKCEPTUJĘ I PRZECHODZĘ DO SERWISU,1042,25,22,25,"after consent, addresses appeared that are not in our company table (not counted)"
+inpost.pl,InPost,1,1,ODRZUĆ WSZYSTKO,ZAAKCEPTUJ WSZYSTKO,,1,1,3,
+interia.pl,Grupa Polsat Plus,1,2,USTAWIENIA PRYWATNOŚCI → NIE WYRAŻAM ZGODY,PRZEJDŹ DO SERWISU,1247 + 1146,3,1,56,
+mediaexpert.pl,TERG,1,2,Zmień ustawienia → ZAPISZ USTAWIENIA,ZAAKCEPTUJ WSZYSTKIE,,2,1,22,no separate refuse button: refusal = saving the settings with the visible toggles off
+medonet.pl,Ringier Axel Springer,1,2,USTAWIENIA ZAAWANSOWANE → NIE WYRAŻAM ZGODY,PRZEJDŹ DO SERWISU,1039 + 333,6,1,80,
+money.pl,Grupa Wirtualna Polska,1,fee,Odrzucam i chcę dowiedzieć się więcej,Akceptuję i przechodzę do serwisu,1042 + 838,,,65,refusal only for a fee of PLN 5.75–7.50 a month
+naszemiasto.pl,Polska Press,1,2,Ustawienia zaawansowane → Nie akceptuj żadnego,Akceptuję i przechodzę do serwisu,1120,,,12,after the reload an “are you human” check appeared; traffic after the choice was not measured
+newsweek.pl,Ringier Axel Springer,1,2,USTAWIENIA ZAAWANSOWANE → NIE WYRAŻAM ZGODY,PRZEJDŹ DO SERWISU,1039 + 333,6,2,75,
+o2.pl,Grupa Wirtualna Polska,1,fee,Odrzucam i chcę dowiedzieć się więcej,Akceptuję i przechodzę do serwisu,1042 + 838,,,72,refusal only for a fee of PLN 5.75–7.50 a month
+olx.pl,OLX,1,1,Akceptuj niezbędne,Akceptuj wszystkie,443,7,4,89,
+onet.pl,Ringier Axel Springer,1,2,USTAWIENIA ZAAWANSOWANE → NIE WYRAŻAM ZGODY,PRZEJDŹ DO SERWISU,1039 + 333,4,1,70,
+otodom.pl,OLX,1,1,Akceptuj niezbędne,Akceptuj wszystkie,425,4,3,10,
+otomoto.pl,OLX,1,1,Zezwól tylko na niezbędne,Zezwól na wszystkie,373,4,1,9,
+player.pl,TVN,1,2,Pokaż cele → Tylko niezbędne,Akceptuję,167,5,3,8,
+plotek.pl,Grupa Agora,1,2,USTAWIENIA ZAAWANSOWANE → NIE WYRAŻAM ZGODY,AKCEPTUJĘ,666,17,16,20,
+polsatnews.pl,Grupa Polsat Plus,1,1,Odrzuć wszystko,Akceptuj wszystko,,3,1,57,
+polsatsport.pl,Grupa Polsat Plus,1,1,Odrzuć wszystko,Akceptuj wszystko,,3,1,56,
+pudelek.pl,Grupa Wirtualna Polska,1,fee,Odrzucam i chcę dowiedzieć się więcej,Akceptuję i przechodzę do serwisu,1042 + 838,,,78,refusal only for a fee of PLN 5.75–7.50 a month
+se.pl,Grupa ZPR Media,1,2,USTAWIENIA → Odrzuć wszystkie,Akceptuję,1185,24,22,70,the refuse button is visible only after scrolling the second screen
+sport.pl,Grupa Agora,1,2,USTAWIENIA ZAAWANSOWANE → NIE WYRAŻAM ZGODY,AKCEPTUJĘ,666,27,24,30,
+tvn.pl,TVN,1,2,Pokaż cele → Tylko niezbędne pliki cookie,Akceptuję,167 + 30,3,3,56,
+tvn24.pl,TVN,1,2,Pokaż cele → Tylko niezbędne pliki cookie,Akceptuję,167 + 30,5,4,35,
+wp.pl,Grupa Wirtualna Polska,1,fee,Odrzucam i chcę dowiedzieć się więcej,Akceptuję i przechodzę do serwisu,1042 + 838,,,47,refusal only for a fee of PLN 5.75–7.50 a month
+wyborcza.pl,Grupa Agora,1,2,USTAWIENIA ZAAWANSOWANE → NIE WYRAŻAM ZGODY,AKCEPTUJĘ,903,3,2,8,

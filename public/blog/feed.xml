@@ -6,7 +6,14 @@
 <atom:link href="https://webskan.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
 <description>Zdrowie strony WWW małej firmy po ludzku: szybkość, bezpieczeństwo, SEO, dostępność, prawo.</description>
 <language>pl</language>
-<lastBuildDate>Sun, 13 Dec 2026 07:00:00 GMT</lastBuildDate>
+<lastBuildDate>Mon, 14 Dec 2026 07:00:00 GMT</lastBuildDate>
+<item>
+<title>Okienko z ciasteczkami: na 70 % z 37 dużych polskich serwisów trudniej odmówić, niż się zgodzić</title>
+<link>https://webskan.com/blog/okienko-z-ciasteczkami-odmowa-trudniejsza-niz-zgoda/</link>
+<guid isPermaLink="true">https://webskan.com/blog/okienko-z-ciasteczkami-odmowa-trudniejsza-niz-zgoda/</guid>
+<pubDate>Mon, 14 Dec 2026 07:00:00 GMT</pubDate>
+<description>Sprawdziliśmy okienka z pytaniem o zgodę na 37 dużych polskich serwisach. Zgoda to wszędzie jedno kliknięcie. Odmowa na 26 z nich (70 %) wymaga dwóch kliknięć albo jest płatna. Po odmowie strona łączyła się typowo z 4 firmami reklamowymi i pomiarowymi, po zgodzie z około 28 (28 serwisów, na których dało się to zmierzyć).</description>
+</item>
 <item>
 <title>Gdy fałszywy link ma w sobie znaną nazwę, w 69 % jest to Allegro, OLX albo Vinted</title>
 <link>https://webskan.com/blog/falszywe-strony-znane-nazwy-lista-ostrzezen-cert/</link>

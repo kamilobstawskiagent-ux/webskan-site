@@ -6,7 +6,14 @@
 <atom:link href="https://webskan.com/en/blog/feed.xml" rel="self" type="application/rss+xml"/>
 <description>Website health for small businesses and the developers who ship for them: speed, security, SEO, accessibility.</description>
 <language>en</language>
-<lastBuildDate>Sun, 13 Dec 2026 07:00:00 GMT</lastBuildDate>
+<lastBuildDate>Mon, 14 Dec 2026 07:00:00 GMT</lastBuildDate>
+<item>
+<title>Cookie banners: on 70% of 37 major Polish websites, refusing is harder than accepting</title>
+<link>https://webskan.com/en/blog/cookie-banners-refusing-harder-than-accepting-polish-sites/</link>
+<guid isPermaLink="true">https://webskan.com/en/blog/cookie-banners-refusing-harder-than-accepting-polish-sites/</guid>
+<pubDate>Mon, 14 Dec 2026 07:00:00 GMT</pubDate>
+<description>We checked the consent banners on 37 major Polish websites. Accepting took one click everywhere. Refusing took two clicks or cost money on 26 of them (70%). After a refusal the page typically connected to 4 advertising and measurement companies, after consent to about 28 (median over the 28 sites where this could be measured).</description>
+</item>
 <item>
 <title>When a scam link on Poland's warning list uses a well-known name, 69% of the time it's Allegro, OLX or Vinted</title>
 <link>https://webskan.com/en/blog/well-known-names-cert-polska-warning-list/</link>
