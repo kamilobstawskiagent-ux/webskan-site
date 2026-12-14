@@ -108,13 +108,13 @@ body.tel.k-platformy .l1{left:237px}body.tel.k-platformy .l2{left:456px}body.tel
 body.tel.k-marki .ill{display:none}body.tel.k-marki .ill2{display:block;position:absolute;left:0;top:-67px;width:800px}
 body.tel.k-marki .txt{display:none}body.tel.k-marki .logo{display:flex;left:50%;top:34px;transform:translateX(-50%)}
 body.tel.k-marki .head{display:block;position:absolute;z-index:2;left:40px;right:40px;top:96px;text-align:center}
-/* odrzuc (14.12): scena z Groka „wielki przycisk pod ręką, malutki wysoko, drabinka o dwóch stopniach”; puste miejsce po lewej (og) i u góry (tel) na napis; liczbę 70 % sprawdza research-odrzuc/wpis/page.py */
-.k-odrzuc{background:#173E4A}.k-odrzuc .ill{left:0;top:-22px;width:1200px;height:675px}
+/* odrzuc (14.12): scena z Groka „dwa takie same przyciski: jeden pod ręką, drugi wysoko, drabinka o dwóch stopniach”; puste miejsce po lewej (og) i u góry (tel) na napis; liczbę 70 % sprawdza research-odrzuc/wpis/page.py */
+.k-odrzuc{background:#05434E}body.tel.k-odrzuc{background:#093C49}.k-odrzuc .ill{left:0;top:-22px;width:1200px;height:675px}
 .k-odrzuc .txt{top:150px;width:540px}.k-odrzuc .txt h1{font-size:128px;line-height:.95;letter-spacing:-4px}.k-odrzuc .txt p{font-size:31px;line-height:1.26;margin-top:20px}
 .k-odrzuc .head{display:none}.k-odrzuc .foot{z-index:2}
 body.tel.k-odrzuc .ill{display:none}body.tel.k-odrzuc .ill2{display:block;position:absolute;left:0;top:-34px;width:800px}
 body.tel.k-odrzuc .txt{display:none}body.tel.k-odrzuc .logo{display:flex;left:44px;top:34px;transform:none}
-body.tel.k-odrzuc .head{display:block;position:absolute;z-index:2;left:44px;right:60px;top:98px;text-align:left}body.tel.k-odrzuc .head h1{font-size:112px;line-height:1}body.tel.k-odrzuc .head p{font-size:29px;line-height:1.26;margin-top:6px}
+body.tel.k-odrzuc .head{display:block;position:absolute;z-index:2;left:44px;right:60px;top:98px;text-align:left}body.tel.k-odrzuc .head h1{font-size:104px;line-height:1}body.tel.k-odrzuc .head p{font-size:28px;line-height:1.25;margin-top:4px}
 body.tel.k-odrzuc .foot{left:0;right:0;bottom:16px;text-align:center;font-size:21px;white-space:nowrap;color:#EAF2F1}
 /* certlista (13.12): scena z Groka „kurtka z metką złapaną na haczyk”; puste miejsce po lewej (og) i u góry (tel) na napis; liczbę 69 % sprawdza research-cert-lista/wpis/page.py */
 .k-certlista{background:#20424C}.k-certlista .ill{left:0;top:-22px;width:1200px;height:675px}
@@ -217,9 +217,13 @@ ${koperty('o', [[404, 11], [673, 7], [940, 3]], 272, 34, 4, 40, 30)}${koperty('t
 <div class="head"><h1>69 %</h1><p>fałszywych linków<br>ze znaną nazwą udaje<br>Allegro, OLX albo Vinted.</p></div>
 <div class="txt"><h1>69 %</h1><p>fałszywych linków ze znaną nazwą<br>udaje Allegro, OLX albo Vinted.</p></div>` },
   // wpis o okienkach z ciasteczkami (pomiar 8.12): liczba główna 70 % – pilnuje research-odrzuc/wpis/page.py
-  odrzuc: { pre: `<img class="ill" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/odrzuc-drabinka.jpg').toString('base64')}"><img class="ill2" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/odrzuc-drabinka-tel.jpg').toString('base64')}">`, foot: '<b>web<span>skan</span>.com</b> · 37 serwisów, pomiar 8.12.2026', html: `
-<div class="head"><h1>70 %</h1><p>dużych polskich serwisów:<br>odmówić trudniej,<br>niż się zgodzić</p></div>
-<div class="txt"><h1>70 %</h1><p>dużych polskich serwisów:<br>odmówić trudniej, niż się zgodzić</p></div>` },
+  odrzuc: { pre: `<img class="ill" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/odrzuc-drabinka.jpg').toString('base64')}"><img class="ill2" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/odrzuc-drabinka-tel.jpg').toString('base64')}">`, foot: '<b>web<span>skan</span>.com</b> · pomiar 8.12.2026, widok telefonu', html: `
+<div class="head"><h1>70 %</h1><p>z 37 dużych polskich serwisów:<br>w okienku z ciasteczkami trudniej<br>odmówić, niż się zgodzić</p></div>
+<div class="txt"><h1>70 %</h1><p>z 37 dużych polskich serwisów:<br>w okienku z ciasteczkami trudniej<br>odmówić, niż się zgodzić</p></div>` },
+  // wpis EN o okienkach z ciasteczkami (tłumaczenie 1:1 obrazka „odrzuc”; napis pilnuje research-odrzuc/wpis/page_en.py)
+  odrzuc_en: { cls: 'odrzuc', pre: `<img class="ill" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/odrzuc-drabinka.jpg').toString('base64')}"><img class="ill2" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/odrzuc-drabinka-tel.jpg').toString('base64')}">`, foot: '<b>web<span>skan</span>.com</b> · measured 8 Dec 2026, phone view', html: `
+<div class="head"><h1>70%</h1><p>of 37 major Polish websites:<br>in the cookie banner, refusing<br>is harder than accepting</p></div>
+<div class="txt"><h1>70%</h1><p>of 37 major Polish websites:<br>in the cookie banner, refusing<br>is harder than accepting</p></div>` },
   // wpis EN o liście ostrzeżeń CERT Polska (tłumaczenie 1:1 obrazka „certlista”; napis pilnuje research-cert-lista/wpis/page_en.py)
   certlista_en: { cls: 'certlista', pre: `<img class="ill" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/certlista-hak.jpg').toString('base64')}"><img class="ill2" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/certlista-hak-tel.jpg').toString('base64')}">`, foot: "<b>web<span>skan</span>.com</b> · CERT Polska's warning list, 1 Jan 2025–9 Dec 2026", html: `
 <div class="head"><h1>69%</h1><p>of scam links with<br>a well-known name imitate<br>Allegro, OLX or Vinted.</p></div>
