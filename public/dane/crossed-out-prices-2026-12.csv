@@ -1,0 +1,166 @@
+group,price_band,discount_from_crossed_out_price_pct,discount_from_lowest_price_in_note_pct,note_wording,countdown_timer
+note matches the crossed-out price,under PLN 50,3.0,3.0,"says ""before the discount""",no
+note matches the crossed-out price,PLN 200–999,4.5,4.5,"says ""before the discount""",no
+note matches the crossed-out price,PLN 50–199,5.0,5.0,"does not say ""before the discount""",yes
+note matches the crossed-out price,PLN 200–999,5.0,5.0,"says ""before the discount""",yes
+note matches the crossed-out price,"PLN 1,000 and over",6.3,6.3,"says ""before the discount""",no
+note matches the crossed-out price,under PLN 50,10.0,10.0,"says ""before the discount""",no
+note matches the crossed-out price,PLN 200–999,10.0,10.0,"says ""before the discount""",no
+note matches the crossed-out price,PLN 50–199,10.0,10.0,"does not say ""before the discount""",no
+note matches the crossed-out price,under PLN 50,10.2,10.2,"does not say ""before the discount""",no
+note matches the crossed-out price,PLN 50–199,13.3,13.3,"does not say ""before the discount""",no
+note matches the crossed-out price,under PLN 50,14.8,14.8,"says ""before the discount""",no
+note matches the crossed-out price,under PLN 50,15.0,15.0,"does not say ""before the discount""",no
+note matches the crossed-out price,under PLN 50,15.0,15.0,"says ""before the discount""",no
+note matches the crossed-out price,PLN 200–999,15.0,15.0,"says ""before the discount""",no
+note matches the crossed-out price,PLN 200–999,16.1,16.1,"says ""before the discount""",no
+note matches the crossed-out price,under PLN 50,17.2,17.2,"says ""before the discount""",yes
+note matches the crossed-out price,PLN 200–999,17.3,17.3,"says ""before the discount""",no
+note matches the crossed-out price,PLN 50–199,18.0,18.0,"does not say ""before the discount""",no
+note matches the crossed-out price,PLN 200–999,19.3,19.3,"does not say ""before the discount""",no
+note matches the crossed-out price,under PLN 50,20.7,20.7,"says ""before the discount""",no
+note matches the crossed-out price,PLN 200–999,21.1,21.1,"says ""before the discount""",no
+note matches the crossed-out price,"PLN 1,000 and over",21.2,21.2,"does not say ""before the discount""",no
+note matches the crossed-out price,PLN 50–199,21.9,21.9,"does not say ""before the discount""",no
+note matches the crossed-out price,under PLN 50,22.1,22.1,"does not say ""before the discount""",no
+note matches the crossed-out price,PLN 200–999,24.0,24.0,"does not say ""before the discount""",yes
+note matches the crossed-out price,PLN 50–199,25.0,25.0,"says ""before the discount""",no
+note matches the crossed-out price,under PLN 50,25.0,25.0,"does not say ""before the discount""",no
+note matches the crossed-out price,under PLN 50,30.0,30.0,"says ""before the discount""",no
+note matches the crossed-out price,under PLN 50,30.0,30.0,"does not say ""before the discount""",no
+note matches the crossed-out price,under PLN 50,30.0,30.0,"does not say ""before the discount""",no
+note matches the crossed-out price,under PLN 50,30.0,30.0,"does not say ""before the discount""",no
+note matches the crossed-out price,PLN 200–999,30.0,30.0,"says ""before the discount""",no
+note matches the crossed-out price,PLN 200–999,30.0,30.0,"does not say ""before the discount""",no
+note matches the crossed-out price,PLN 50–199,33.3,33.3,"says ""before the discount""",no
+note matches the crossed-out price,PLN 50–199,35.0,35.0,"says ""before the discount""",no
+note matches the crossed-out price,under PLN 50,38.5,38.5,"says ""before the discount""",no
+note matches the crossed-out price,PLN 50–199,39.2,39.2,"does not say ""before the discount""",no
+note matches the crossed-out price,"PLN 1,000 and over",45.0,45.0,"says ""before the discount""",no
+note matches the crossed-out price,PLN 200–999,67.2,67.2,"says ""before the discount""",no
+no 30-day lowest-price note,under PLN 50,2.5,,,no
+no 30-day lowest-price note,"PLN 1,000 and over",5.8,,,no
+no 30-day lowest-price note,under PLN 50,6.8,,,no
+no 30-day lowest-price note,PLN 50–199,7.0,,,no
+no 30-day lowest-price note,"PLN 1,000 and over",7.0,,,no
+no 30-day lowest-price note,PLN 50–199,9.1,,,no
+no 30-day lowest-price note,under PLN 50,9.5,,,no
+no 30-day lowest-price note,PLN 200–999,10.0,,,no
+no 30-day lowest-price note,under PLN 50,10.0,,,no
+no 30-day lowest-price note,PLN 50–199,10.0,,,no
+no 30-day lowest-price note,"PLN 1,000 and over",10.1,,,no
+no 30-day lowest-price note,PLN 50–199,11.5,,,no
+no 30-day lowest-price note,PLN 200–999,12.5,,,no
+no 30-day lowest-price note,PLN 50–199,12.7,,,no
+no 30-day lowest-price note,"PLN 1,000 and over",13.8,,,no
+no 30-day lowest-price note,PLN 50–199,14.1,,,no
+no 30-day lowest-price note,PLN 200–999,14.6,,,no
+no 30-day lowest-price note,PLN 50–199,15.2,,,no
+no 30-day lowest-price note,under PLN 50,15.6,,,no
+no 30-day lowest-price note,under PLN 50,16.4,,,no
+no 30-day lowest-price note,"PLN 1,000 and over",16.9,,,no
+no 30-day lowest-price note,PLN 50–199,17.7,,,no
+no 30-day lowest-price note,PLN 50–199,18.8,,,no
+no 30-day lowest-price note,PLN 50–199,20.0,,,no
+no 30-day lowest-price note,under PLN 50,20.0,,,no
+no 30-day lowest-price note,"PLN 1,000 and over",20.0,,,no
+no 30-day lowest-price note,PLN 50–199,20.1,,,yes
+no 30-day lowest-price note,PLN 50–199,21.6,,,no
+no 30-day lowest-price note,under PLN 50,22.2,,,yes
+no 30-day lowest-price note,"PLN 1,000 and over",22.9,,,no
+no 30-day lowest-price note,under PLN 50,23.9,,,no
+no 30-day lowest-price note,PLN 200–999,25.0,,,no
+no 30-day lowest-price note,"PLN 1,000 and over",26.7,,,no
+no 30-day lowest-price note,PLN 200–999,29.6,,,no
+no 30-day lowest-price note,PLN 50–199,29.8,,,no
+no 30-day lowest-price note,under PLN 50,30.0,,,no
+no 30-day lowest-price note,"PLN 1,000 and over",32.4,,,no
+no 30-day lowest-price note,PLN 50–199,33.7,,,no
+no 30-day lowest-price note,PLN 50–199,37.7,,,no
+no 30-day lowest-price note,under PLN 50,39.9,,,no
+no 30-day lowest-price note,PLN 50–199,40.0,,,no
+no 30-day lowest-price note,PLN 50–199,41.4,,,no
+no 30-day lowest-price note,PLN 200–999,50.0,,,no
+no 30-day lowest-price note,under PLN 50,50.0,,,no
+no 30-day lowest-price note,under PLN 50,50.0,,,no
+no 30-day lowest-price note,under PLN 50,55.6,,,no
+note repeats the price paid,"PLN 1,000 and over",2.2,0.0,"does not say ""before the discount""",no
+note repeats the price paid,PLN 200–999,5.0,0.0,"says ""before the discount""",no
+note repeats the price paid,under PLN 50,5.0,0.0,"says ""before the discount""",no
+note repeats the price paid,PLN 50–199,5.1,0.0,"does not say ""before the discount""",no
+note repeats the price paid,PLN 200–999,7.6,0.0,"does not say ""before the discount""",no
+note repeats the price paid,"PLN 1,000 and over",8.9,0.0,"says ""before the discount""",no
+note repeats the price paid,"PLN 1,000 and over",10.0,0.0,"says ""before the discount""",no
+note repeats the price paid,under PLN 50,12.5,0.0,"says ""before the discount""",no
+note repeats the price paid,"PLN 1,000 and over",13.7,0.0,"does not say ""before the discount""",no
+note repeats the price paid,under PLN 50,14.8,0.0,"says ""before the discount""",no
+note repeats the price paid,PLN 200–999,16.1,0.0,"says ""before the discount""",no
+note repeats the price paid,"PLN 1,000 and over",16.7,0.0,"says ""before the discount""",yes
+note repeats the price paid,PLN 50–199,17.2,0.0,"says ""before the discount""",no
+note repeats the price paid,PLN 50–199,20.0,0.0,"says ""before the discount""",no
+note repeats the price paid,PLN 50–199,20.0,0.0,"does not say ""before the discount""",no
+note repeats the price paid,under PLN 50,20.0,0.0,"does not say ""before the discount""",no
+note repeats the price paid,PLN 200–999,20.0,0.0,"does not say ""before the discount""",no
+note repeats the price paid,PLN 50–199,20.1,0.0,"does not say ""before the discount""",no
+note repeats the price paid,PLN 50–199,22.5,0.0,"does not say ""before the discount""",no
+note repeats the price paid,"PLN 1,000 and over",23.1,0.0,"does not say ""before the discount""",no
+note repeats the price paid,PLN 200–999,23.2,0.0,"does not say ""before the discount""",no
+note repeats the price paid,PLN 200–999,25.0,0.0,"does not say ""before the discount""",no
+note repeats the price paid,under PLN 50,25.0,0.0,"does not say ""before the discount""",no
+note repeats the price paid,PLN 50–199,25.0,0.0,"does not say ""before the discount""",no
+note repeats the price paid,"PLN 1,000 and over",25.0,0.0,"does not say ""before the discount""",no
+note repeats the price paid,PLN 50–199,26.0,0.0,"does not say ""before the discount""",no
+note repeats the price paid,PLN 200–999,28.6,0.0,"does not say ""before the discount""",no
+note repeats the price paid,PLN 50–199,29.2,0.0,"does not say ""before the discount""",no
+note repeats the price paid,PLN 50–199,30.0,0.0,"says ""before the discount""",no
+note repeats the price paid,under PLN 50,30.0,0.0,"says ""before the discount""",no
+note repeats the price paid,PLN 50–199,30.0,0.0,"does not say ""before the discount""",no
+note repeats the price paid,PLN 50–199,30.0,0.0,"does not say ""before the discount""",no
+note repeats the price paid,"PLN 1,000 and over",30.0,0.0,"does not say ""before the discount""",no
+note repeats the price paid,under PLN 50,30.0,0.0,"does not say ""before the discount""",no
+note repeats the price paid,under PLN 50,30.1,0.0,"does not say ""before the discount""",no
+note repeats the price paid,"PLN 1,000 and over",30.6,0.0,"says ""before the discount""",no
+note repeats the price paid,PLN 50–199,31.2,0.0,"does not say ""before the discount""",no
+note repeats the price paid,PLN 50–199,31.4,0.0,"does not say ""before the discount""",no
+note repeats the price paid,PLN 50–199,31.6,0.0,"says ""before the discount""",no
+note repeats the price paid,under PLN 50,33.9,0.0,"does not say ""before the discount""",no
+note repeats the price paid,PLN 50–199,46.0,0.0,"says ""before the discount""",no
+note repeats the price paid,under PLN 50,50.1,0.0,"does not say ""before the discount""",yes
+note repeats the price paid,under PLN 50,55.0,0.0,"does not say ""before the discount""",no
+note repeats the price paid,under PLN 50,55.0,0.0,"does not say ""before the discount""",no
+"note below the crossed-out price, above the price paid",under PLN 50,5.4,2.2,"says ""before the discount""",no
+"note below the crossed-out price, above the price paid",under PLN 50,6.7,2.3,"says ""before the discount""",no
+"note below the crossed-out price, above the price paid",PLN 50–199,8.4,3.8,"says ""before the discount""",no
+"note below the crossed-out price, above the price paid",PLN 200–999,12.5,9.1,"says ""before the discount""",no
+"note below the crossed-out price, above the price paid",PLN 200–999,15.0,12.7,"says ""before the discount""",no
+"note below the crossed-out price, above the price paid",PLN 200–999,15.4,4.1,"does not say ""before the discount""",no
+"note below the crossed-out price, above the price paid",under PLN 50,20.0,7.9,"says ""before the discount""",no
+"note below the crossed-out price, above the price paid",under PLN 50,20.0,5.9,"says ""before the discount""",yes
+"note below the crossed-out price, above the price paid",PLN 50–199,20.0,5.9,"says ""before the discount""",no
+"note below the crossed-out price, above the price paid",PLN 50–199,27.0,8.8,"says ""before the discount""",no
+"note below the crossed-out price, above the price paid",PLN 50–199,27.3,20.0,"says ""before the discount""",no
+"note below the crossed-out price, above the price paid",under PLN 50,29.3,15.1,"does not say ""before the discount""",no
+"note below the crossed-out price, above the price paid","PLN 1,000 and over",29.8,8.5,"says ""before the discount""",no
+"note below the crossed-out price, above the price paid",PLN 50–199,30.5,0.7,"does not say ""before the discount""",no
+"note below the crossed-out price, above the price paid","PLN 1,000 and over",40.0,16.0,"says ""before the discount""",no
+"note below the crossed-out price, above the price paid",PLN 200–999,44.4,4.0,"says ""before the discount""",no
+"note below the crossed-out price, above the price paid",PLN 50–199,50.0,28.6,"says ""before the discount""",no
+"note below the crossed-out price, above the price paid",under PLN 50,50.0,16.7,"does not say ""before the discount""",no
+"note below the crossed-out price, above the price paid",PLN 50–199,50.3,25.8,"says ""before the discount""",no
+"note below the crossed-out price, above the price paid",under PLN 50,53.6,23.2,"says ""before the discount""",no
+"note below the crossed-out price, above the price paid",under PLN 50,61.4,50.0,"says ""before the discount""",no
+"note below the crossed-out price, above the price paid",under PLN 50,72.8,67.1,"says ""before the discount""",no
+note below the price paid,"PLN 1,000 and over",3.0,-4.6,"says ""before the discount""",no
+note below the price paid,"PLN 1,000 and over",4.1,-4.6,"says ""before the discount""",no
+note below the price paid,PLN 50–199,10.0,-20.0,"says ""before the discount""",no
+note below the price paid,PLN 200–999,10.0,-12.5,"does not say ""before the discount""",no
+note below the price paid,PLN 50–199,13.6,-9.7,"says ""before the discount""",no
+note below the price paid,PLN 200–999,15.0,-0.7,"says ""before the discount""",no
+note below the price paid,under PLN 50,30.0,-27.3,"does not say ""before the discount""",no
+note below the price paid,under PLN 50,30.0,-16.7,"says ""before the discount""",no
+note below the price paid,under PLN 50,30.2,-4.7,"says ""before the discount""",no
+note below the price paid,PLN 50–199,33.0,-97.1,"says ""before the discount""",no
+note below the price paid,PLN 50–199,40.0,0.0,"says ""before the discount""",no
+note states 0.00,"PLN 1,000 and over",28.3,,"says ""before the discount""",no
+note states 0.00,PLN 200–999,37.0,,"does not say ""before the discount""",no
+note above the crossed-out price,PLN 50–199,13.7,24.1,"says ""before the discount""",no

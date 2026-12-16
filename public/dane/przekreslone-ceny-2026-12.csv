@@ -1,0 +1,166 @@
+grupa,przedzial_ceny,obnizka_od_przekreslonej_ceny_proc,obnizka_od_najnizszej_ceny_z_dopisku_proc,brzmienie_dopisku,licznik_konca_promocji
+dopisek zgadza się z przekreśloną ceną,do 50 zł,"3,0","3,0",„przed obniżką”,nie
+dopisek zgadza się z przekreśloną ceną,200–999 zł,"4,5","4,5",„przed obniżką”,nie
+dopisek zgadza się z przekreśloną ceną,50–199 zł,"5,0","5,0",bez słów „przed obniżką”,tak
+dopisek zgadza się z przekreśloną ceną,200–999 zł,"5,0","5,0",„przed obniżką”,tak
+dopisek zgadza się z przekreśloną ceną,1000 zł i więcej,"6,3","6,3",„przed obniżką”,nie
+dopisek zgadza się z przekreśloną ceną,do 50 zł,"10,0","10,0",„przed obniżką”,nie
+dopisek zgadza się z przekreśloną ceną,200–999 zł,"10,0","10,0",„przed obniżką”,nie
+dopisek zgadza się z przekreśloną ceną,50–199 zł,"10,0","10,0",bez słów „przed obniżką”,nie
+dopisek zgadza się z przekreśloną ceną,do 50 zł,"10,2","10,2",bez słów „przed obniżką”,nie
+dopisek zgadza się z przekreśloną ceną,50–199 zł,"13,3","13,3",bez słów „przed obniżką”,nie
+dopisek zgadza się z przekreśloną ceną,do 50 zł,"14,8","14,8",„przed obniżką”,nie
+dopisek zgadza się z przekreśloną ceną,do 50 zł,"15,0","15,0",bez słów „przed obniżką”,nie
+dopisek zgadza się z przekreśloną ceną,do 50 zł,"15,0","15,0",„przed obniżką”,nie
+dopisek zgadza się z przekreśloną ceną,200–999 zł,"15,0","15,0",„przed obniżką”,nie
+dopisek zgadza się z przekreśloną ceną,200–999 zł,"16,1","16,1",„przed obniżką”,nie
+dopisek zgadza się z przekreśloną ceną,do 50 zł,"17,2","17,2",„przed obniżką”,tak
+dopisek zgadza się z przekreśloną ceną,200–999 zł,"17,3","17,3",„przed obniżką”,nie
+dopisek zgadza się z przekreśloną ceną,50–199 zł,"18,0","18,0",bez słów „przed obniżką”,nie
+dopisek zgadza się z przekreśloną ceną,200–999 zł,"19,3","19,3",bez słów „przed obniżką”,nie
+dopisek zgadza się z przekreśloną ceną,do 50 zł,"20,7","20,7",„przed obniżką”,nie
+dopisek zgadza się z przekreśloną ceną,200–999 zł,"21,1","21,1",„przed obniżką”,nie
+dopisek zgadza się z przekreśloną ceną,1000 zł i więcej,"21,2","21,2",bez słów „przed obniżką”,nie
+dopisek zgadza się z przekreśloną ceną,50–199 zł,"21,9","21,9",bez słów „przed obniżką”,nie
+dopisek zgadza się z przekreśloną ceną,do 50 zł,"22,1","22,1",bez słów „przed obniżką”,nie
+dopisek zgadza się z przekreśloną ceną,200–999 zł,"24,0","24,0",bez słów „przed obniżką”,tak
+dopisek zgadza się z przekreśloną ceną,50–199 zł,"25,0","25,0",„przed obniżką”,nie
+dopisek zgadza się z przekreśloną ceną,do 50 zł,"25,0","25,0",bez słów „przed obniżką”,nie
+dopisek zgadza się z przekreśloną ceną,do 50 zł,"30,0","30,0",„przed obniżką”,nie
+dopisek zgadza się z przekreśloną ceną,do 50 zł,"30,0","30,0",bez słów „przed obniżką”,nie
+dopisek zgadza się z przekreśloną ceną,do 50 zł,"30,0","30,0",bez słów „przed obniżką”,nie
+dopisek zgadza się z przekreśloną ceną,do 50 zł,"30,0","30,0",bez słów „przed obniżką”,nie
+dopisek zgadza się z przekreśloną ceną,200–999 zł,"30,0","30,0",„przed obniżką”,nie
+dopisek zgadza się z przekreśloną ceną,200–999 zł,"30,0","30,0",bez słów „przed obniżką”,nie
+dopisek zgadza się z przekreśloną ceną,50–199 zł,"33,3","33,3",„przed obniżką”,nie
+dopisek zgadza się z przekreśloną ceną,50–199 zł,"35,0","35,0",„przed obniżką”,nie
+dopisek zgadza się z przekreśloną ceną,do 50 zł,"38,5","38,5",„przed obniżką”,nie
+dopisek zgadza się z przekreśloną ceną,50–199 zł,"39,2","39,2",bez słów „przed obniżką”,nie
+dopisek zgadza się z przekreśloną ceną,1000 zł i więcej,"45,0","45,0",„przed obniżką”,nie
+dopisek zgadza się z przekreśloną ceną,200–999 zł,"67,2","67,2",„przed obniżką”,nie
+brak dopisku o najniższej cenie z 30 dni,do 50 zł,"2,5",,,nie
+brak dopisku o najniższej cenie z 30 dni,1000 zł i więcej,"5,8",,,nie
+brak dopisku o najniższej cenie z 30 dni,do 50 zł,"6,8",,,nie
+brak dopisku o najniższej cenie z 30 dni,50–199 zł,"7,0",,,nie
+brak dopisku o najniższej cenie z 30 dni,1000 zł i więcej,"7,0",,,nie
+brak dopisku o najniższej cenie z 30 dni,50–199 zł,"9,1",,,nie
+brak dopisku o najniższej cenie z 30 dni,do 50 zł,"9,5",,,nie
+brak dopisku o najniższej cenie z 30 dni,200–999 zł,"10,0",,,nie
+brak dopisku o najniższej cenie z 30 dni,do 50 zł,"10,0",,,nie
+brak dopisku o najniższej cenie z 30 dni,50–199 zł,"10,0",,,nie
+brak dopisku o najniższej cenie z 30 dni,1000 zł i więcej,"10,1",,,nie
+brak dopisku o najniższej cenie z 30 dni,50–199 zł,"11,5",,,nie
+brak dopisku o najniższej cenie z 30 dni,200–999 zł,"12,5",,,nie
+brak dopisku o najniższej cenie z 30 dni,50–199 zł,"12,7",,,nie
+brak dopisku o najniższej cenie z 30 dni,1000 zł i więcej,"13,8",,,nie
+brak dopisku o najniższej cenie z 30 dni,50–199 zł,"14,1",,,nie
+brak dopisku o najniższej cenie z 30 dni,200–999 zł,"14,6",,,nie
+brak dopisku o najniższej cenie z 30 dni,50–199 zł,"15,2",,,nie
+brak dopisku o najniższej cenie z 30 dni,do 50 zł,"15,6",,,nie
+brak dopisku o najniższej cenie z 30 dni,do 50 zł,"16,4",,,nie
+brak dopisku o najniższej cenie z 30 dni,1000 zł i więcej,"16,9",,,nie
+brak dopisku o najniższej cenie z 30 dni,50–199 zł,"17,7",,,nie
+brak dopisku o najniższej cenie z 30 dni,50–199 zł,"18,8",,,nie
+brak dopisku o najniższej cenie z 30 dni,50–199 zł,"20,0",,,nie
+brak dopisku o najniższej cenie z 30 dni,do 50 zł,"20,0",,,nie
+brak dopisku o najniższej cenie z 30 dni,1000 zł i więcej,"20,0",,,nie
+brak dopisku o najniższej cenie z 30 dni,50–199 zł,"20,1",,,tak
+brak dopisku o najniższej cenie z 30 dni,50–199 zł,"21,6",,,nie
+brak dopisku o najniższej cenie z 30 dni,do 50 zł,"22,2",,,tak
+brak dopisku o najniższej cenie z 30 dni,1000 zł i więcej,"22,9",,,nie
+brak dopisku o najniższej cenie z 30 dni,do 50 zł,"23,9",,,nie
+brak dopisku o najniższej cenie z 30 dni,200–999 zł,"25,0",,,nie
+brak dopisku o najniższej cenie z 30 dni,1000 zł i więcej,"26,7",,,nie
+brak dopisku o najniższej cenie z 30 dni,200–999 zł,"29,6",,,nie
+brak dopisku o najniższej cenie z 30 dni,50–199 zł,"29,8",,,nie
+brak dopisku o najniższej cenie z 30 dni,do 50 zł,"30,0",,,nie
+brak dopisku o najniższej cenie z 30 dni,1000 zł i więcej,"32,4",,,nie
+brak dopisku o najniższej cenie z 30 dni,50–199 zł,"33,7",,,nie
+brak dopisku o najniższej cenie z 30 dni,50–199 zł,"37,7",,,nie
+brak dopisku o najniższej cenie z 30 dni,do 50 zł,"39,9",,,nie
+brak dopisku o najniższej cenie z 30 dni,50–199 zł,"40,0",,,nie
+brak dopisku o najniższej cenie z 30 dni,50–199 zł,"41,4",,,nie
+brak dopisku o najniższej cenie z 30 dni,200–999 zł,"50,0",,,nie
+brak dopisku o najniższej cenie z 30 dni,do 50 zł,"50,0",,,nie
+brak dopisku o najniższej cenie z 30 dni,do 50 zł,"50,0",,,nie
+brak dopisku o najniższej cenie z 30 dni,do 50 zł,"55,6",,,nie
+"dopisek powtarza cenę, którą się płaci",1000 zł i więcej,"2,2","0,0",bez słów „przed obniżką”,nie
+"dopisek powtarza cenę, którą się płaci",200–999 zł,"5,0","0,0",„przed obniżką”,nie
+"dopisek powtarza cenę, którą się płaci",do 50 zł,"5,0","0,0",„przed obniżką”,nie
+"dopisek powtarza cenę, którą się płaci",50–199 zł,"5,1","0,0",bez słów „przed obniżką”,nie
+"dopisek powtarza cenę, którą się płaci",200–999 zł,"7,6","0,0",bez słów „przed obniżką”,nie
+"dopisek powtarza cenę, którą się płaci",1000 zł i więcej,"8,9","0,0",„przed obniżką”,nie
+"dopisek powtarza cenę, którą się płaci",1000 zł i więcej,"10,0","0,0",„przed obniżką”,nie
+"dopisek powtarza cenę, którą się płaci",do 50 zł,"12,5","0,0",„przed obniżką”,nie
+"dopisek powtarza cenę, którą się płaci",1000 zł i więcej,"13,7","0,0",bez słów „przed obniżką”,nie
+"dopisek powtarza cenę, którą się płaci",do 50 zł,"14,8","0,0",„przed obniżką”,nie
+"dopisek powtarza cenę, którą się płaci",200–999 zł,"16,1","0,0",„przed obniżką”,nie
+"dopisek powtarza cenę, którą się płaci",1000 zł i więcej,"16,7","0,0",„przed obniżką”,tak
+"dopisek powtarza cenę, którą się płaci",50–199 zł,"17,2","0,0",„przed obniżką”,nie
+"dopisek powtarza cenę, którą się płaci",50–199 zł,"20,0","0,0",„przed obniżką”,nie
+"dopisek powtarza cenę, którą się płaci",50–199 zł,"20,0","0,0",bez słów „przed obniżką”,nie
+"dopisek powtarza cenę, którą się płaci",do 50 zł,"20,0","0,0",bez słów „przed obniżką”,nie
+"dopisek powtarza cenę, którą się płaci",200–999 zł,"20,0","0,0",bez słów „przed obniżką”,nie
+"dopisek powtarza cenę, którą się płaci",50–199 zł,"20,1","0,0",bez słów „przed obniżką”,nie
+"dopisek powtarza cenę, którą się płaci",50–199 zł,"22,5","0,0",bez słów „przed obniżką”,nie
+"dopisek powtarza cenę, którą się płaci",1000 zł i więcej,"23,1","0,0",bez słów „przed obniżką”,nie
+"dopisek powtarza cenę, którą się płaci",200–999 zł,"23,2","0,0",bez słów „przed obniżką”,nie
+"dopisek powtarza cenę, którą się płaci",200–999 zł,"25,0","0,0",bez słów „przed obniżką”,nie
+"dopisek powtarza cenę, którą się płaci",do 50 zł,"25,0","0,0",bez słów „przed obniżką”,nie
+"dopisek powtarza cenę, którą się płaci",50–199 zł,"25,0","0,0",bez słów „przed obniżką”,nie
+"dopisek powtarza cenę, którą się płaci",1000 zł i więcej,"25,0","0,0",bez słów „przed obniżką”,nie
+"dopisek powtarza cenę, którą się płaci",50–199 zł,"26,0","0,0",bez słów „przed obniżką”,nie
+"dopisek powtarza cenę, którą się płaci",200–999 zł,"28,6","0,0",bez słów „przed obniżką”,nie
+"dopisek powtarza cenę, którą się płaci",50–199 zł,"29,2","0,0",bez słów „przed obniżką”,nie
+"dopisek powtarza cenę, którą się płaci",50–199 zł,"30,0","0,0",„przed obniżką”,nie
+"dopisek powtarza cenę, którą się płaci",do 50 zł,"30,0","0,0",„przed obniżką”,nie
+"dopisek powtarza cenę, którą się płaci",50–199 zł,"30,0","0,0",bez słów „przed obniżką”,nie
+"dopisek powtarza cenę, którą się płaci",50–199 zł,"30,0","0,0",bez słów „przed obniżką”,nie
+"dopisek powtarza cenę, którą się płaci",1000 zł i więcej,"30,0","0,0",bez słów „przed obniżką”,nie
+"dopisek powtarza cenę, którą się płaci",do 50 zł,"30,0","0,0",bez słów „przed obniżką”,nie
+"dopisek powtarza cenę, którą się płaci",do 50 zł,"30,1","0,0",bez słów „przed obniżką”,nie
+"dopisek powtarza cenę, którą się płaci",1000 zł i więcej,"30,6","0,0",„przed obniżką”,nie
+"dopisek powtarza cenę, którą się płaci",50–199 zł,"31,2","0,0",bez słów „przed obniżką”,nie
+"dopisek powtarza cenę, którą się płaci",50–199 zł,"31,4","0,0",bez słów „przed obniżką”,nie
+"dopisek powtarza cenę, którą się płaci",50–199 zł,"31,6","0,0",„przed obniżką”,nie
+"dopisek powtarza cenę, którą się płaci",do 50 zł,"33,9","0,0",bez słów „przed obniżką”,nie
+"dopisek powtarza cenę, którą się płaci",50–199 zł,"46,0","0,0",„przed obniżką”,nie
+"dopisek powtarza cenę, którą się płaci",do 50 zł,"50,1","0,0",bez słów „przed obniżką”,tak
+"dopisek powtarza cenę, którą się płaci",do 50 zł,"55,0","0,0",bez słów „przed obniżką”,nie
+"dopisek powtarza cenę, którą się płaci",do 50 zł,"55,0","0,0",bez słów „przed obniżką”,nie
+"dopisek niższy od przekreślonej ceny, wyższy od płaconej",do 50 zł,"5,4","2,2",„przed obniżką”,nie
+"dopisek niższy od przekreślonej ceny, wyższy od płaconej",do 50 zł,"6,7","2,3",„przed obniżką”,nie
+"dopisek niższy od przekreślonej ceny, wyższy od płaconej",50–199 zł,"8,4","3,8",„przed obniżką”,nie
+"dopisek niższy od przekreślonej ceny, wyższy od płaconej",200–999 zł,"12,5","9,1",„przed obniżką”,nie
+"dopisek niższy od przekreślonej ceny, wyższy od płaconej",200–999 zł,"15,0","12,7",„przed obniżką”,nie
+"dopisek niższy od przekreślonej ceny, wyższy od płaconej",200–999 zł,"15,4","4,1",bez słów „przed obniżką”,nie
+"dopisek niższy od przekreślonej ceny, wyższy od płaconej",do 50 zł,"20,0","7,9",„przed obniżką”,nie
+"dopisek niższy od przekreślonej ceny, wyższy od płaconej",do 50 zł,"20,0","5,9",„przed obniżką”,tak
+"dopisek niższy od przekreślonej ceny, wyższy od płaconej",50–199 zł,"20,0","5,9",„przed obniżką”,nie
+"dopisek niższy od przekreślonej ceny, wyższy od płaconej",50–199 zł,"27,0","8,8",„przed obniżką”,nie
+"dopisek niższy od przekreślonej ceny, wyższy od płaconej",50–199 zł,"27,3","20,0",„przed obniżką”,nie
+"dopisek niższy od przekreślonej ceny, wyższy od płaconej",do 50 zł,"29,3","15,1",bez słów „przed obniżką”,nie
+"dopisek niższy od przekreślonej ceny, wyższy od płaconej",1000 zł i więcej,"29,8","8,5",„przed obniżką”,nie
+"dopisek niższy od przekreślonej ceny, wyższy od płaconej",50–199 zł,"30,5","0,7",bez słów „przed obniżką”,nie
+"dopisek niższy od przekreślonej ceny, wyższy od płaconej",1000 zł i więcej,"40,0","16,0",„przed obniżką”,nie
+"dopisek niższy od przekreślonej ceny, wyższy od płaconej",200–999 zł,"44,4","4,0",„przed obniżką”,nie
+"dopisek niższy od przekreślonej ceny, wyższy od płaconej",50–199 zł,"50,0","28,6",„przed obniżką”,nie
+"dopisek niższy od przekreślonej ceny, wyższy od płaconej",do 50 zł,"50,0","16,7",bez słów „przed obniżką”,nie
+"dopisek niższy od przekreślonej ceny, wyższy od płaconej",50–199 zł,"50,3","25,8",„przed obniżką”,nie
+"dopisek niższy od przekreślonej ceny, wyższy od płaconej",do 50 zł,"53,6","23,2",„przed obniżką”,nie
+"dopisek niższy od przekreślonej ceny, wyższy od płaconej",do 50 zł,"61,4","50,0",„przed obniżką”,nie
+"dopisek niższy od przekreślonej ceny, wyższy od płaconej",do 50 zł,"72,8","67,1",„przed obniżką”,nie
+"dopisek niższy od ceny, którą się płaci",1000 zł i więcej,"3,0","-4,6",„przed obniżką”,nie
+"dopisek niższy od ceny, którą się płaci",1000 zł i więcej,"4,1","-4,6",„przed obniżką”,nie
+"dopisek niższy od ceny, którą się płaci",50–199 zł,"10,0","-20,0",„przed obniżką”,nie
+"dopisek niższy od ceny, którą się płaci",200–999 zł,"10,0","-12,5",bez słów „przed obniżką”,nie
+"dopisek niższy od ceny, którą się płaci",50–199 zł,"13,6","-9,7",„przed obniżką”,nie
+"dopisek niższy od ceny, którą się płaci",200–999 zł,"15,0","-0,7",„przed obniżką”,nie
+"dopisek niższy od ceny, którą się płaci",do 50 zł,"30,0","-27,3",bez słów „przed obniżką”,nie
+"dopisek niższy od ceny, którą się płaci",do 50 zł,"30,0","-16,7",„przed obniżką”,nie
+"dopisek niższy od ceny, którą się płaci",do 50 zł,"30,2","-4,7",„przed obniżką”,nie
+"dopisek niższy od ceny, którą się płaci",50–199 zł,"33,0","-97,1",„przed obniżką”,nie
+"dopisek niższy od ceny, którą się płaci",50–199 zł,"40,0","0,0",„przed obniżką”,nie
+"dopisek z kwotą 0,00 zł",1000 zł i więcej,"28,3",,„przed obniżką”,nie
+"dopisek z kwotą 0,00 zł",200–999 zł,"37,0",,bez słów „przed obniżką”,nie
+dopisek wyższy od przekreślonej ceny,50–199 zł,"13,7","24,1",„przed obniżką”,nie

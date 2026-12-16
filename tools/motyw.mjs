@@ -116,6 +116,27 @@ body.tel.k-odrzuc .ill{display:none}body.tel.k-odrzuc .ill2{display:block;positi
 body.tel.k-odrzuc .txt{display:none}body.tel.k-odrzuc .logo{display:flex;left:44px;top:34px;transform:none}
 body.tel.k-odrzuc .head{display:block;position:absolute;z-index:2;left:44px;right:60px;top:98px;text-align:left}body.tel.k-odrzuc .head h1{font-size:104px;line-height:1}body.tel.k-odrzuc .head p{font-size:28px;line-height:1.25;margin-top:4px}
 body.tel.k-odrzuc .foot{left:0;right:0;bottom:16px;text-align:center;font-size:21px;white-space:nowrap;color:#EAF2F1}
+/* promocje (15.12, po uwadze Kamila „dopracuj ilustracje”): scena z Groka „kobieta z lupą przy wielkiej PUSTEJ metce”; ceny i dopisek na metce rysuje kod (kwoty umowne z przykładu we wpisie: 200 / 144 / 158); liczbę 76 % sprawdza research-liczniki/wpis/page.py */
+.k-promocje{background:#1C3C49}body.tel.k-promocje{background:#234551}.k-promocje .ill{left:140px;top:-22px;width:1200px;height:675px;-webkit-mask-image:linear-gradient(to right,transparent,#000 12%);mask-image:linear-gradient(to right,transparent,#000 12%)}
+.k-promocje .txt{top:150px;width:570px}.k-promocje .txt h1{font-size:128px;line-height:.95;letter-spacing:-4px}.k-promocje .txt p{font-size:26px;line-height:1.26;margin-top:20px}
+.k-promocje .head{display:none}.k-promocje .foot{z-index:2}
+.k-promocje .tg{position:absolute;z-index:2;color:#17323A;font-family:Plex}.k-promocje .tg s{display:block;font:500 36px/1 Plex;color:#8A7C62;text-decoration-thickness:3px}.k-promocje .tg b{display:block;font:800 66px/1 Bricolage;letter-spacing:-2.5px;margin-top:8px;white-space:nowrap}
+.k-promocje .tg small{display:block;font:500 20px/1.3 Plex;color:#3C4F52}.k-promocje .tg small u{text-decoration:none;font-weight:600;background:#E9B949;color:#17323A;border-radius:3px;padding:0 4px;white-space:nowrap}
+.k-promocje .tg i{display:block;height:44px;background:repeating-linear-gradient(90deg,#17323A 0 3px,transparent 3px 7px,#17323A 7px 8px,transparent 8px 13px,#17323A 13px 17px,transparent 17px 20px);opacity:.55}
+.k-promocje .tg.o{left:918px;top:122px;width:180px}.k-promocje .tg.o small{margin-top:34px}.k-promocje .tg.o i{margin-top:70px}
+.k-promocje .tg.t{display:none}body.tel.k-promocje .tg.o{display:none}body.tel.k-promocje .tg.t{display:block;left:424px;top:428px;width:250px}body.tel.k-promocje .tg.t s{font-size:46px}body.tel.k-promocje .tg.t b{font-size:78px}body.tel.k-promocje .tg.t small{font-size:29px;margin-top:40px}body.tel.k-promocje .tg.t i{margin-top:76px;height:54px}
+body.tel.k-promocje .ill{display:none}body.tel.k-promocje .ill2{display:block;position:absolute;left:0;top:0;width:800px}
+body.tel.k-promocje .txt{display:none}body.tel.k-promocje .logo{display:flex;left:44px;top:34px;transform:none}
+body.tel.k-promocje .head{display:block;position:absolute;z-index:2;left:44px;right:60px;top:86px;text-align:left}body.tel.k-promocje .head h1{font-size:86px;line-height:1}body.tel.k-promocje .head p{font-size:24px;line-height:1.25;margin-top:4px}
+body.tel.k-promocje .foot{left:0;right:0;bottom:16px;text-align:center;font-size:21px;white-space:nowrap;color:#EAF2F1}
+/* szkoly (16.12, wpis o stronach szkół): scena z Groka „matka i dziecko przed drzwiami szkoły, w środku automat do gry i ruletka” (tools/img/szkoly-drzwi*.jpg); liczbę 32 % (42 ze 131) i zdanie sprawdza research-szkoly/wpis/page.py */
+.k-szkoly{background:#0c3a47}body.tel.k-szkoly{background:#184757}.k-szkoly .ill{left:0;top:-22px;width:1200px;height:675px}
+.k-szkoly .txt{top:150px;width:560px}.k-szkoly .txt h1{font-size:128px;line-height:.95;letter-spacing:-4px}.k-szkoly .txt p{font-size:27px;line-height:1.26;margin-top:20px}
+.k-szkoly .head{display:none}.k-szkoly .foot{z-index:2}
+body.tel.k-szkoly .ill{display:none}body.tel.k-szkoly .ill2{display:block;position:absolute;left:0;top:-67px;width:800px}
+body.tel.k-szkoly .txt{display:none}body.tel.k-szkoly .logo{display:flex;left:44px;top:34px;transform:none}
+body.tel.k-szkoly .head{display:block;position:absolute;z-index:2;left:44px;right:60px;top:86px;text-align:left}body.tel.k-szkoly .head h1{font-size:86px;line-height:1}body.tel.k-szkoly .head p{font-size:24px;line-height:1.25;margin-top:4px}
+body.tel.k-szkoly .foot{left:0;right:0;bottom:16px;text-align:center;font-size:21px;white-space:nowrap;color:#EAF2F1}
 /* certlista (13.12): scena z Groka „kurtka z metką złapaną na haczyk”; puste miejsce po lewej (og) i u góry (tel) na napis; liczbę 69 % sprawdza research-cert-lista/wpis/page.py */
 .k-certlista{background:#20424C}.k-certlista .ill{left:0;top:-22px;width:1200px;height:675px}
 .k-certlista .txt{top:160px;width:590px}.k-certlista .txt h1{font-size:128px;line-height:.95;letter-spacing:-4px}.k-certlista .txt p{font-size:31px;line-height:1.26;margin-top:20px}
@@ -216,6 +237,24 @@ ${koperty('o', [[404, 11], [673, 7], [940, 3]], 272, 34, 4, 40, 30)}${koperty('t
   certlista: { pre: `<img class="ill" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/certlista-hak.jpg').toString('base64')}"><img class="ill2" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/certlista-hak-tel.jpg').toString('base64')}">`, foot: '<b>web<span>skan</span>.com</b> · lista ostrzeżeń CERT Polska, 1.01.2025–9.12.2026', html: `
 <div class="head"><h1>69 %</h1><p>fałszywych linków<br>ze znaną nazwą udaje<br>Allegro, OLX albo Vinted.</p></div>
 <div class="txt"><h1>69 %</h1><p>fałszywych linków ze znaną nazwą<br>udaje Allegro, OLX albo Vinted.</p></div>` },
+  // wpis o przekreślonych cenach (pomiar 14.12): liczba główna 24 % – pilnuje research-liczniki/wpis/page.py
+  promocje: { pre: `<img class="ill" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/promocje-metka.jpg').toString('base64')}"><img class="ill2" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/promocje-metka-tel.jpg').toString('base64')}">`, foot: '<b>web<span>skan</span>.com</b> · pomiar 14.12.2026, jeden produkt na sklep', html: `
+<div class="tg o"><s>200 zł</s><b>144 zł</b><small>Najniższa cena z 30 dni przed obniżką: <u>158 zł</u></small><i></i></div><div class="tg t"><s>200 zł</s><b>144 zł</b><small>Najniższa cena z 30 dni przed obniżką: <u>158 zł</u></small><i></i></div>
+<div class="head"><h1>76 %</h1><p>ze 165 promocji: przekreślona cena<br>nie zgadzała się z dopiskiem o najniższej<br>cenie z 30 dni albo dopisku nie było</p></div>
+<div class="txt"><h1>76 %</h1><p>ze 165 promocji: przekreślona cena<br>nie zgadzała się z dopiskiem o najniższej<br>cenie z 30 dni albo dopisku nie było</p></div>` },
+  // wpis EN o przekreślonych cenach (tłumaczenie 1:1 obrazka „promocje”; napis pilnuje research-liczniki/wpis/page_en.py)
+  promocje_en: { cls: 'promocje', pre: `<img class="ill" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/promocje-metka.jpg').toString('base64')}"><img class="ill2" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/promocje-metka-tel.jpg').toString('base64')}">`, foot: '<b>web<span>skan</span>.com</b> · measured 14 Dec 2026, one product per shop', html: `
+<div class="tg o"><s>PLN 200</s><b style="font-size:52px">PLN 144</b><small>Lowest price in the 30 days before the discount: <u>PLN 158</u></small><i></i></div><div class="tg t"><s>PLN 200</s><b style="font-size:66px">PLN 144</b><small>Lowest price in the 30 days before the discount: <u>PLN 158</u></small><i></i></div>
+<div class="head"><h1>76%</h1><p>of 165 promotions: the crossed-out<br>price did not match the 30-day lowest-price<br>note, or there was no note</p></div>
+<div class="txt"><h1>76%</h1><p>of 165 promotions: the crossed-out<br>price did not match the 30-day lowest-price<br>note, or there was no note</p></div>` },
+  // wpis o stronach szkół (pobranie 15.12.2026): liczba główna 32 % (42 ze 131) – pilnuje research-szkoly/wpis/page.py
+  szkoly: { pre: `<img class="ill" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/szkoly-drzwi.jpg').toString('base64')}"><img class="ill2" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/szkoly-drzwi-tel.jpg').toString('base64')}">`, foot: '<b>web<span>skan</span>.com</b> · pomiar 15.12.2026', html: `
+<div class="head"><h1>32 %</h1><p>cudzych stron pod adresami szkół<br>z oficjalnej listy szkół to hazard<br>(42 ze 131 adresów)</p></div>
+<div class="txt"><h1>32 %</h1><p>cudzych stron pod adresami szkół<br>z oficjalnej listy szkół to hazard<br>(42 ze 131 adresów)</p></div>` },
+  // wersja EN wpisu o szkołach – liczby pilnuje research-szkoly/wpis/page_en.py
+  szkoly_en: { cls: 'szkoly', pre: `<img class="ill" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/szkoly-drzwi.jpg').toString('base64')}"><img class="ill2" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/szkoly-drzwi-tel.jpg').toString('base64')}">`, foot: '<b>web<span>skan</span>.com</b> · measured 15 Dec 2026', html: `
+<div class="head"><h1>32%</h1><p style="font-size:30px;line-height:1.22">of someone else's sites at addresses<br>on Poland's official list of schools<br>show gambling (42 of 131 addresses)</p></div>
+<div class="txt"><h1>32%</h1><p>of someone else's sites at addresses<br>on Poland's official list of schools<br>show gambling (42 of 131 addresses)</p></div>` },
   // wpis o okienkach z ciasteczkami (pomiar 8.12): liczba główna 70 % – pilnuje research-odrzuc/wpis/page.py
   odrzuc: { pre: `<img class="ill" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/odrzuc-drabinka.jpg').toString('base64')}"><img class="ill2" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/odrzuc-drabinka-tel.jpg').toString('base64')}">`, foot: '<b>web<span>skan</span>.com</b> · pomiar 8.12.2026, widok telefonu', html: `
 <div class="head"><h1>70 %</h1><p>z 37 dużych polskich serwisów:<br>w okienku z ciasteczkami trudniej<br>odmówić, niż się zgodzić</p></div>

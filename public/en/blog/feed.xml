@@ -6,7 +6,14 @@
 <atom:link href="https://webskan.com/en/blog/feed.xml" rel="self" type="application/rss+xml"/>
 <description>Website health for small businesses and the developers who ship for them: speed, security, SEO, accessibility.</description>
 <language>en</language>
-<lastBuildDate>Mon, 14 Dec 2026 07:00:00 GMT</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 07:00:00 GMT</lastBuildDate>
+<item>
+<title>Crossed-out prices: in 76% of 165 promotions, the crossed-out price did not match the 30-day lowest-price note, or there was no note</title>
+<link>https://webskan.com/en/blog/crossed-out-prices-30-day-lowest-price-polish-online-shops/</link>
+<guid isPermaLink="true">https://webskan.com/en/blog/crossed-out-prices-30-day-lowest-price-polish-online-shops/</guid>
+<pubDate>Wed, 16 Dec 2026 07:00:00 GMT</pubDate>
+<description>On 14 December 2026 we checked one discounted product in each of 165 Polish online shops. In 126 (76%) the crossed-out price did not match the 30-day lowest-price note, or there was no note: in 46 there was no lowest-price note, in 44 it repeated the price you pay, in 33 it gave an amount below the crossed-out price, and in 3 it gave PLN 0.00 or an amount above the crossed-out price. In 39 (24%) the crossed-out price matched the note.</description>
+</item>
 <item>
 <title>Cookie banners: on 70% of 37 major Polish websites, refusing is harder than accepting</title>
 <link>https://webskan.com/en/blog/cookie-banners-refusing-harder-than-accepting-polish-sites/</link>
