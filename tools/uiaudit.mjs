@@ -99,6 +99,32 @@ const CHECKS = `(() => {
   return { vw, sw, height: document.documentElement.scrollHeight, issues: issues.slice(0, 40) };
 })()`;
 
+// 28.12: bardzo wysokie strony (raport agencyjny na telefonie, ~42 tys. px CSS × 2) wychodziły z pełnostronicowego zrzutu z pustymi pasami
+// i bez końca strony. Powyżej TALL_CSS px (CSS) zrzut robimy odcinkami (clip) i sklejamy; niższe strony – jak dotąd, jednym zrzutem.
+const TALL_CSS = 20000, SEG_CSS = 3000;
+async function fullShot(page, file) {
+  const dim = await page.evaluate(() => ({ w: document.documentElement.clientWidth, h: Math.max(document.documentElement.scrollHeight, document.body.scrollHeight) }));
+  if (dim.h <= TALL_CSS) { await page.screenshot({ path: file, fullPage: true, animations: 'disabled' }); return; }
+  const parts = [];
+  for (let y = 0, i = 0; y < dim.h; y += SEG_CSS, i++) {
+    const part = `${file}.part${i}.png`;
+    await page.screenshot({ path: part, fullPage: true, animations: 'disabled', clip: { x: 0, y, width: dim.w, height: Math.min(SEG_CSS, dim.h - y) } });
+    parts.push(part);
+  }
+  const py = `
+import sys
+from PIL import Image
+out, parts = sys.argv[1], sys.argv[2:]
+ims = [Image.open(p).convert('RGB') for p in parts]
+w = max(i.size[0] for i in ims); h = sum(i.size[1] for i in ims)
+full = Image.new('RGB', (w, h), (255, 255, 255)); y = 0
+for i in ims:
+    full.paste(i, (0, y)); y += i.size[1]
+full.save(out)`;
+  execFileSync('python3', ['-I', '-c', py, file, ...parts]);
+  for (const p of parts) fs.unlinkSync(p);
+}
+
 async function shoot(page, outDir, key, prof, url) {
   const errors = [];
   page.on('console', (m) => { if (m.type() === 'error') errors.push('console: ' + m.text().slice(0, 160)); });
@@ -124,7 +150,7 @@ async function shoot(page, outDir, key, prof, url) {
   try {
     await page.evaluate(async () => { const h = document.documentElement.scrollHeight; for (let y = 0; y < h; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } window.scrollTo(0, 0); await Promise.all([...document.images].filter((i) => !i.complete).map((i) => new Promise((r) => { i.onload = i.onerror = r; setTimeout(r, 4000); }))); });
   } catch { /* zrzut i tak robimy */ }
-  await page.screenshot({ path: file, fullPage: true, animations: 'disabled' });
+  await fullShot(page, file);
   const expected404 = /^(notfound|recheck_)/.test(key); // strony błędu: 404 dokumentu jest oczekiwane
   const errs = [...new Set(errors)].filter((e) => !(expected404 && /^(http 404: |console: Failed to load resource: the server responded with a status of 404)/.test(e)));
   return { key, prof, url, status: res?.status(), file, ...info, axe, errors: errs.slice(0, 10) };
