@@ -158,6 +158,26 @@ body.tel.k-google .head{display:block;position:absolute;z-index:2;left:44px;righ
 body.tel.k-google .head h1{font-size:66px;line-height:1}body.tel.k-google .head p{margin-top:18px;font-size:30px;line-height:1.28}
 body.tel.k-google .logo{left:50%;transform:translateX(-50%)}
 body.tel.k-google .foot{left:0;right:0;top:auto;bottom:26px;text-align:center;font-size:27px}
+/* siłownie (29.12, uwaga Kamila „zrób zdjęcie nasze, pod Webskan”): scena z Groka „kobieta z torbą przy PUSTYM kalendarzu”; kalendarz rysuje kod: 1 lipca → 31 sierpnia = 61 dni (przykład z wpisu); liczby 28–61 pilnuje research-silownie/wpis/build.py */
+.k-silownie{background:#214951}body.tel.k-silownie{background:#224851}.k-silownie .ill{left:30px;top:-22px;width:1200px;height:675px}
+.k-silownie .txt{top:168px;width:500px}.k-silownie .txt h1{font-size:104px;line-height:.95;letter-spacing:-3.5px;white-space:nowrap}.k-silownie .txt p{font-size:26px;line-height:1.26;margin-top:20px}
+.k-silownie .head{display:none}.k-silownie .foot{z-index:2}
+.k-silownie .cal{position:absolute;z-index:2;color:#17323A;font-family:Plex}.k-silownie .cal h2{margin:0 0 5px;font:700 19px/1 Bricolage;letter-spacing:.5px;text-transform:uppercase;color:#17323A}
+.k-silownie .cal .g{display:grid;grid-template-columns:repeat(7,1fr);row-gap:4px;margin-bottom:14px}
+.k-silownie .cal .g span{height:var(--ch);display:grid;place-items:center;font:500 var(--cf)/1 Plex;background:#F1D9A0;color:#17323A}
+.k-silownie .cal .g span.l{border-radius:99px 0 0 99px}.k-silownie .cal .g span.r{border-radius:0 99px 99px 0}
+.k-silownie .cal .g span.s,.k-silownie .cal .g span.e{background:none;position:relative;font-weight:700;z-index:0}
+.k-silownie .cal .g span.s::before,.k-silownie .cal .g span.e::before{content:"";position:absolute;inset:0;z-index:-2;background:#F1D9A0}
+.k-silownie .cal .g span.s::before{border-radius:99px 0 0 99px}.k-silownie .cal .g span.e::before{border-radius:0 99px 99px 0}
+.k-silownie .cal .g span.s::after,.k-silownie .cal .g span.e::after{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:calc(var(--ch) + 6px);height:calc(var(--ch) + 6px);margin:calc(var(--ch) / -2 - 3px) 0 0 calc(var(--ch) / -2 - 3px);border-radius:50%}
+.k-silownie .cal .g span.s::after{background:#E9B949}.k-silownie .cal .g span.e{color:#fff}.k-silownie .cal .g span.e::after{background:#0E3B43}
+.k-silownie .cal .lg{margin-top:2px;font:500 var(--lf)/1.45 Plex;color:#17323A}.k-silownie .cal .lg div{white-space:nowrap;display:flex;align-items:center;gap:9px}.k-silownie .cal .lg i{width:15px;height:15px;border-radius:50%;flex:none}.k-silownie .cal .lg b{font-weight:600}.k-silownie .cal .lg small{display:block;margin:3px 0 0 24px;font:500 calc(var(--lf) - 1px)/1.3 Plex;color:#3C4F52}
+.k-silownie .cal.o{left:760px;top:96px;width:356px;--ch:30px;--cf:17px;--lf:18px}
+.k-silownie .cal.t{display:none}body.tel.k-silownie .cal.o{display:none}body.tel.k-silownie .cal.t{display:block;left:330px;top:350px;width:376px;--ch:35px;--cf:19px;--lf:20px}body.tel.k-silownie .cal.t h2{font-size:22px}
+body.tel.k-silownie .ill{display:none}body.tel.k-silownie .ill2{display:block;position:absolute;left:0;top:0;width:800px}
+body.tel.k-silownie .txt{display:none}body.tel.k-silownie .logo{display:flex;left:44px;top:34px;transform:none}
+body.tel.k-silownie .head{display:block;position:absolute;z-index:2;left:44px;right:60px;top:86px;text-align:left}body.tel.k-silownie .head h1{font-size:86px;line-height:1}body.tel.k-silownie .head p{font-size:24px;line-height:1.25;margin-top:4px}
+body.tel.k-silownie .foot{left:0;right:0;bottom:16px;text-align:center;font-size:21px;white-space:nowrap;color:#EAF2F1}
 `;
 const logo = `<div class="logo"><i></i><div>web<span>skan</span></div></div>`;
 const mug = `<svg viewBox="0 0 120 100" width="120" height="100"><rect x="22" y="18" width="56" height="66" rx="8" fill="#0E3B43"/><path d="M78 34h10a14 14 0 0 1 0 28H78" fill="none" stroke="#0E3B43" stroke-width="9"/><rect x="34" y="38" width="32" height="6" rx="3" fill="#E9B949"/></svg>`;
@@ -172,6 +192,14 @@ function koperty(cls, shops, baseY, w, cols, dx, dy) {
     s += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot})"><rect x="${-w / 2}" y="0" width="${w}" height="${h}" rx="3" fill="#E9B949"/><path d="M${-w / 2 + 1} 1.5 L0 ${h * 0.56} L${w / 2 - 1} 1.5" fill="none" stroke="#B9882A" stroke-width="2.2" stroke-linejoin="round"/></g>`;
   }
   return s + '</svg>';
+}
+// siłownie: kalendarz lipiec + sierpień rysowany w kodzie; zaznaczone dni od 1 lipca (wypowiedzenie) do 31 sierpnia (koniec umowy) = 61 dni
+const silPre = `<img class="ill" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/silownie-kalendarz.jpg').toString('base64')}"><img class="ill2" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/silownie-kalendarz-tel.jpg').toString('base64')}">`;
+function silCal(v, lang) {
+  const days = (Date.UTC(2027, 7, 31) - Date.UTC(2027, 6, 1)) / 864e5; if (days !== 61) throw new Error('kalendarz: ' + days);
+  const T = lang === 'pl' ? { m: ['lipiec', 'sierpień'], a: '<b>1 lipca:</b> wypowiadasz', b: '<b>31 sierpnia:</b> koniec umowy (61 dni)', c: 'przykład: Well Fitness, Just GYM' } : { m: ['July', 'August'], a: '<b>1 July:</b> you give notice', b: '<b>31 August:</b> contract ends (61 days)', c: 'example: Well Fitness, Just GYM' };
+  const month = (mi) => `<h2>${T.m[mi]}</h2><div class="g">` + Array.from({ length: 31 }, (_, i) => { const d = i + 1; const c = mi === 0 && d === 1 ? 's' : mi === 1 && d === 31 ? 'e' : d % 7 === 1 ? 'l' : d % 7 === 0 || d === 31 ? 'r' : ''; return `<span${c ? ` class="${c}"` : ''}>${d}</span>`; }).join('') + '</div>';
+  return `<div class="cal ${v}">${month(0)}${month(1)}<div class="lg"><div><i style="background:#E9B949"></i><span>${T.a}</span></div><div><i style="background:#0E3B43"></i><span>${T.b}</span></div><small>${T.c}</small></div></div>`;
 }
 const pages = {
   // wpis /blog/czy-ktos-moze-wyslac-maila-udajac-twoj-urzad/
@@ -293,6 +321,13 @@ ${koperty('o', [[404, 11], [673, 7], [940, 3]], 272, 34, 4, 40, 30)}${koperty('t
   facebook_en: { cls: 'facebook', pre: `<img class="ill" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/facebook-but.jpg').toString('base64')}"><img class="ill2" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/facebook-but-tel.jpg').toString('base64')}">`, foot: '<b>web<span>skan</span>.com</b><u> · </u>explainer, December 2026', html: `
 <div class="shade"></div><div class="head"><h1>What does Facebook do with the information that you visited a website?</h1><p>Its tool is built for advertising. What you looked at can come back to you in an ad.</p></div>
 <div class="txt"><h1>What does Facebook do with the information<br>that you visited a website?</h1><p>Its tool is built for advertising. What you looked at can come back to you in an ad.</p></div>` },
+  // wpis o rezygnacji z siłowni (odczyt dokumentów 11.12.2026): 28–61 dni – pilnuje research-silownie/wpis/build.py
+  silownie: { pre: silPre, foot: '<b>web<span>skan</span>.com</b> · dokumenty przeczytane 11.12.2026', html: `${silCal('o', 'pl')}${silCal('t', 'pl')}
+<div class="head"><h1>28–61 dni</h1><p>trwa jeszcze umowa po wypowiedzeniu<br>karnetu bez terminu. Tak wynika<br>z dokumentów 5 sieci siłowni.</p></div>
+<div class="txt"><h1>28–61 dni</h1><p>trwa jeszcze umowa po wypowiedzeniu karnetu bez terminu. Tak wynika z dokumentów 5 sieci siłowni.</p></div>` },
+  silownie_en: { cls: 'silownie', pre: silPre, foot: '<b>web<span>skan</span>.com</b> · documents read on 11 Dec 2026', html: `${silCal('o', 'en')}${silCal('t', 'en')}
+<div class="head"><h1>28–61 days</h1><p>is how long a rolling gym membership<br>still runs after you give notice, according<br>to the documents of 5 chains in Poland.</p></div>
+<div class="txt"><h1 style="font-size:92px">28–61 days</h1><p>is how long a rolling gym membership still runs after you give notice, according to the documents of 5 chains in Poland.</p></div>` },
 };
 if (process.argv[1] && process.argv[1].endsWith('motyw.mjs')) {
   const which = process.argv[2] || 'all', out = process.argv[3] || '.';
