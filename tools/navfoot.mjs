@@ -35,9 +35,9 @@ function footer(lang, rel) {
   const blog = rel.startsWith('blog/') || rel.startsWith('en/blog/');
   const dev = rel.startsWith('developers/');
   if (lang === 'pl') {
-    return `<footer>© 2026 Webskan · <a href="/blog/">Blog</a>${blog ? ' · <a href="/blog/feed.xml">RSS</a>' : ''} · <a href="/badania/lista/">Badania</a> · <a href="/narzedzia/">Narzędzia</a> · <a href="/regulamin/">Regulamin</a> · <a href="/prywatnosc/">Polityka prywatności</a> · <a href="/developers/" hreflang="en">Dla programistów (EN)</a> · <a href="https://www.linkedin.com/company/webskan-com/" rel="noopener">LinkedIn</a> · kontakt: ${MAIL}</footer>`;
+    return `<footer>© 2027 Webskan · <a href="/blog/">Blog</a>${blog ? ' · <a href="/blog/feed.xml">RSS</a>' : ''} · <a href="/badania/lista/">Badania</a> · <a href="/narzedzia/">Narzędzia</a> · <a href="/regulamin/">Regulamin</a> · <a href="/prywatnosc/">Polityka prywatności</a> · <a href="/developers/" hreflang="en">Dla programistów (EN)</a> · <a href="https://www.linkedin.com/company/webskan-com/" rel="noopener">LinkedIn</a> · kontakt: ${MAIL}</footer>`;
   }
-  return `<footer>© 2026 Webskan · <a href="/en/blog/">Blog</a>${blog ? ' · <a href="/en/blog/feed.xml">RSS</a>' : ''} · <a href="/en/research/list/">Research</a> · <a href="/en/tools/">Tools</a> · <a href="/en/terms/">Terms</a> · <a href="/en/privacy/">Privacy policy</a> · ${dev ? '<a href="/en/">For business owners</a>' : '<a href="/developers/">For developers</a>'} · <a href="https://www.linkedin.com/company/webskan-com/" rel="noopener">LinkedIn</a> · contact: ${MAIL}</footer>`;
+  return `<footer>© 2027 Webskan · <a href="/en/blog/">Blog</a>${blog ? ' · <a href="/en/blog/feed.xml">RSS</a>' : ''} · <a href="/en/research/list/">Research</a> · <a href="/en/tools/">Tools</a> · <a href="/en/terms/">Terms</a> · <a href="/en/privacy/">Privacy policy</a> · ${dev ? '<a href="/en/">For business owners</a>' : '<a href="/developers/">For developers</a>'} · <a href="https://www.linkedin.com/company/webskan-com/" rel="noopener">LinkedIn</a> · contact: ${MAIL}</footer>`;
 }
 
 function nav(lang, rel, oldNav) {

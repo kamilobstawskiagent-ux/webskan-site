@@ -62,8 +62,8 @@ P=dict(
   ]),
 )
 FOOT=dict(
- pl='<footer>© 2026 Webskan · <a href="/blog/">Blog</a> · <a href="/badania/lista/">Badania</a> · <a href="/narzedzia/">Narzędzia</a> · <a href="/regulamin/">Regulamin</a> · <a href="/prywatnosc/">Polityka prywatności</a> · <a href="/developers/" hreflang="en">Dla programistów (EN)</a> · <a href="https://www.linkedin.com/company/webskan-com/" rel="noopener">LinkedIn</a> · kontakt: <a href="mailto:kontakt@webskan.com">kontakt@webskan.com</a></footer>',
- en='<footer>© 2026 Webskan · <a href="/en/blog/">Blog</a> · <a href="/en/research/list/">Research</a> · <a href="/en/tools/">Tools</a> · <a href="/en/terms/">Terms</a> · <a href="/en/privacy/">Privacy policy</a> · <a href="/developers/">For developers</a> · <a href="https://www.linkedin.com/company/webskan-com/" rel="noopener">LinkedIn</a> · contact: <a href="mailto:kontakt@webskan.com">kontakt@webskan.com</a></footer>')
+ pl='<footer>© 2027 Webskan · <a href="/blog/">Blog</a> · <a href="/badania/lista/">Badania</a> · <a href="/narzedzia/">Narzędzia</a> · <a href="/regulamin/">Regulamin</a> · <a href="/prywatnosc/">Polityka prywatności</a> · <a href="/developers/" hreflang="en">Dla programistów (EN)</a> · <a href="https://www.linkedin.com/company/webskan-com/" rel="noopener">LinkedIn</a> · kontakt: <a href="mailto:kontakt@webskan.com">kontakt@webskan.com</a></footer>',
+ en='<footer>© 2027 Webskan · <a href="/en/blog/">Blog</a> · <a href="/en/research/list/">Research</a> · <a href="/en/tools/">Tools</a> · <a href="/en/terms/">Terms</a> · <a href="/en/privacy/">Privacy policy</a> · <a href="/developers/">For developers</a> · <a href="https://www.linkedin.com/company/webskan-com/" rel="noopener">LinkedIn</a> · contact: <a href="mailto:kontakt@webskan.com">kontakt@webskan.com</a></footer>')
 def nb(x): return re.sub(r'(?<![\w<"=/#-])([aiouwzAIOUWZ]) (?![^<]*>)',r'\1&nbsp;',x)
 def tool(t,i):
     global PL

@@ -165,7 +165,7 @@ page = f'''<!doctype html>
   </div>
 </div></section>
 
-<footer><div class="w"><span>© 2026 Webskan</span><a href="/">Strona główna</a><a href="/regulamin/">Regulamin</a><a href="/prywatnosc/">Polityka prywatności</a><a href="mailto:kontakt@webskan.com">kontakt@webskan.com</a></div></footer>
+<footer><div class="w"><span>© 2027 Webskan</span><a href="/">Strona główna</a><a href="/regulamin/">Regulamin</a><a href="/prywatnosc/">Polityka prywatności</a><a href="mailto:kontakt@webskan.com">kontakt@webskan.com</a></div></footer>
 <script src="/v5.js" defer></script>
 </body>
 </html>
