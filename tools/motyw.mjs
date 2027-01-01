@@ -197,7 +197,7 @@ function koperty(cls, shops, baseY, w, cols, dx, dy) {
 const silPre = `<img class="ill" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/silownie-kalendarz.jpg').toString('base64')}"><img class="ill2" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/silownie-kalendarz-tel.jpg').toString('base64')}">`;
 function silCal(v, lang) {
   const days = (Date.UTC(2027, 7, 31) - Date.UTC(2027, 6, 1)) / 864e5; if (days !== 61) throw new Error('kalendarz: ' + days);
-  const T = lang === 'pl' ? { m: ['lipiec', 'sierpień'], a: '<b>1 lipca:</b> wypowiadasz', b: '<b>31 sierpnia:</b> koniec umowy (61 dni)', c: 'przykład: Well Fitness, Just GYM' } : { m: ['July', 'August'], a: '<b>1 July:</b> you give notice', b: '<b>31 August:</b> contract ends (61 days)', c: 'example: Well Fitness, Just GYM' };
+  const T = lang === 'pl' ? { m: ['lipiec', 'sierpień'], a: '<b>1 lipca:</b> wypowiadasz', b: '<b>31 sierpnia:</b> koniec umowy (61 dni)', c: 'przykład: Well Fitness, Just GYM, CityFit' } : { m: ['July', 'August'], a: '<b>1 July:</b> you give notice', b: '<b>31 August:</b> contract ends (61 days)', c: 'example: Well Fitness, Just GYM, CityFit' };
   const month = (mi) => `<h2>${T.m[mi]}</h2><div class="g">` + Array.from({ length: 31 }, (_, i) => { const d = i + 1; const c = mi === 0 && d === 1 ? 's' : mi === 1 && d === 31 ? 'e' : d % 7 === 1 ? 'l' : d % 7 === 0 || d === 31 ? 'r' : ''; return `<span${c ? ` class="${c}"` : ''}>${d}</span>`; }).join('') + '</div>';
   return `<div class="cal ${v}">${month(0)}${month(1)}<div class="lg"><div><i style="background:#E9B949"></i><span>${T.a}</span></div><div><i style="background:#0E3B43"></i><span>${T.b}</span></div><small>${T.c}</small></div></div>`;
 }
@@ -321,11 +321,11 @@ ${koperty('o', [[404, 11], [673, 7], [940, 3]], 272, 34, 4, 40, 30)}${koperty('t
   facebook_en: { cls: 'facebook', pre: `<img class="ill" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/facebook-but.jpg').toString('base64')}"><img class="ill2" src="data:image/jpeg;base64,${fs.readFileSync(root+'/tools/img/facebook-but-tel.jpg').toString('base64')}">`, foot: '<b>web<span>skan</span>.com</b><u> · </u>explainer, December 2026', html: `
 <div class="shade"></div><div class="head"><h1>What does Facebook do with the information that you visited a website?</h1><p>Its tool is built for advertising. What you looked at can come back to you in an ad.</p></div>
 <div class="txt"><h1>What does Facebook do with the information<br>that you visited a website?</h1><p>Its tool is built for advertising. What you looked at can come back to you in an ad.</p></div>` },
-  // wpis o rezygnacji z siłowni (odczyt dokumentów 11.12.2026): 28–61 dni – pilnuje research-silownie/wpis/build.py
-  silownie: { pre: silPre, foot: '<b>web<span>skan</span>.com</b> · dokumenty przeczytane 11.12.2026', html: `${silCal('o', 'pl')}${silCal('t', 'pl')}
+  // wpis o rezygnacji z siłowni (odczyt dokumentów 1.01.2027): 28–61 dni – pilnuje research-silownie/wpis/build.py
+  silownie: { pre: silPre, foot: '<b>web<span>skan</span>.com</b> · dokumenty przeczytane 1.01.2027', html: `${silCal('o', 'pl')}${silCal('t', 'pl')}
 <div class="head"><h1>28–61 dni</h1><p>trwa jeszcze umowa po wypowiedzeniu<br>karnetu bez terminu. Tak wynika<br>z dokumentów 5 sieci siłowni.</p></div>
 <div class="txt"><h1>28–61 dni</h1><p>trwa jeszcze umowa po wypowiedzeniu karnetu bez terminu. Tak wynika z dokumentów 5 sieci siłowni.</p></div>` },
-  silownie_en: { cls: 'silownie', pre: silPre, foot: '<b>web<span>skan</span>.com</b> · documents read on 11 Dec 2026', html: `${silCal('o', 'en')}${silCal('t', 'en')}
+  silownie_en: { cls: 'silownie', pre: silPre, foot: '<b>web<span>skan</span>.com</b> · documents read on 1 Jan 2027', html: `${silCal('o', 'en')}${silCal('t', 'en')}
 <div class="head"><h1>28–61 days</h1><p>is how long a rolling gym membership<br>still runs after you give notice, according<br>to the documents of 5 chains in Poland.</p></div>
 <div class="txt"><h1 style="font-size:92px">28–61 days</h1><p>is how long a rolling gym membership still runs after you give notice, according to the documents of 5 chains in Poland.</p></div>` },
 };
