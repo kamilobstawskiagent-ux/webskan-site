@@ -5,11 +5,12 @@
   if (window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   var all = document.querySelectorAll('[data-g]');
   function count(el) {
-    var end = +el.getAttribute('data-n'), v = el.querySelector('.cv'), t0 = null, dur = 1400;
+    var end = +el.getAttribute('data-n'), v = el.querySelector('.cv'), t0 = null, dur = 1400, shown = 0;
     function f(t) {
       if (t0 === null) t0 = t;
       var k = Math.min(1, (t - t0) / dur);
-      v.textContent = Math.round(end * (1 - Math.pow(1 - k, 3)));
+      var n = Math.round(end * (1 - Math.pow(1 - k, 3)));
+      if (n !== shown) { shown = n; v.textContent = n; } // piszemy tylko przy zmianie liczby – każdy zapis to ponowny układ kafla
       if (k < 1) requestAnimationFrame(f);
       else { v.removeAttribute('aria-hidden'); var h = el.querySelector('.cv-sr'); if (h) h.remove(); }
     }

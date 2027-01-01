@@ -60,7 +60,7 @@ def squircle(p,S=200,pad=10,R=46,ln=13,n=100):
     segs=[('L',(S/2,lo),(1,0),(0,-1),a/2),('A',(hi-R,lo+R),-90,None,q),('L',(hi,lo+R),(0,1),(1,0),a),('A',(hi-R,hi-R),0,None,q),
           ('L',(hi-R,hi),(-1,0),(0,1),a),('A',(lo+R,hi-R),90,None,q),('L',(lo,hi-R),(0,-1),(-1,0),a),('A',(lo+R,lo+R),180,None,q),
           ('L',(lo+R,lo),(1,0),(0,-1),a/2)]
-    P=4*a+4*q; out=[]
+    P=4*a+4*q; out=[]; gl=[]
     for i in range(n):
         s=(i+.5)*P/n
         for kind,o,d,nrm,Ln in segs:
@@ -72,8 +72,13 @@ def squircle(p,S=200,pad=10,R=46,ln=13,n=100):
             th=math.radians(d+90*s/Ln); nx,ny=math.cos(th),math.sin(th); x,y=o[0]+R*nx,o[1]+R*ny
         on=i<p
         st=f' style="--c:{crit(i/(n-1))};--i:{i}"' if on else ''
+        if on: gl.append(f'<line stroke="{crit(i/(n-1))}" x1="{x:.1f}" y1="{y:.1f}" x2="{x-nx*ln:.1f}" y2="{y-ny*ln:.1f}"/>')
         out.append(f'<line class="sk{" on" if on else ""}" x1="{x:.1f}" y1="{y:.1f}" x2="{x-nx*ln:.1f}" y2="{y-ny*ln:.1f}"{st}/>')
-    return f'<svg class="sq" viewBox="0 0 {S} {S}" aria-hidden="true">{"".join(out)}</svg>'
+    # 1.01.2027 (Kamil: strona zacina się na słabszym tablecie): poświata to osobna, nieruchoma warstwa (.sgl = rozmyta kopia zapalonych
+    # kresek w kolorach końcowych), która pojawia się samą przezroczystością po zapaleniu kresek. Wcześniej każda kreska miała własny
+    # drop-shadow (590 filtrów na stronie głównej, przeliczanych co klatkę animacji).
+    glow=f'<svg class="sq sgl" viewBox="0 0 {S} {S}" aria-hidden="true" style="--p:{p}">{"".join(gl)}</svg>' if p>0 else ''
+    return f'{glow}<svg class="sq" viewBox="0 0 {S} {S}" aria-hidden="true">{"".join(out)}</svg>'
 def ring(p,n=100,r1=80,r2=97,size=200):
     """Pierścień z kresek w dużym kaflu mozaiki: 1 kreska = 1 %, ta sama skala koloru co tarcza na stronie głównej."""
     c=size/2; out=[]
